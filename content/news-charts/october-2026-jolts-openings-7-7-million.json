@@ -1,0 +1,14 @@
+{
+  "kicker": "JOLTS, October 2026",
+  "title": "Job openings little changed at 7.7 million",
+  "subtitle": "Job openings and worker flows, October 2026 (millions)",
+  "unit": "millions",
+  "bars": [
+    { "label": "Job openings", "value": 7.7, "highlight": true },
+    { "label": "Hires", "value": 5.4 },
+    { "label": "Total separations", "value": 5.2 },
+    { "label": "Quits", "value": 3.3 },
+    { "label": "Layoffs & discharges", "value": 1.6 }
+  ],
+  "source": "Chart: Career Change Finder. Data: BLS, Job Openings and Labor Turnover Survey, Oct. 2026."
+}
