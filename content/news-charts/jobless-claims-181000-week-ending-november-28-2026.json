@@ -1,0 +1,27 @@
+{
+  "kicker": "Weekly jobless claims, released Dec. 3, 2026",
+  "title": "Jobless claims fell to 181,000, below a year ago",
+  "subtitle": "Initial unemployment insurance claims, seasonally adjusted, in thousands",
+  "unit": "thousands",
+  "bars": [
+    {
+      "label": "Week ending Nov. 28, 2026 (advance)",
+      "value": 181,
+      "highlight": true
+    },
+    {
+      "label": "Week ending Nov. 21, 2026 (revised)",
+      "value": 191
+    },
+    {
+      "label": "4-week average to Nov. 28",
+      "value": 194
+    },
+    {
+      "label": "Same week a year earlier",
+      "value": 216
+    }
+  ],
+  "source": "Chart: Career Change Finder. Data: U.S. Department of Labor, Unemployment Insurance Weekly Claims (released Dec. 3, 2026).",
+  "note": "Values are thousands of initial claims filed in the week."
+}
