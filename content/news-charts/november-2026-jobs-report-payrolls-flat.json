@@ -1,0 +1,15 @@
+{
+  "kicker": "November 2026 jobs report",
+  "title": "Health care and manufacturing trended up as payrolls held flat",
+  "subtitle": "Change in payroll jobs from October to November 2026, selected industries",
+  "unit": "jobs",
+  "bars": [
+    { "label": "Health care", "value": 17000, "highlight": true },
+    { "label": "Manufacturing", "value": 13000, "highlight": true },
+    { "label": "Financial activities", "value": -5000 },
+    { "label": "Retail trade", "value": -6000 },
+    { "label": "Transportation & warehousing", "value": -13000 }
+  ],
+  "note": "Total nonfarm payrolls: −6,000, which BLS called essentially unchanged.",
+  "source": "Chart: Career Change Finder. Data: BLS, The Employment Situation, November 2026 (released Dec. 4, 2026)."
+}
