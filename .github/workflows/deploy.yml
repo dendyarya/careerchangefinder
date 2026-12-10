@@ -14,8 +14,11 @@ on:
 permissions:
   contents: read
 
+# One group for both branches: staging and production upload to the same server, and two uploads at
+# once fail ("Another instance of rrsync is already accessing this directory", Dec 10, 2026).
+# A push to main and staging together now deploys one after the other.
 concurrency:
-  group: deploy-${{ github.ref_name }}
+  group: deploy
   cancel-in-progress: false
 
 jobs:
