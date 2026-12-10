@@ -1,0 +1,40 @@
+{
+  "kicker": "CPI and Real Earnings, November 2026",
+  "title": "Prices fell 0.1% in November, so real hourly pay rose 0.3%",
+  "subtitle": "Change from October to November 2026, seasonally adjusted (percent)",
+  "unit": "pct",
+  "bars": [
+    {
+      "label": "Real average hourly earnings",
+      "value": 0.3,
+      "highlight": true
+    },
+    {
+      "label": "Average hourly earnings",
+      "value": 0.2
+    },
+    {
+      "label": "All items (CPI-U)",
+      "value": -0.1,
+      "highlight": true
+    },
+    {
+      "label": "Food",
+      "value": 0.5
+    },
+    {
+      "label": "Shelter",
+      "value": 0.4
+    },
+    {
+      "label": "Motor vehicle insurance",
+      "value": 0.8
+    },
+    {
+      "label": "Gasoline",
+      "value": -8.6
+    }
+  ],
+  "source": "Chart: Career Change Finder. Data: BLS, CPI and Real Earnings, Nov. 2026 (released Dec. 10, 2026).",
+  "note": "Hourly earnings: all employees on private nonfarm payrolls."
+}
