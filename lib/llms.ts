@@ -29,6 +29,8 @@ export function llmsTxt(): string {
 - [Free Career Test](${u("/career-test")}): O*NET Interest Profiler short form, unchanged
 - [Big Five Personality Test](${u("/big-five-personality-test")}): public-domain IPIP 50-item test
 - [College Major Quiz](${u("/college-major-quiz")})
+- [Work Style Test](${u("/work-style-test")}): 30 statements on ten O*NET work styles, with careers that rely on them
+- [Work Motivation Test](${u("/work-motivation-test")}): eight work motivators matched to O*NET and BLS career data
 - [Transferable Skills Finder](${u("/transferable-skills")})
 
 ## Main sections

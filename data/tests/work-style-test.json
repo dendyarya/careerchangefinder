@@ -1,0 +1,261 @@
+{
+ "name": "Work Style Test (Career Change Finder)",
+ "note": "Our own 30 statements, 3 per work style. Not a validated psychological test. Style names follow O*NET 31.0 Work Styles; career links use the five most important Work Styles O*NET lists for each career.",
+ "instructions": "Read each statement and choose how well it describes you at work, or at school or home if you are not working now. There are no right or wrong answers.",
+ "scale": [
+  {
+   "value": 1,
+   "label": "Very unlike me"
+  },
+  {
+   "value": 2,
+   "label": "Unlike me"
+  },
+  {
+   "value": 3,
+   "label": "Neutral"
+  },
+  {
+   "value": 4,
+   "label": "Like me"
+  },
+  {
+   "value": 5,
+   "label": "Very like me"
+  }
+ ],
+ "styles": [
+  {
+   "id": "detail",
+   "name": "Attention to Detail",
+   "about": "You catch small mistakes and care about getting things exactly right."
+  },
+  {
+   "id": "caution",
+   "name": "Cautiousness",
+   "about": "You think about risks first and follow rules that keep people safe."
+  },
+  {
+   "id": "curiosity",
+   "name": "Intellectual Curiosity",
+   "about": "You like to dig into how things work and keep learning."
+  },
+  {
+   "id": "innovation",
+   "name": "Innovation",
+   "about": "You look for new ideas and better ways of doing things."
+  },
+  {
+   "id": "cooperation",
+   "name": "Cooperation",
+   "about": "You work well with others and put the team's goal first."
+  },
+  {
+   "id": "empathy",
+   "name": "Empathy",
+   "about": "You notice how people feel and take their needs seriously."
+  },
+  {
+   "id": "social",
+   "name": "Social Orientation",
+   "about": "You get energy from working with people rather than alone."
+  },
+  {
+   "id": "leadership",
+   "name": "Leadership Orientation",
+   "about": "You like to take charge, set direction and make decisions."
+  },
+  {
+   "id": "achievement",
+   "name": "Achievement Orientation",
+   "about": "You set high goals and push yourself to reach them."
+  },
+  {
+   "id": "stress",
+   "name": "Stress Tolerance",
+   "about": "You stay calm and steady when work gets tense."
+  }
+ ],
+ "items": [
+  {
+   "id": 1,
+   "style": "detail",
+   "text": "I double-check my work for small mistakes.",
+   "key": "+"
+  },
+  {
+   "id": 2,
+   "style": "caution",
+   "text": "I think through what could go wrong before I act.",
+   "key": "+"
+  },
+  {
+   "id": 3,
+   "style": "curiosity",
+   "text": "I enjoy digging into how things work.",
+   "key": "+"
+  },
+  {
+   "id": 4,
+   "style": "innovation",
+   "text": "I come up with new ways to solve old problems.",
+   "key": "+"
+  },
+  {
+   "id": 5,
+   "style": "cooperation",
+   "text": "I'm happy to change my plans to help the team.",
+   "key": "+"
+  },
+  {
+   "id": 6,
+   "style": "empathy",
+   "text": "I can often tell how someone feels before they say it.",
+   "key": "+"
+  },
+  {
+   "id": 7,
+   "style": "social",
+   "text": "I like working with people more than working alone.",
+   "key": "+"
+  },
+  {
+   "id": 8,
+   "style": "leadership",
+   "text": "I like to take charge when a group needs direction.",
+   "key": "+"
+  },
+  {
+   "id": 9,
+   "style": "achievement",
+   "text": "I set hard goals for myself and work to reach them.",
+   "key": "+"
+  },
+  {
+   "id": 10,
+   "style": "stress",
+   "text": "I stay calm when things go wrong.",
+   "key": "+"
+  },
+  {
+   "id": 11,
+   "style": "detail",
+   "text": "I notice when numbers or names don't match.",
+   "key": "+"
+  },
+  {
+   "id": 12,
+   "style": "caution",
+   "text": "I follow safety rules even when no one is watching.",
+   "key": "+"
+  },
+  {
+   "id": 13,
+   "style": "curiosity",
+   "text": "I learn new things even when no one asks me to.",
+   "key": "+"
+  },
+  {
+   "id": 14,
+   "style": "innovation",
+   "text": "I like trying ideas that haven't been tested yet.",
+   "key": "+"
+  },
+  {
+   "id": 15,
+   "style": "cooperation",
+   "text": "I find it easy to work with people who think differently.",
+   "key": "+"
+  },
+  {
+   "id": 16,
+   "style": "empathy",
+   "text": "I take time to listen when someone is upset.",
+   "key": "+"
+  },
+  {
+   "id": 17,
+   "style": "social",
+   "text": "Talking to new people gives me energy.",
+   "key": "+"
+  },
+  {
+   "id": 18,
+   "style": "leadership",
+   "text": "I'm comfortable making decisions that affect other people.",
+   "key": "+"
+  },
+  {
+   "id": 19,
+   "style": "achievement",
+   "text": "I keep pushing to do better, even when my work is good enough.",
+   "key": "+"
+  },
+  {
+   "id": 20,
+   "style": "stress",
+   "text": "I handle pressure and tight deadlines well.",
+   "key": "+"
+  },
+  {
+   "id": 21,
+   "style": "detail",
+   "text": "I'd rather finish fast than get every detail right.",
+   "key": "-"
+  },
+  {
+   "id": 22,
+   "style": "caution",
+   "text": "I often act first and deal with the risks later.",
+   "key": "-"
+  },
+  {
+   "id": 23,
+   "style": "curiosity",
+   "text": "I lose interest when a topic gets complicated.",
+   "key": "-"
+  },
+  {
+   "id": 24,
+   "style": "innovation",
+   "text": "I prefer to stick with methods that already work.",
+   "key": "-"
+  },
+  {
+   "id": 25,
+   "style": "cooperation",
+   "text": "I'd rather do things my way than agree on a shared plan.",
+   "key": "-"
+  },
+  {
+   "id": 26,
+   "style": "empathy",
+   "text": "I find it hard to understand why people get upset.",
+   "key": "-"
+  },
+  {
+   "id": 27,
+   "style": "social",
+   "text": "I do my best work when I'm left on my own.",
+   "key": "-"
+  },
+  {
+   "id": 28,
+   "style": "leadership",
+   "text": "I'd rather follow a plan than set one.",
+   "key": "-"
+  },
+  {
+   "id": 29,
+   "style": "achievement",
+   "text": "I'm happy doing just what the job requires.",
+   "key": "-"
+  },
+  {
+   "id": 30,
+   "style": "stress",
+   "text": "I get flustered when several things go wrong at once.",
+   "key": "-"
+  }
+ ]
+}

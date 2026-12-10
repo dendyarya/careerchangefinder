@@ -154,7 +154,11 @@ export const MENUS: NavMenu[] = [
       { title: "College Tests", links: [{ label: "College Major Quiz", href: "/college-major-quiz" }] },
       {
         title: "Personality Tests",
-        links: [{ label: "Big Five Personality Test", href: "/big-five-personality-test" }],
+        links: [
+          { label: "Big Five Personality Test", href: "/big-five-personality-test" },
+          { label: "Work Style Test", href: "/work-style-test" },
+          { label: "Work Motivation Test", href: "/work-motivation-test" },
+        ],
       },
       {
         title: "Test Results Explained",

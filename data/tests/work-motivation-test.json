@@ -1,0 +1,199 @@
+{
+ "name": "Work Motivation Test (Career Change Finder)",
+ "note": "Our own 24 statements, 3 per motivator. Not a validated psychological test. Career links use O*NET 31.0 Work Context and Interests and BLS OEWS May 2025 pay, as percentiles across careers.",
+ "instructions": "How important is each of these to you in a job? Think about what keeps you going at work, not what you think you should want.",
+ "scale": [
+  {
+   "value": 1,
+   "label": "Not important"
+  },
+  {
+   "value": 2,
+   "label": "A little"
+  },
+  {
+   "value": 3,
+   "label": "Somewhat"
+  },
+  {
+   "value": 4,
+   "label": "Very"
+  },
+  {
+   "value": 5,
+   "label": "Essential"
+  }
+ ],
+ "motivators": [
+  {
+   "id": "independence",
+   "name": "Independence",
+   "about": "Freedom to decide how you do your work.",
+   "data": "O*NET Work Context: Freedom to Make Decisions"
+  },
+  {
+   "id": "leadership",
+   "name": "Leading others",
+   "about": "Setting direction and guiding a team.",
+   "data": "O*NET Work Context: Coordinate or Lead Others"
+  },
+  {
+   "id": "helping",
+   "name": "Helping people",
+   "about": "Work that directly improves other people's lives.",
+   "data": "O*NET Interests: Social"
+  },
+  {
+   "id": "creativity",
+   "name": "Creativity",
+   "about": "Room to create, design and use your imagination.",
+   "data": "O*NET Interests: Artistic"
+  },
+  {
+   "id": "earnings",
+   "name": "Earnings",
+   "about": "High pay and pay that grows.",
+   "data": "BLS OEWS May 2025 median pay"
+  },
+  {
+   "id": "stability",
+   "name": "Stability",
+   "about": "A regular schedule and a predictable work week.",
+   "data": "O*NET Work Context: regular schedule, share working more than 40 hours (reversed)"
+  },
+  {
+   "id": "variety",
+   "name": "Variety",
+   "about": "Different tasks and new problems instead of routine.",
+   "data": "O*NET Work Context: Importance of Repeating Same Tasks (reversed)"
+  },
+  {
+   "id": "people",
+   "name": "Working with people",
+   "about": "Being around coworkers, clients or the public.",
+   "data": "O*NET Work Context: Contact With Others"
+  }
+ ],
+ "items": [
+  {
+   "id": 1,
+   "motivator": "independence",
+   "text": "Making my own decisions about how I do my work"
+  },
+  {
+   "id": 2,
+   "motivator": "leadership",
+   "text": "Leading a team toward a goal"
+  },
+  {
+   "id": 3,
+   "motivator": "helping",
+   "text": "Doing work that helps people directly"
+  },
+  {
+   "id": 4,
+   "motivator": "creativity",
+   "text": "Creating something original"
+  },
+  {
+   "id": 5,
+   "motivator": "earnings",
+   "text": "Earning a high income"
+  },
+  {
+   "id": 6,
+   "motivator": "stability",
+   "text": "Having a regular, predictable schedule"
+  },
+  {
+   "id": 7,
+   "motivator": "variety",
+   "text": "Doing different tasks from day to day"
+  },
+  {
+   "id": 8,
+   "motivator": "people",
+   "text": "Being around people most of the day"
+  },
+  {
+   "id": 9,
+   "motivator": "independence",
+   "text": "Not having someone check on me all day"
+  },
+  {
+   "id": 10,
+   "motivator": "leadership",
+   "text": "Having a say in what my group works on"
+  },
+  {
+   "id": 11,
+   "motivator": "helping",
+   "text": "Seeing that my work makes someone's life better"
+  },
+  {
+   "id": 12,
+   "motivator": "creativity",
+   "text": "Using my imagination at work"
+  },
+  {
+   "id": 13,
+   "motivator": "earnings",
+   "text": "Pay that rises with my skill and experience"
+  },
+  {
+   "id": 14,
+   "motivator": "stability",
+   "text": "Working about 40 hours a week, not much more"
+  },
+  {
+   "id": 15,
+   "motivator": "variety",
+   "text": "Not repeating the same task for hours"
+  },
+  {
+   "id": 16,
+   "motivator": "people",
+   "text": "Talking with coworkers or clients often"
+  },
+  {
+   "id": 17,
+   "motivator": "independence",
+   "text": "Being trusted to plan my own work"
+  },
+  {
+   "id": 18,
+   "motivator": "leadership",
+   "text": "Coaching or directing other people"
+  },
+  {
+   "id": 19,
+   "motivator": "helping",
+   "text": "Teaching, caring for or advising others"
+  },
+  {
+   "id": 20,
+   "motivator": "creativity",
+   "text": "Work where design, writing or art matter"
+  },
+  {
+   "id": 21,
+   "motivator": "earnings",
+   "text": "Being well paid for the effort I put in"
+  },
+  {
+   "id": 22,
+   "motivator": "stability",
+   "text": "Knowing what my work week will look like"
+  },
+  {
+   "id": 23,
+   "motivator": "variety",
+   "text": "Facing new problems often"
+  },
+  {
+   "id": 24,
+   "motivator": "people",
+   "text": "Building working relationships"
+  }
+ ]
+}

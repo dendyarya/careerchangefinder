@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Free Career, Personality and College Tests",
   description:
-    "Free tests with no sign-up: a career test based on the O*NET Interest Profiler, a Big Five personality test, a college major quiz and a career change quiz.",
+    "Free tests, no sign-up: an O*NET Interest Profiler career test, a Big Five personality test, work style and motivation tests and a college major quiz.",
   path: "/tests",
 });
 
@@ -20,7 +20,15 @@ const GROUPS = [
     ],
   },
   { id: "college", title: "College tests", links: [{ href: "/college-major-quiz", label: "College Major Quiz" }] },
-  { id: "personality", title: "Personality tests", links: [{ href: "/big-five-personality-test", label: "Big Five Personality Test" }] },
+  {
+    id: "personality",
+    title: "Personality and work style tests",
+    links: [
+      { href: "/big-five-personality-test", label: "Big Five Personality Test" },
+      { href: "/work-style-test", label: "Work Style Test" },
+      { href: "/work-motivation-test", label: "Work Motivation Test" },
+    ],
+  },
   {
     id: "results",
     title: "Test results explained",
@@ -48,8 +56,9 @@ export default function TestsHub() {
         </section>
       ))}
       <SourcesBox>
-        The career test uses the O*NET Interest Profiler Short Form (USDOL/ETA, CC BY-ND 4.0, used unchanged). The
-        Big Five test uses public-domain IPIP items. Career data: O*NET 31.0 (CC BY 4.0) and BLS OEWS May 2025.
+        The career test uses the O*NET Interest Profiler Short Form (USDOL/ETA, CC BY-ND 4.0, used unchanged). The Big
+        Five test uses public-domain IPIP items. The Work Style and Work Motivation tests use our own statements. Career
+        data: O*NET 31.0 (CC BY 4.0) and BLS OEWS May 2025.
       </SourcesBox>
     </div>
   );
