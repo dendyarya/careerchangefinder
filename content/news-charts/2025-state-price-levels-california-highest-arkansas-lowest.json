@@ -1,0 +1,17 @@
+{
+  "kicker": "BEA Regional Price Parities, 2025",
+  "title": "Prices ran 11.3% above average in California, 13.9% below in Arkansas",
+  "subtitle": "2025 price level compared with the U.S. average (percent)",
+  "unit": "pct",
+  "bars": [
+    { "label": "California", "value": 11.3, "highlight": true },
+    { "label": "New Jersey", "value": 9.9 },
+    { "label": "Hawaii", "value": 9.8 },
+    { "label": "District of Columbia", "value": 8.6 },
+    { "label": "West Virginia", "value": -12.6 },
+    { "label": "Oklahoma", "value": -12.8 },
+    { "label": "Arkansas", "value": -13.9, "highlight": true }
+  ],
+  "source": "Chart: Career Change Finder. Data: BEA, Real PCE and Real Personal Income by State, 2025 (released Dec. 10, 2026).",
+  "note": "All-items Regional Price Parities; U.S. average = 100."
+}
