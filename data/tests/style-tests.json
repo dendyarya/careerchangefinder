@@ -1,0 +1,661 @@
+{
+ "_note": "Our own statements (not validated tests), 3 per scale, one reversed. Career links: each scale lists O*NET 31.0 data elements (skill = Skills importance, attr = Work Context percentiles from career-attributes.json, riasec = O*NET interest score; '!' means low is a fit). Each element is a percentile across careers; a scale's career value is the mean of its elements.",
+ "tests": {
+  "leadership": {
+   "slug": "leadership-style-test",
+   "name": "Leadership Style Test",
+   "instructions": "Think about times you led a group, a project or even a family task. Choose how well each statement describes you. There are no right or wrong answers.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Very unlike me"
+    },
+    {
+     "value": 2,
+     "label": "Unlike me"
+    },
+    {
+     "value": 3,
+     "label": "Neither"
+    },
+    {
+     "value": 4,
+     "label": "Like me"
+    },
+    {
+     "value": 5,
+     "label": "Very like me"
+    }
+   ],
+   "scales": [
+    {
+     "id": "directing",
+     "name": "Directing",
+     "about": "You set a clear course, give clear instructions and make the final call.",
+     "features": [
+      "skill:Management of Personnel Resources",
+      "attr:lead",
+      "skill:Judgment and Decision Making"
+     ]
+    },
+    {
+     "id": "coaching",
+     "name": "Coaching",
+     "about": "You help people grow by teaching, giving feedback and building their skills.",
+     "features": [
+      "skill:Instructing",
+      "riasec:S",
+      "skill:Social Perceptiveness"
+     ]
+    },
+    {
+     "id": "collaborating",
+     "name": "Collaborating",
+     "about": "You bring people together, ask for their ideas and decide as a group.",
+     "features": [
+      "skill:Coordination",
+      "attr:contact",
+      "skill:Time Management"
+     ]
+    },
+    {
+     "id": "inspiring",
+     "name": "Inspiring",
+     "about": "You sell a vision, win people over and get them excited about a goal.",
+     "features": [
+      "skill:Persuasion",
+      "riasec:E",
+      "attr:competition"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "directing",
+     "text": "I like to make the final decision when a group is stuck.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "coaching",
+     "text": "I enjoy helping someone get better at a task, even if it takes longer.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "collaborating",
+     "text": "I ask for everyone's ideas before a group makes a decision.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "inspiring",
+     "text": "I can get people excited about a new idea or goal.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "directing",
+     "text": "I give clear instructions so everyone knows exactly what to do.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "coaching",
+     "text": "I give people feedback they can use to improve.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "collaborating",
+     "text": "I like to share the work so everyone has a part.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "inspiring",
+     "text": "I enjoy convincing others to see things my way.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "directing",
+     "text": "I would rather not tell other people what to do.",
+     "key": "-"
+    },
+    {
+     "id": 10,
+     "scale": "coaching",
+     "text": "I find it frustrating to explain things to people who are learning.",
+     "key": "-"
+    },
+    {
+     "id": 11,
+     "scale": "collaborating",
+     "text": "Group discussions usually feel like a waste of time to me.",
+     "key": "-"
+    },
+    {
+     "id": 12,
+     "scale": "inspiring",
+     "text": "I find it hard to motivate people who are not interested.",
+     "key": "-"
+    }
+   ]
+  },
+  "communication": {
+   "slug": "communication-style-test",
+   "name": "Communication Style Test",
+   "instructions": "Think about how you usually talk, write and listen at work, at school or at home. Choose how well each statement describes you.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Very unlike me"
+    },
+    {
+     "value": 2,
+     "label": "Unlike me"
+    },
+    {
+     "value": 3,
+     "label": "Neither"
+    },
+    {
+     "value": 4,
+     "label": "Like me"
+    },
+    {
+     "value": 5,
+     "label": "Very like me"
+    }
+   ],
+   "scales": [
+    {
+     "id": "direct",
+     "name": "Direct",
+     "about": "You get to the point, say what you think and push for a decision.",
+     "features": [
+      "skill:Persuasion",
+      "skill:Negotiation",
+      "attr:competition"
+     ]
+    },
+    {
+     "id": "expressive",
+     "name": "Expressive",
+     "about": "You talk with energy and enjoy meeting, presenting to and chatting with people.",
+     "features": [
+      "attr:public",
+      "attr:contact",
+      "riasec:E"
+     ]
+    },
+    {
+     "id": "analytical",
+     "name": "Analytical",
+     "about": "You rely on facts and logic and like to explain things precisely.",
+     "features": [
+      "riasec:I",
+      "skill:Complex Problem Solving",
+      "skill:Systems Analysis"
+     ]
+    },
+    {
+     "id": "supportive",
+     "name": "Supportive",
+     "about": "You listen closely, notice how others feel and help them feel heard.",
+     "features": [
+      "skill:Social Perceptiveness",
+      "skill:Service Orientation",
+      "riasec:S"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "direct",
+     "text": "I say what I think, even when it is not what people want to hear.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "expressive",
+     "text": "I enjoy talking to people I have just met.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "analytical",
+     "text": "I back up what I say with facts or numbers.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "supportive",
+     "text": "I notice when someone is upset, even if they do not say so.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "direct",
+     "text": "I get to the point quickly in conversations.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "expressive",
+     "text": "I like presenting ideas to a group.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "analytical",
+     "text": "I like to think a question through before I answer.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "supportive",
+     "text": "I let people finish before I respond.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "direct",
+     "text": "I soften my message so much that people miss my point.",
+     "key": "-"
+    },
+    {
+     "id": 10,
+     "scale": "expressive",
+     "text": "I would rather send a message than talk to someone in person.",
+     "key": "-"
+    },
+    {
+     "id": 11,
+     "scale": "analytical",
+     "text": "Details and data bore me in a discussion.",
+     "key": "-"
+    },
+    {
+     "id": 12,
+     "scale": "supportive",
+     "text": "I often interrupt when I already know what someone will say.",
+     "key": "-"
+    }
+   ]
+  },
+  "conflict": {
+   "slug": "conflict-style-test",
+   "name": "Conflict Style Test",
+   "instructions": "Think about disagreements you have had with coworkers, classmates, friends or family. Choose how well each statement describes what you usually do.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Very unlike me"
+    },
+    {
+     "value": 2,
+     "label": "Unlike me"
+    },
+    {
+     "value": 3,
+     "label": "Neither"
+    },
+    {
+     "value": 4,
+     "label": "Like me"
+    },
+    {
+     "value": 5,
+     "label": "Very like me"
+    }
+   ],
+   "scales": [
+    {
+     "id": "competing",
+     "name": "Competing",
+     "about": "You stand your ground and argue for your position to win.",
+     "features": [
+      "skill:Negotiation",
+      "skill:Persuasion",
+      "attr:competition"
+     ]
+    },
+    {
+     "id": "collaborating",
+     "name": "Collaborating",
+     "about": "You dig into the problem with the other side to find a solution that works for both.",
+     "features": [
+      "skill:Complex Problem Solving",
+      "skill:Social Perceptiveness",
+      "skill:Coordination"
+     ]
+    },
+    {
+     "id": "compromising",
+     "name": "Compromising",
+     "about": "You look for a fair middle ground where each side gives a little.",
+     "features": [
+      "skill:Negotiation",
+      "attr:contact",
+      "attr:public"
+     ]
+    },
+    {
+     "id": "accommodating",
+     "name": "Accommodating",
+     "about": "You put the relationship first and let the other side have their way.",
+     "features": [
+      "skill:Service Orientation",
+      "riasec:S",
+      "attr:public"
+     ]
+    },
+    {
+     "id": "avoiding",
+     "name": "Avoiding",
+     "about": "You step back from conflict, wait for it to cool down or leave it alone.",
+     "features": [
+      "attr:!contact",
+      "attr:!competition",
+      "attr:!public"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "competing",
+     "text": "In a disagreement, I argue hard for my position.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "collaborating",
+     "text": "I try to find a solution that gives both sides what they need.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "compromising",
+     "text": "I am willing to give up some points if the other side does too.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "accommodating",
+     "text": "I often go along with what others want to keep the peace.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "avoiding",
+     "text": "I try to stay out of arguments whenever I can.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "competing",
+     "text": "I do not back down easily when I know I am right.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "collaborating",
+     "text": "I bring all concerns into the open so we can work them out together.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "compromising",
+     "text": "I look for a fair middle ground in a disagreement.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "accommodating",
+     "text": "I put the other person's needs ahead of my own in a conflict.",
+     "key": "+"
+    },
+    {
+     "id": 10,
+     "scale": "avoiding",
+     "text": "I prefer to wait until things cool down before discussing a problem.",
+     "key": "+"
+    },
+    {
+     "id": 11,
+     "scale": "competing",
+     "text": "I give up my position quickly to end an argument.",
+     "key": "-"
+    },
+    {
+     "id": 12,
+     "scale": "collaborating",
+     "text": "I do not have the patience to explore everyone's side of a problem.",
+     "key": "-"
+    },
+    {
+     "id": 13,
+     "scale": "compromising",
+     "text": "Splitting the difference usually feels like losing to me.",
+     "key": "-"
+    },
+    {
+     "id": 14,
+     "scale": "accommodating",
+     "text": "I rarely let other people have their way just to please them.",
+     "key": "-"
+    },
+    {
+     "id": 15,
+     "scale": "avoiding",
+     "text": "I bring up problems right away, even when it causes tension.",
+     "key": "-"
+    }
+   ]
+  },
+  "team": {
+   "slug": "team-role-test",
+   "name": "Team Role Test",
+   "instructions": "Think about the groups you have worked in, at work, at school or as a volunteer. Choose how well each statement describes the part you usually play.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Very unlike me"
+    },
+    {
+     "value": 2,
+     "label": "Unlike me"
+    },
+    {
+     "value": 3,
+     "label": "Neither"
+    },
+    {
+     "value": 4,
+     "label": "Like me"
+    },
+    {
+     "value": 5,
+     "label": "Very like me"
+    }
+   ],
+   "scales": [
+    {
+     "id": "coordinator",
+     "name": "Coordinator",
+     "about": "You organize the group, hand out tasks and keep everyone moving toward the goal.",
+     "features": [
+      "skill:Coordination",
+      "attr:lead",
+      "skill:Management of Personnel Resources"
+     ]
+    },
+    {
+     "id": "ideas",
+     "name": "Idea Generator",
+     "about": "You come up with new ideas and fresh ways to solve problems.",
+     "features": [
+      "riasec:A",
+      "skill:Technology Design",
+      "attr:freedom"
+     ]
+    },
+    {
+     "id": "analyst",
+     "name": "Analyst",
+     "about": "You weigh the options, check the facts and spot the weak points in a plan.",
+     "features": [
+      "riasec:I",
+      "skill:Systems Evaluation",
+      "skill:Operations Analysis"
+     ]
+    },
+    {
+     "id": "organizer",
+     "name": "Organizer",
+     "about": "You turn plans into schedules and practical steps and make sure they happen.",
+     "features": [
+      "riasec:C",
+      "skill:Time Management",
+      "skill:Management of Material Resources"
+     ]
+    },
+    {
+     "id": "supporter",
+     "name": "Supporter",
+     "about": "You keep the team working well together and help people who are struggling.",
+     "features": [
+      "skill:Social Perceptiveness",
+      "riasec:S",
+      "skill:Service Orientation"
+     ]
+    },
+    {
+     "id": "finisher",
+     "name": "Finisher",
+     "about": "You check the details, catch mistakes and make sure the work is done right.",
+     "features": [
+      "skill:Quality Control Analysis",
+      "skill:Operations Monitoring",
+      "riasec:C"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "coordinator",
+     "text": "In a group, I end up dividing the work between people.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "ideas",
+     "text": "I am usually the one with new ideas in a group.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "analyst",
+     "text": "I am good at spotting the weak points in a plan.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "organizer",
+     "text": "I turn a group's ideas into a practical plan with steps.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "supporter",
+     "text": "I help team members who are falling behind.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "finisher",
+     "text": "I check a team's work for mistakes before it is handed in.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "coordinator",
+     "text": "I keep a team focused on its goal.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "ideas",
+     "text": "I like to find unusual ways to solve problems.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "analyst",
+     "text": "I compare the options carefully before a team decides.",
+     "key": "+"
+    },
+    {
+     "id": 10,
+     "scale": "organizer",
+     "text": "I make sure deadlines and schedules are kept.",
+     "key": "+"
+    },
+    {
+     "id": 11,
+     "scale": "supporter",
+     "text": "I try to calm things down when people in a team clash.",
+     "key": "+"
+    },
+    {
+     "id": 12,
+     "scale": "finisher",
+     "text": "I stay with a task until every detail is finished.",
+     "key": "+"
+    },
+    {
+     "id": 13,
+     "scale": "coordinator",
+     "text": "I prefer to be told what my part is.",
+     "key": "-"
+    },
+    {
+     "id": 14,
+     "scale": "ideas",
+     "text": "I prefer to use methods that have worked before.",
+     "key": "-"
+    },
+    {
+     "id": 15,
+     "scale": "analyst",
+     "text": "I would rather act than spend time analyzing.",
+     "key": "-"
+    },
+    {
+     "id": 16,
+     "scale": "organizer",
+     "text": "Planning the details is not my thing.",
+     "key": "-"
+    },
+    {
+     "id": 17,
+     "scale": "supporter",
+     "text": "How team members get along is not my concern.",
+     "key": "-"
+    },
+    {
+     "id": 18,
+     "scale": "finisher",
+     "text": "I leave the final checks to someone else.",
+     "key": "-"
+    }
+   ]
+  }
+ }
+}

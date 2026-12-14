@@ -142,12 +142,12 @@ export function CareerProfile() {
             <h2 id="cp-careers" className="m-0 text-h2 leading-[1.08] tracking-[-0.03em]">
               Your top 20 careers
             </h2>
-            <label className="flex flex-col gap-1 text-small font-bold">
+            <label className="flex w-full max-w-full flex-col gap-1 text-small font-bold sm:w-auto">
               Training you are open to
               <select
                 value={maxJz}
                 onChange={(e) => setMaxJz(Number(e.target.value))}
-                className="h-11 rounded-md border-[1.5px] border-field-border bg-white px-3 text-[16px] font-normal"
+                className="h-11 w-full max-w-full rounded-md border-[1.5px] border-field-border bg-white px-3 text-[16px] font-normal"
               >
                 {JZ.map((o) => (
                   <option key={o.value} value={o.value}>
@@ -160,7 +160,7 @@ export function CareerProfile() {
           <p className="m-0 max-w-[860px] text-slate">
             Ranked on {parts.map((p) => PART_LABEL[p].toLowerCase()).join(", ")}
             {parts.length < 3 ? ". Add the missing tests above for a fuller picture" : ""}. Each number shows how a career
-            ranks against about 800 careers on that part (100 = best fit).
+            ranks against the 875 careers with a full page on that part (100 = best fit).
           </p>
           {careers === null ? (
             <p className="m-0 text-muted">Loading careers…</p>

@@ -118,6 +118,10 @@ The site never calls it "NEO" (NEO PI-R is a trademark); it is "a 120-item facet
 
 Combines saved results (browser only, `lib/resultsStore.ts`, key `ccf-results-v1`) from the Free Career Test (interests), Work Style Test (work styles; the In-Depth Big Five fills in when the Work Style Test is missing) and Work Motivation Test (motivation). Each part ranks every career; ranks become percentiles (0–100) and the overall score is their mean (`lib/scoring/profileMatch.ts`). A career needs data for every part taken. Tests save only when finished on the device, not when a shared link is opened.
 
+## 5c. Leadership, Communication, Conflict and Team Role tests (our questions)
+
+One data file (`data/tests/style-tests.json`), one scorer (`lib/scoring/styleTests.ts`), one component (`components/tests/StyleTest.tsx`), four pages. 3 statements per scale (one reversed), 3–15 per scale. Each scale lists O*NET 31.0 elements (`skill:` Skills importance from `data/processed/skills.json`, `attr:` Work Context percentiles from `career-attributes.json`, `riasec:` interest scores; `!` = low is a fit). `/style-tests-data.json` turns every element into a percentile across careers; a career's value for a scale is the mean of its elements; fit = weighted mean with weight (position)², as in the Work Motivation Test. Leadership 4 scales (Directing, Coaching, Collaborating, Inspiring), Communication 4 (Direct, Expressive, Analytical, Supportive), Conflict 5 (the five classic modes; not the commercial Thomas-Kilmann instrument), Team Role 6 (our own roles; not Belbin). Share hashes `#l=`, `#c=`, `#k=`, `#r=`.
+
 ## 6. Work Style Test (our questions)
 
 |         |                                                                                                                                                                                                               |
@@ -159,4 +163,4 @@ O*NET 31.0 no longer offers the Work Importance Locator (retired June 3, 2024), 
 
 - These tools help you explore. They are not a diagnosis, a hiring test, or career, financial or psychological advice.
 - Career data describes typical workers (O*NET) and median pay (BLS, May 2025), not a job offer.
-- Our own questions (Career Match, Career Change Quiz, Work Style Test, Work Motivation Test) have not been scientifically validated.
+- Our own questions (Career Match, Career Change Quiz, Work Style, Work Motivation, Leadership, Communication, Conflict and Team Role tests) have not been scientifically validated.

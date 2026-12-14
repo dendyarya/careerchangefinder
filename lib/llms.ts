@@ -31,6 +31,7 @@ export function llmsTxt(): string {
 - [College Major Quiz](${u("/college-major-quiz")})
 - [In-Depth Big Five Personality Test](${u("/in-depth-personality-test")}): public-domain IPIP 120-item facet inventory, 5 traits and 30 facets, with careers
 - [Career Profile](${u("/career-profile")}): combines interest, work style, motivation and personality results into one career ranking
+- [Leadership Style Test](${u("/leadership-style-test")}), [Communication Style Test](${u("/communication-style-test")}), [Conflict Style Test](${u("/conflict-style-test")}) and [Team Role Test](${u("/team-role-test")}): our own statements, careers matched with O*NET 31.0 skills, work context and interests
 - [Work Style Test](${u("/work-style-test")}): 30 statements on ten O*NET work styles, with careers that rely on them
 - [Work Motivation Test](${u("/work-motivation-test")}): eight work motivators matched to O*NET and BLS career data
 - [Transferable Skills Finder](${u("/transferable-skills")})

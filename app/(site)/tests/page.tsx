@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Free Career, Personality and College Tests",
   description:
-    "Free tests, no sign-up: an O*NET Interest Profiler career test, a Big Five personality test, work style and motivation tests and a college major quiz.",
+    "Free tests, no sign-up: an O*NET career test, Big Five personality tests, and work style, motivation, leadership, communication, conflict and team role tests.",
   path: "/tests",
 });
 
@@ -29,6 +29,16 @@ const GROUPS = [
       { href: "/in-depth-personality-test", label: "In-Depth Big Five Test (120 questions, 30 facets)" },
       { href: "/work-style-test", label: "Work Style Test" },
       { href: "/work-motivation-test", label: "Work Motivation Test" },
+    ],
+  },
+  {
+    id: "team",
+    title: "Leadership, communication and teamwork tests",
+    links: [
+      { href: "/leadership-style-test", label: "Leadership Style Test" },
+      { href: "/communication-style-test", label: "Communication Style Test" },
+      { href: "/conflict-style-test", label: "Conflict Style Test" },
+      { href: "/team-role-test", label: "Team Role Test" },
     ],
   },
   {
@@ -59,7 +69,7 @@ export default function TestsHub() {
       ))}
       <SourcesBox>
         The career test uses the O*NET Interest Profiler Short Form (USDOL/ETA, CC BY-ND 4.0, used unchanged). The Big
-        Five tests use public-domain IPIP items (50 and 120 items). The Work Style and Work Motivation tests use our own statements. Career
+        Five tests use public-domain IPIP items (50 and 120 items). The Work Style, Work Motivation, Leadership, Communication, Conflict and Team Role tests use our own statements. Career
         data: O*NET 31.0 (CC BY 4.0) and BLS OEWS May 2025.
       </SourcesBox>
     </div>
