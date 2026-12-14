@@ -156,6 +156,8 @@ export const MENUS: NavMenu[] = [
       {
         title: "Work & Team Tests",
         links: [
+          { label: "Work Style Test", href: "/work-style-test" },
+          { label: "Work Motivation Test", href: "/work-motivation-test" },
           { label: "Leadership Style Test", href: "/leadership-style-test" },
           { label: "Communication Style Test", href: "/communication-style-test" },
           { label: "Conflict Style Test", href: "/conflict-style-test" },
@@ -171,8 +173,6 @@ export const MENUS: NavMenu[] = [
           { label: "DISC Personality Test", href: "/disc-personality-test" },
           { label: "Enneagram Test", href: "/enneagram-test" },
           { label: "Emotional Intelligence Test", href: "/emotional-intelligence-test" },
-          { label: "Work Style Test", href: "/work-style-test" },
-          { label: "Work Motivation Test", href: "/work-motivation-test" },
         ],
       },
       {

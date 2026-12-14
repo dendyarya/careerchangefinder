@@ -90,24 +90,35 @@ const ENNEA_NEXT: Record<string, [string, string]> = Object.fromEntries(
 
 /** The result headline, e.g. "Your type: Type 1: The Improver, with a 9 wing (1w9)". */
 function headline(id: TestId, order: ScaleScore[]): string {
-  const [top, second] = order as [ScaleScore, ScaleScore | undefined];
-  const tie = second && second.score === top.score ? ` and ${second.name}` : "";
+  const top = order[0]!;
+  const tied = order.filter((s) => s.score === top.score);
+  const label = (s: ScaleScore) => (id === "disc" ? `${s.name} (${s.id.toUpperCase()})` : s.name);
+  const lead =
+    id === "enneagram"
+      ? "Your type"
+      : id === "emotional"
+        ? "Your strongest area"
+        : id === "team"
+          ? "Your main role"
+          : "Your main style";
+  const [, many] = NOUN[id];
+  if (tied.length === order.length) return `All ${order.length} ${many} scored the same`;
+  if (tied.length > 2) return `${lead}: a tie between ${tied.length} ${many}`;
+  if (tied.length === 2)
+    return id === "enneagram"
+      ? `${lead}: a tie between ${label(tied[0]!)} and ${label(tied[1]!)}`
+      : `${lead}: ${label(tied[0]!)} and ${label(tied[1]!)}`;
   if (id === "enneagram") {
-    if (tie) return `Your type: a tie between ${top.name} and ${second!.name}`;
     const [l, r] = ENNEA_NEXT[top.id]!;
     const sl = order.find((s) => s.id === l)!;
     const sr = order.find((s) => s.id === r)!;
     const wing = sl.score === sr.score ? null : sl.score > sr.score ? sl : sr;
     const n = top.id.slice(1);
     return wing
-      ? `Your type: ${top.name}, with a ${wing.id.slice(1)} wing (${n}w${wing.id.slice(1)})`
-      : `Your type: ${top.name}`;
+      ? `${lead}: ${top.name}, with ${wing.id === "t8" ? "an" : "a"} ${wing.id.slice(1)} wing (${n}w${wing.id.slice(1)})`
+      : `${lead}: ${top.name}`;
   }
-  if (id === "disc")
-    return `Your main style: ${top.name} (${top.id.toUpperCase()})${second && second.score === top.score ? ` and ${second.name} (${second.id.toUpperCase()})` : ""}`;
-  if (id === "emotional") return `Your strongest area: ${top.name}${tie}`;
-  if (id === "team") return `Your main role: ${top.name}${tie}`;
-  return `Your main style: ${top.name}${tie}`;
+  return `${lead}: ${label(top)}`;
 }
 const INTRO_TAIL: Record<TestId, string> = {
   leadership: "Most people use more than one style",
@@ -222,6 +233,11 @@ export function StyleTest({ id, hashKey }: { id: TestId; hashKey: string }) {
             </div>
             {careers === null ? (
               <p className="m-0 text-muted">Loading careers…</p>
+            ) : scores.every((x) => x.position === 0) ? (
+              <p className="m-0 text-muted">
+                You chose the lowest answer for every {one}, so there is nothing to match careers on. Try answering
+                again with your first reaction.
+              </p>
             ) : matches.length === 0 ? (
               <p className="m-0 text-muted">No careers match this training level. Try a wider choice.</p>
             ) : (

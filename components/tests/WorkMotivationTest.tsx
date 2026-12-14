@@ -122,6 +122,13 @@ export function WorkMotivationTest() {
             </div>
             {careers === null ? (
               <p className="m-0 text-muted">Loading careers…</p>
+            ) : scores.every((x) => x.position === 0) ? (
+              <p className="m-0 text-muted">
+                You chose the lowest answer for every motivator, so there is nothing to match careers on. Try answering
+                again with your first reaction.
+              </p>
+            ) : matches.length === 0 ? (
+              <p className="m-0 text-muted">No careers match this training level. Try a wider choice.</p>
             ) : (
               <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
                 {matches.map((c) => (
