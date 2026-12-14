@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs, FaqSection, JsonLd, PageTitle, SourcesBox } from "@/components/page/Common";
 import { BigFiveTest } from "@/components/tests/BigFiveTest";
@@ -20,6 +21,10 @@ export default function BigFivePage() {
         <p className="m-0 text-lead">
           Fifty short statements measure five broad traits: Extraversion, Agreeableness, Conscientiousness, Emotional
           Stability and Openness. Your results link to careers that fit your highest trait.
+        </p>
+        <p className="m-0 text-small text-muted">
+          Want more detail? The <Link href="/in-depth-personality-test">In-Depth Big Five Test</Link> (120 questions)
+          adds 30 facet scores.
         </p>
       </section>
       <BigFiveTest />

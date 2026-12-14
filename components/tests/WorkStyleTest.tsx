@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import ws from "@/data/tests/work-style-test.json";
 import { money } from "@/lib/format";
+import { saveResult } from "@/lib/resultsStore";
 import {
   STRONG,
   WS_ITEMS,
@@ -45,6 +46,7 @@ export function WorkStyleTest() {
     const s = scoreWorkStyles(a);
     setScores(s);
     window.history.replaceState(null, "", `#w=${encodeScores(s)}`);
+    saveResult("workStyles", { scores: s });
   }
 
   const order = scores ? ranked(scores) : [];

@@ -16,6 +16,7 @@ const GROUPS = [
     links: [
       { href: "/career-test", label: "Free Career Test (O*NET Interest Profiler)" },
       { href: "/career-change/quiz", label: "Career Change Quiz" },
+      { href: "/career-profile", label: "Your Career Profile (all results combined)" },
       { href: "/transferable-skills", label: "Transferable Skills Finder" },
     ],
   },
@@ -24,7 +25,8 @@ const GROUPS = [
     id: "personality",
     title: "Personality and work style tests",
     links: [
-      { href: "/big-five-personality-test", label: "Big Five Personality Test" },
+      { href: "/big-five-personality-test", label: "Big Five Personality Test (50 questions)" },
+      { href: "/in-depth-personality-test", label: "In-Depth Big Five Test (120 questions, 30 facets)" },
       { href: "/work-style-test", label: "Work Style Test" },
       { href: "/work-motivation-test", label: "Work Motivation Test" },
     ],
@@ -46,7 +48,7 @@ export default function TestsHub() {
       <section className="flex max-w-[920px] flex-col gap-[18px]">
         <PageTitle before="Free " highlight="career tests" />
         <p className="m-0 text-lead">
-          All tests are free, need no sign-up and run in your browser. Your answers are not sent to us or stored.
+          All tests are free, need no sign-up and run in your browser. Your answers are never sent to us; results are saved only in your browser for your Career Profile.
         </p>
       </section>
       {GROUPS.map((g) => (
@@ -57,7 +59,7 @@ export default function TestsHub() {
       ))}
       <SourcesBox>
         The career test uses the O*NET Interest Profiler Short Form (USDOL/ETA, CC BY-ND 4.0, used unchanged). The Big
-        Five test uses public-domain IPIP items. The Work Style and Work Motivation tests use our own statements. Career
+        Five tests use public-domain IPIP items (50 and 120 items). The Work Style and Work Motivation tests use our own statements. Career
         data: O*NET 31.0 (CC BY 4.0) and BLS OEWS May 2025.
       </SourcesBox>
     </div>

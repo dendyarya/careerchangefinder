@@ -1,0 +1,1093 @@
+{
+ "name": "IPIP-NEO-120 (Johnson, 2014)",
+ "source_url": "https://ipip.ori.org/30facetneo-pi-ritems.htm",
+ "source_note": "Item text, keys and facet assignment from Johnson's IPIP-NEO-120 item list (checked against Johnson, 2014, Journal of Research in Personality 51, 78-89), taken from the MIT-licensed @alheimsins/b5-johnson-120-ipip-neo-pi-r 6.0.13 package (English). Facet descriptions and result text are our own.",
+ "license": {
+  "name": "Public domain",
+  "url": "https://ipip.ori.org/",
+  "attribution": "Items from the International Personality Item Pool (IPIP), a public-domain collection of personality items (ipip.ori.org). Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory. Journal of Research in Personality, 51, 78-89."
+ },
+ "instructions": "Describe yourself as you generally are now, not as you wish to be in the future. Describe yourself as you honestly see yourself, in relation to other people you know of the same sex as you are, and roughly your same age. Indicate for each statement how accurately it describes you.",
+ "scale": [
+  {
+   "value": 1,
+   "label": "Very Inaccurate"
+  },
+  {
+   "value": 2,
+   "label": "Moderately Inaccurate"
+  },
+  {
+   "value": 3,
+   "label": "Neither Accurate Nor Inaccurate"
+  },
+  {
+   "value": 4,
+   "label": "Moderately Accurate"
+  },
+  {
+   "value": 5,
+   "label": "Very Accurate"
+  }
+ ],
+ "scoring": {
+  "method": "+keyed items score 1-5, -keyed items 6 minus the answer. Facet = sum of its 4 items (4-20); domain = sum of its 24 items (24-120). Shown as 0-100 = (sum - min) / (max - min) x 100.",
+  "bands": {
+   "low": [
+    0,
+    33
+   ],
+   "average": [
+    34,
+    66
+   ],
+   "high": [
+    67,
+    100
+   ]
+  },
+  "bands_note": "Bands split the possible range into thirds. No population norms are published with the inventory, so scores are not percentiles."
+ },
+ "work_style_map": {
+  "_note": "Our own mapping from IPIP-NEO facets to the O*NET 31.0 Work Styles used in the Work Style Test. A style's position is the mean of its facets' positions; facets marked ! count reversed.",
+  "Attention to Detail": [
+   "C2",
+   "C3"
+  ],
+  "Cautiousness": [
+   "C6"
+  ],
+  "Intellectual Curiosity": [
+   "O5"
+  ],
+  "Innovation": [
+   "O1",
+   "O2",
+   "O4"
+  ],
+  "Cooperation": [
+   "A4",
+   "A1"
+  ],
+  "Empathy": [
+   "A6",
+   "A3"
+  ],
+  "Social Orientation": [
+   "E1",
+   "E2"
+  ],
+  "Leadership Orientation": [
+   "E3"
+  ],
+  "Achievement Orientation": [
+   "C4",
+   "C5"
+  ],
+  "Stress Tolerance": [
+   "!N1",
+   "!N6"
+  ]
+ },
+ "domains": [
+  {
+   "id": "N",
+   "name": "Neuroticism",
+   "about": "How strongly and how often you feel worry, anger, sadness and stress.",
+   "low": "Calm and even-tempered; setbacks rarely knock you off balance.",
+   "high": "You feel stress and negative emotions strongly and often."
+  },
+  {
+   "id": "E",
+   "name": "Extraversion",
+   "about": "How much you seek out people, activity and excitement.",
+   "low": "Reserved and independent; you recharge on your own.",
+   "high": "Outgoing and energetic; you gain energy from people and action."
+  },
+  {
+   "id": "O",
+   "name": "Openness to Experience",
+   "about": "How much you enjoy ideas, art, feelings and new experiences.",
+   "low": "Practical and down to earth; you prefer the familiar.",
+   "high": "Curious and imaginative; you like new ideas and experiences."
+  },
+  {
+   "id": "A",
+   "name": "Agreeableness",
+   "about": "How much you trust, help and get along with others.",
+   "low": "Direct and competitive; you put your own view first.",
+   "high": "Warm and cooperative; you put getting along first."
+  },
+  {
+   "id": "C",
+   "name": "Conscientiousness",
+   "about": "How organized, careful and driven you are.",
+   "low": "Flexible and spontaneous; you prefer to keep plans loose.",
+   "high": "Organized and reliable; you plan ahead and follow through."
+  }
+ ],
+ "facets": [
+  {
+   "code": "N1",
+   "domain": "N",
+   "name": "Anxiety",
+   "about": "Worry and nervousness about what might go wrong.",
+   "low": "Rarely worried; relaxed about the future.",
+   "high": "Often worried or on edge."
+  },
+  {
+   "code": "N2",
+   "domain": "N",
+   "name": "Anger",
+   "about": "How quickly you get irritated or angry.",
+   "low": "Slow to anger; hard to provoke.",
+   "high": "Quick to feel irritated or angry."
+  },
+  {
+   "code": "N3",
+   "domain": "N",
+   "name": "Depression",
+   "about": "How often you feel low, discouraged or down.",
+   "low": "Rarely feel down for long.",
+   "high": "Often feel low or discouraged."
+  },
+  {
+   "code": "N4",
+   "domain": "N",
+   "name": "Self-Consciousness",
+   "about": "How uneasy you feel around others or in the spotlight.",
+   "low": "Comfortable in social situations.",
+   "high": "Easily embarrassed or self-aware around others."
+  },
+  {
+   "code": "N5",
+   "domain": "N",
+   "name": "Immoderation",
+   "about": "How hard it is to resist cravings and urges.",
+   "low": "Resist temptation easily.",
+   "high": "Find it hard to resist urges and cravings."
+  },
+  {
+   "code": "N6",
+   "domain": "N",
+   "name": "Vulnerability",
+   "about": "How you cope under heavy pressure or in a crisis.",
+   "low": "Stay steady under pressure.",
+   "high": "Feel overwhelmed when pressure builds."
+  },
+  {
+   "code": "E1",
+   "domain": "E",
+   "name": "Friendliness",
+   "about": "How warmly and easily you connect with people.",
+   "low": "Reserved with people you do not know well.",
+   "high": "Warm and quick to make friends."
+  },
+  {
+   "code": "E2",
+   "domain": "E",
+   "name": "Gregariousness",
+   "about": "How much you enjoy groups and crowds.",
+   "low": "Prefer small groups or time alone.",
+   "high": "Enjoy crowds, parties and busy places."
+  },
+  {
+   "code": "E3",
+   "domain": "E",
+   "name": "Assertiveness",
+   "about": "How readily you take charge and speak up.",
+   "low": "Happy to let others lead.",
+   "high": "Take charge and speak up easily."
+  },
+  {
+   "code": "E4",
+   "domain": "E",
+   "name": "Activity Level",
+   "about": "How fast-paced and busy you like your life.",
+   "low": "Prefer a relaxed, unhurried pace.",
+   "high": "Like to stay busy and on the go."
+  },
+  {
+   "code": "E5",
+   "domain": "E",
+   "name": "Excitement-Seeking",
+   "about": "How much you seek thrills and stimulation.",
+   "low": "Prefer calm and quiet.",
+   "high": "Seek out excitement and new thrills."
+  },
+  {
+   "code": "E6",
+   "domain": "E",
+   "name": "Cheerfulness",
+   "about": "How often you feel joy, enthusiasm and good humor.",
+   "low": "Serious and low-key.",
+   "high": "Cheerful, upbeat and quick to laugh."
+  },
+  {
+   "code": "O1",
+   "domain": "O",
+   "name": "Imagination",
+   "about": "How much you daydream and use your imagination.",
+   "low": "Focused on the here and now.",
+   "high": "Rich imagination; often lost in thought."
+  },
+  {
+   "code": "O2",
+   "domain": "O",
+   "name": "Artistic Interests",
+   "about": "How much you value art, music and beauty.",
+   "low": "Art and beauty matter little to you.",
+   "high": "Moved by art, music and nature."
+  },
+  {
+   "code": "O3",
+   "domain": "O",
+   "name": "Emotionality",
+   "about": "How aware you are of your own feelings.",
+   "low": "Rarely dwell on your feelings.",
+   "high": "Feel and notice your emotions deeply."
+  },
+  {
+   "code": "O4",
+   "domain": "O",
+   "name": "Adventurousness",
+   "about": "How much you like variety and trying new things.",
+   "low": "Prefer routines and the familiar.",
+   "high": "Love variety, travel and trying new things."
+  },
+  {
+   "code": "O5",
+   "domain": "O",
+   "name": "Intellect",
+   "about": "How much you enjoy ideas, puzzles and debate.",
+   "low": "Prefer practical matters to abstract ideas.",
+   "high": "Enjoy complex ideas and intellectual challenges."
+  },
+  {
+   "code": "O6",
+   "domain": "O",
+   "name": "Liberalism",
+   "about": "How open you are to questioning traditions and rules (Johnson labels it Liberalism; two items ask about voting).",
+   "low": "Value tradition and established rules.",
+   "high": "Open to questioning traditions and rules."
+  },
+  {
+   "code": "A1",
+   "domain": "A",
+   "name": "Trust",
+   "about": "How much you assume others mean well.",
+   "low": "Cautious about other people's motives.",
+   "high": "Assume people are honest and mean well."
+  },
+  {
+   "code": "A2",
+   "domain": "A",
+   "name": "Morality",
+   "about": "How straightforward and sincere you are with others.",
+   "low": "Willing to bend the truth to get ahead.",
+   "high": "Straightforward and sincere."
+  },
+  {
+   "code": "A3",
+   "domain": "A",
+   "name": "Altruism",
+   "about": "How much you enjoy helping others.",
+   "low": "Focus on your own tasks first.",
+   "high": "Go out of your way to help others."
+  },
+  {
+   "code": "A4",
+   "domain": "A",
+   "name": "Cooperation",
+   "about": "How much you avoid conflict and confrontation.",
+   "low": "Willing to argue and confront.",
+   "high": "Avoid conflict and prefer to compromise."
+  },
+  {
+   "code": "A5",
+   "domain": "A",
+   "name": "Modesty",
+   "about": "How little you like to talk about yourself and your achievements.",
+   "low": "Confident and happy to promote yourself.",
+   "high": "Modest; dislike being the center of attention."
+  },
+  {
+   "code": "A6",
+   "domain": "A",
+   "name": "Sympathy",
+   "about": "How much you feel for people who are suffering.",
+   "low": "Tough-minded and objective.",
+   "high": "Feel deeply for people in need."
+  },
+  {
+   "code": "C1",
+   "domain": "C",
+   "name": "Self-Efficacy",
+   "about": "How capable you feel of getting things done.",
+   "low": "Unsure you can handle hard tasks.",
+   "high": "Confident you can handle what comes up."
+  },
+  {
+   "code": "C2",
+   "domain": "C",
+   "name": "Orderliness",
+   "about": "How much you like order, tidiness and structure.",
+   "low": "Comfortable with some mess.",
+   "high": "Like things neat, planned and in order."
+  },
+  {
+   "code": "C3",
+   "domain": "C",
+   "name": "Dutifulness",
+   "about": "How strongly you feel bound by duty and promises.",
+   "low": "Treat rules and promises flexibly.",
+   "high": "Keep promises and follow the rules."
+  },
+  {
+   "code": "C4",
+   "domain": "C",
+   "name": "Achievement-Striving",
+   "about": "How hard you push yourself toward goals.",
+   "low": "Content with doing enough.",
+   "high": "Set high goals and work hard to reach them."
+  },
+  {
+   "code": "C5",
+   "domain": "C",
+   "name": "Self-Discipline",
+   "about": "How well you start and finish tasks without distraction.",
+   "low": "Put things off or get distracted.",
+   "high": "Get started and stay on task."
+  },
+  {
+   "code": "C6",
+   "domain": "C",
+   "name": "Cautiousness",
+   "about": "How much you think before you act.",
+   "low": "Act quickly and spontaneously.",
+   "high": "Think carefully before acting."
+  }
+ ],
+ "items": [
+  {
+   "id": 1,
+   "text": "Worry about things",
+   "key": "+",
+   "facet": "N1"
+  },
+  {
+   "id": 2,
+   "text": "Make friends easily",
+   "key": "+",
+   "facet": "E1"
+  },
+  {
+   "id": 3,
+   "text": "Have a vivid imagination",
+   "key": "+",
+   "facet": "O1"
+  },
+  {
+   "id": 4,
+   "text": "Trust others",
+   "key": "+",
+   "facet": "A1"
+  },
+  {
+   "id": 5,
+   "text": "Complete tasks successfully",
+   "key": "+",
+   "facet": "C1"
+  },
+  {
+   "id": 6,
+   "text": "Get angry easily",
+   "key": "+",
+   "facet": "N2"
+  },
+  {
+   "id": 7,
+   "text": "Love large parties",
+   "key": "+",
+   "facet": "E2"
+  },
+  {
+   "id": 8,
+   "text": "Believe in the importance of art",
+   "key": "+",
+   "facet": "O2"
+  },
+  {
+   "id": 9,
+   "text": "Use others for my own ends",
+   "key": "-",
+   "facet": "A2"
+  },
+  {
+   "id": 10,
+   "text": "Like to tidy up",
+   "key": "+",
+   "facet": "C2"
+  },
+  {
+   "id": 11,
+   "text": "Often feel blue",
+   "key": "+",
+   "facet": "N3"
+  },
+  {
+   "id": 12,
+   "text": "Take charge",
+   "key": "+",
+   "facet": "E3"
+  },
+  {
+   "id": 13,
+   "text": "Experience my emotions intensely",
+   "key": "+",
+   "facet": "O3"
+  },
+  {
+   "id": 14,
+   "text": "Love to help others",
+   "key": "+",
+   "facet": "A3"
+  },
+  {
+   "id": 15,
+   "text": "Keep my promises",
+   "key": "+",
+   "facet": "C3"
+  },
+  {
+   "id": 16,
+   "text": "Find it difficult to approach others",
+   "key": "+",
+   "facet": "N4"
+  },
+  {
+   "id": 17,
+   "text": "Am always busy",
+   "key": "+",
+   "facet": "E4"
+  },
+  {
+   "id": 18,
+   "text": "Prefer variety to routine",
+   "key": "+",
+   "facet": "O4"
+  },
+  {
+   "id": 19,
+   "text": "Love a good fight",
+   "key": "-",
+   "facet": "A4"
+  },
+  {
+   "id": 20,
+   "text": "Work hard",
+   "key": "+",
+   "facet": "C4"
+  },
+  {
+   "id": 21,
+   "text": "Go on binges",
+   "key": "+",
+   "facet": "N5"
+  },
+  {
+   "id": 22,
+   "text": "Love excitement",
+   "key": "+",
+   "facet": "E5"
+  },
+  {
+   "id": 23,
+   "text": "Love to read challenging material",
+   "key": "+",
+   "facet": "O5"
+  },
+  {
+   "id": 24,
+   "text": "Believe that I am better than others",
+   "key": "-",
+   "facet": "A5"
+  },
+  {
+   "id": 25,
+   "text": "Am always prepared",
+   "key": "+",
+   "facet": "C5"
+  },
+  {
+   "id": 26,
+   "text": "Panic easily",
+   "key": "+",
+   "facet": "N6"
+  },
+  {
+   "id": 27,
+   "text": "Radiate joy",
+   "key": "+",
+   "facet": "E6"
+  },
+  {
+   "id": 28,
+   "text": "Tend to vote for liberal political candidates",
+   "key": "+",
+   "facet": "O6"
+  },
+  {
+   "id": 29,
+   "text": "Sympathize with the homeless",
+   "key": "+",
+   "facet": "A6"
+  },
+  {
+   "id": 30,
+   "text": "Jump into things without thinking",
+   "key": "-",
+   "facet": "C6"
+  },
+  {
+   "id": 31,
+   "text": "Fear for the worst",
+   "key": "+",
+   "facet": "N1"
+  },
+  {
+   "id": 32,
+   "text": "Feel comfortable around people",
+   "key": "+",
+   "facet": "E1"
+  },
+  {
+   "id": 33,
+   "text": "Enjoy wild flights of fantasy",
+   "key": "+",
+   "facet": "O1"
+  },
+  {
+   "id": 34,
+   "text": "Believe that others have good intentions",
+   "key": "+",
+   "facet": "A1"
+  },
+  {
+   "id": 35,
+   "text": "Excel in what I do",
+   "key": "+",
+   "facet": "C1"
+  },
+  {
+   "id": 36,
+   "text": "Get irritated easily",
+   "key": "+",
+   "facet": "N2"
+  },
+  {
+   "id": 37,
+   "text": "Talk to a lot of different people at parties",
+   "key": "+",
+   "facet": "E2"
+  },
+  {
+   "id": 38,
+   "text": "See beauty in things that others might not notice",
+   "key": "+",
+   "facet": "O2"
+  },
+  {
+   "id": 39,
+   "text": "Cheat to get ahead",
+   "key": "-",
+   "facet": "A2"
+  },
+  {
+   "id": 40,
+   "text": "Often forget to put things back in their proper place",
+   "key": "-",
+   "facet": "C2"
+  },
+  {
+   "id": 41,
+   "text": "Dislike myself",
+   "key": "+",
+   "facet": "N3"
+  },
+  {
+   "id": 42,
+   "text": "Try to lead others",
+   "key": "+",
+   "facet": "E3"
+  },
+  {
+   "id": 43,
+   "text": "Feel others' emotions",
+   "key": "+",
+   "facet": "O3"
+  },
+  {
+   "id": 44,
+   "text": "Am concerned about others",
+   "key": "+",
+   "facet": "A3"
+  },
+  {
+   "id": 45,
+   "text": "Tell the truth",
+   "key": "+",
+   "facet": "C3"
+  },
+  {
+   "id": 46,
+   "text": "Am afraid to draw attention to myself",
+   "key": "+",
+   "facet": "N4"
+  },
+  {
+   "id": 47,
+   "text": "Am always on the go",
+   "key": "+",
+   "facet": "E4"
+  },
+  {
+   "id": 48,
+   "text": "Prefer to stick with things that I know",
+   "key": "-",
+   "facet": "O4"
+  },
+  {
+   "id": 49,
+   "text": "Yell at people",
+   "key": "-",
+   "facet": "A4"
+  },
+  {
+   "id": 50,
+   "text": "Do more than what's expected of me",
+   "key": "+",
+   "facet": "C4"
+  },
+  {
+   "id": 51,
+   "text": "Rarely overindulge",
+   "key": "-",
+   "facet": "N5"
+  },
+  {
+   "id": 52,
+   "text": "Seek adventure",
+   "key": "+",
+   "facet": "E5"
+  },
+  {
+   "id": 53,
+   "text": "Avoid philosophical discussions",
+   "key": "-",
+   "facet": "O5"
+  },
+  {
+   "id": 54,
+   "text": "Think highly of myself",
+   "key": "-",
+   "facet": "A5"
+  },
+  {
+   "id": 55,
+   "text": "Carry out my plans",
+   "key": "+",
+   "facet": "C5"
+  },
+  {
+   "id": 56,
+   "text": "Become overwhelmed by events",
+   "key": "+",
+   "facet": "N6"
+  },
+  {
+   "id": 57,
+   "text": "Have a lot of fun",
+   "key": "+",
+   "facet": "E6"
+  },
+  {
+   "id": 58,
+   "text": "Believe that there is no absolute right and wrong",
+   "key": "+",
+   "facet": "O6"
+  },
+  {
+   "id": 59,
+   "text": "Feel sympathy for those who are worse off than myself",
+   "key": "+",
+   "facet": "A6"
+  },
+  {
+   "id": 60,
+   "text": "Make rash decisions",
+   "key": "-",
+   "facet": "C6"
+  },
+  {
+   "id": 61,
+   "text": "Am afraid of many things",
+   "key": "+",
+   "facet": "N1"
+  },
+  {
+   "id": 62,
+   "text": "Avoid contacts with others",
+   "key": "-",
+   "facet": "E1"
+  },
+  {
+   "id": 63,
+   "text": "Love to daydream",
+   "key": "+",
+   "facet": "O1"
+  },
+  {
+   "id": 64,
+   "text": "Trust what people say",
+   "key": "+",
+   "facet": "A1"
+  },
+  {
+   "id": 65,
+   "text": "Handle tasks smoothly",
+   "key": "+",
+   "facet": "C1"
+  },
+  {
+   "id": 66,
+   "text": "Lose my temper",
+   "key": "+",
+   "facet": "N2"
+  },
+  {
+   "id": 67,
+   "text": "Prefer to be alone",
+   "key": "-",
+   "facet": "E2"
+  },
+  {
+   "id": 68,
+   "text": "Do not like poetry",
+   "key": "-",
+   "facet": "O2"
+  },
+  {
+   "id": 69,
+   "text": "Take advantage of others",
+   "key": "-",
+   "facet": "A2"
+  },
+  {
+   "id": 70,
+   "text": "Leave a mess in my room",
+   "key": "-",
+   "facet": "C2"
+  },
+  {
+   "id": 71,
+   "text": "Am often down in the dumps",
+   "key": "+",
+   "facet": "N3"
+  },
+  {
+   "id": 72,
+   "text": "Take control of things",
+   "key": "+",
+   "facet": "E3"
+  },
+  {
+   "id": 73,
+   "text": "Rarely notice my emotional reactions",
+   "key": "-",
+   "facet": "O3"
+  },
+  {
+   "id": 74,
+   "text": "Am indifferent to the feelings of others",
+   "key": "-",
+   "facet": "A3"
+  },
+  {
+   "id": 75,
+   "text": "Break rules",
+   "key": "-",
+   "facet": "C3"
+  },
+  {
+   "id": 76,
+   "text": "Only feel comfortable with friends",
+   "key": "+",
+   "facet": "N4"
+  },
+  {
+   "id": 77,
+   "text": "Do a lot in my spare time",
+   "key": "+",
+   "facet": "E4"
+  },
+  {
+   "id": 78,
+   "text": "Dislike changes",
+   "key": "-",
+   "facet": "O4"
+  },
+  {
+   "id": 79,
+   "text": "Insult people",
+   "key": "-",
+   "facet": "A4"
+  },
+  {
+   "id": 80,
+   "text": "Do just enough work to get by",
+   "key": "-",
+   "facet": "C4"
+  },
+  {
+   "id": 81,
+   "text": "Easily resist temptations",
+   "key": "-",
+   "facet": "N5"
+  },
+  {
+   "id": 82,
+   "text": "Enjoy being reckless",
+   "key": "+",
+   "facet": "E5"
+  },
+  {
+   "id": 83,
+   "text": "Have difficulty understanding abstract ideas",
+   "key": "-",
+   "facet": "O5"
+  },
+  {
+   "id": 84,
+   "text": "Have a high opinion of myself",
+   "key": "-",
+   "facet": "A5"
+  },
+  {
+   "id": 85,
+   "text": "Waste my time",
+   "key": "-",
+   "facet": "C5"
+  },
+  {
+   "id": 86,
+   "text": "Feel that I'm unable to deal with things",
+   "key": "+",
+   "facet": "N6"
+  },
+  {
+   "id": 87,
+   "text": "Love life",
+   "key": "+",
+   "facet": "E6"
+  },
+  {
+   "id": 88,
+   "text": "Tend to vote for conservative political candidates",
+   "key": "-",
+   "facet": "O6"
+  },
+  {
+   "id": 89,
+   "text": "Am not interested in other people's problems",
+   "key": "-",
+   "facet": "A6"
+  },
+  {
+   "id": 90,
+   "text": "Rush into things",
+   "key": "-",
+   "facet": "C6"
+  },
+  {
+   "id": 91,
+   "text": "Get stressed out easily",
+   "key": "+",
+   "facet": "N1"
+  },
+  {
+   "id": 92,
+   "text": "Keep others at a distance",
+   "key": "-",
+   "facet": "E1"
+  },
+  {
+   "id": 93,
+   "text": "Like to get lost in thought",
+   "key": "+",
+   "facet": "O1"
+  },
+  {
+   "id": 94,
+   "text": "Distrust people",
+   "key": "-",
+   "facet": "A1"
+  },
+  {
+   "id": 95,
+   "text": "Know how to get things done",
+   "key": "+",
+   "facet": "C1"
+  },
+  {
+   "id": 96,
+   "text": "Am not easily annoyed",
+   "key": "-",
+   "facet": "N2"
+  },
+  {
+   "id": 97,
+   "text": "Avoid crowds",
+   "key": "-",
+   "facet": "E2"
+  },
+  {
+   "id": 98,
+   "text": "Do not enjoy going to art museums",
+   "key": "-",
+   "facet": "O2"
+  },
+  {
+   "id": 99,
+   "text": "Obstruct others' plans",
+   "key": "-",
+   "facet": "A2"
+  },
+  {
+   "id": 100,
+   "text": "Leave my belongings around",
+   "key": "-",
+   "facet": "C2"
+  },
+  {
+   "id": 101,
+   "text": "Feel comfortable with myself",
+   "key": "-",
+   "facet": "N3"
+  },
+  {
+   "id": 102,
+   "text": "Wait for others to lead the way",
+   "key": "-",
+   "facet": "E3"
+  },
+  {
+   "id": 103,
+   "text": "Don't understand people who get emotional",
+   "key": "-",
+   "facet": "O3"
+  },
+  {
+   "id": 104,
+   "text": "Take no time for others",
+   "key": "-",
+   "facet": "A3"
+  },
+  {
+   "id": 105,
+   "text": "Break my promises",
+   "key": "-",
+   "facet": "C3"
+  },
+  {
+   "id": 106,
+   "text": "Am not bothered by difficult social situations",
+   "key": "-",
+   "facet": "N4"
+  },
+  {
+   "id": 107,
+   "text": "Like to take it easy",
+   "key": "-",
+   "facet": "E4"
+  },
+  {
+   "id": 108,
+   "text": "Am attached to conventional ways",
+   "key": "-",
+   "facet": "O4"
+  },
+  {
+   "id": 109,
+   "text": "Get back at others",
+   "key": "-",
+   "facet": "A4"
+  },
+  {
+   "id": 110,
+   "text": "Put little time and effort into my work",
+   "key": "-",
+   "facet": "C4"
+  },
+  {
+   "id": 111,
+   "text": "Am able to control my cravings",
+   "key": "-",
+   "facet": "N5"
+  },
+  {
+   "id": 112,
+   "text": "Act wild and crazy",
+   "key": "+",
+   "facet": "E5"
+  },
+  {
+   "id": 113,
+   "text": "Am not interested in theoretical discussions",
+   "key": "-",
+   "facet": "O5"
+  },
+  {
+   "id": 114,
+   "text": "Boast about my virtues",
+   "key": "-",
+   "facet": "A5"
+  },
+  {
+   "id": 115,
+   "text": "Have difficulty starting tasks",
+   "key": "-",
+   "facet": "C5"
+  },
+  {
+   "id": 116,
+   "text": "Remain calm under pressure",
+   "key": "-",
+   "facet": "N6"
+  },
+  {
+   "id": 117,
+   "text": "Look at the bright side of life",
+   "key": "+",
+   "facet": "E6"
+  },
+  {
+   "id": 118,
+   "text": "Believe that we should be tough on crime",
+   "key": "-",
+   "facet": "O6"
+  },
+  {
+   "id": 119,
+   "text": "Try not to think about the needy",
+   "key": "-",
+   "facet": "A6"
+  },
+  {
+   "id": 120,
+   "text": "Act without thinking",
+   "key": "-",
+   "facet": "C6"
+  }
+ ]
+}

@@ -6,6 +6,7 @@ import ip from "@/data/tests/interest-profiler.json";
 import cm from "@/data/tests/career-match.json";
 import { JobPicker } from "@/components/career-change/JobPicker";
 import { money, payChangeTone, signedPct } from "@/lib/format";
+import { saveResult } from "@/lib/resultsStore";
 import { AREA_TEXT } from "@/lib/riasecText";
 import { rankCareers, readAnswers, type CareerAttrs, type CmAnswers } from "@/lib/scoring/careerMatch";
 import {
@@ -124,6 +125,7 @@ export function CareerTest() {
     setScores(r.scores);
     setZone(Math.min(readAnswers(c).maxJobZone, 5));
     window.history.replaceState(null, "", encode(r.scores, c));
+    saveResult("interests", { scores: r.scores });
     try {
       localStorage.removeItem(KEY);
     } catch {

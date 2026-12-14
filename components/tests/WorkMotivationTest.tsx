@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import wm from "@/data/tests/work-motivation-test.json";
 import { money } from "@/lib/format";
+import { saveResult } from "@/lib/resultsStore";
 import {
   WM_ITEMS,
   decodeScores,
@@ -54,6 +55,7 @@ export function WorkMotivationTest() {
     const s = scoreWorkMotivation(a);
     setScores(s);
     window.history.replaceState(null, "", `#m=${encodeScores(s)}`);
+    saveResult("motivation", { scores: s });
   }
 
   const order = scores ? ranked(scores) : [];

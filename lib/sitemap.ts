@@ -47,6 +47,8 @@ export async function sitemapEntries(name: SitemapName): Promise<Entry[]> {
         "/college-major-quiz",
         "/work-style-test",
         "/work-motivation-test",
+        "/in-depth-personality-test",
+        "/career-profile",
         "/transferable-skills",
         "/tests",
         "/tests/results/big-five",

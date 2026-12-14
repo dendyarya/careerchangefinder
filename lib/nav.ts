@@ -149,6 +149,7 @@ export const MENUS: NavMenu[] = [
         links: [
           { label: "Free Career Test", href: "/career-test" },
           { label: "Career Change Quiz", href: "/career-change/quiz" },
+          { label: "Your Career Profile", href: "/career-profile" },
         ],
       },
       { title: "College Tests", links: [{ label: "College Major Quiz", href: "/college-major-quiz" }] },
@@ -156,6 +157,7 @@ export const MENUS: NavMenu[] = [
         title: "Personality Tests",
         links: [
           { label: "Big Five Personality Test", href: "/big-five-personality-test" },
+          { label: "In-Depth Big Five Test", href: "/in-depth-personality-test" },
           { label: "Work Style Test", href: "/work-style-test" },
           { label: "Work Motivation Test", href: "/work-motivation-test" },
         ],

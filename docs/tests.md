@@ -101,9 +101,22 @@ We do not use the name "NEO", MBTI types, or any clinical wording.
 
 Any answer worth 0 or 1 adds its tip to the action plan. This is a planning checklist, not a scientific test, and the page says so.
 
-## 5. Big Five Facets Test (phase 4)
+## 5. In-Depth Big Five Test (/in-depth-personality-test)
 
-Not built yet. Planned: IPIP-NEO-120 items (public domain). It must not be called "NEO" on the site.
+| | |
+| --- | --- |
+| Items | Johnson's (2014) 120-item IPIP facet inventory, public domain: 120 statements, 4 per facet, 30 facets in 5 domains, text and keys unchanged (`data/tests/big-five-ipip120.json`; source and check in `source_note`) |
+| Scale | IPIP's 1–5 accuracy scale; −keyed items count 6 minus the answer |
+| Scores | facet = 4 items (4–20), domain = 24 items (24–120), shown 0–100 within the possible range; bands are thirds (0–33 low, 34–66 average, 67–100 high). No population norms, so not percentiles |
+| Careers | our own facet → O*NET Work Style map (`work_style_map`), style position = mean of its facets (Stress Tolerance = low Anxiety + low Vulnerability), then the Work Style Test matching |
+| Share | `#f=` + 30 two-digit facet sums |
+| Code | `lib/scoring/bigFive120.ts`, `components/tests/BigFive120Test.tsx`, tests in `lib/scoring/__tests__/bigFive120.test.ts` |
+
+The site never calls it "NEO" (NEO PI-R is a trademark); it is "a 120-item facet inventory by John A. Johnson".
+
+## 5b. Career Profile (/career-profile)
+
+Combines saved results (browser only, `lib/resultsStore.ts`, key `ccf-results-v1`) from the Free Career Test (interests), Work Style Test (work styles; the In-Depth Big Five fills in when the Work Style Test is missing) and Work Motivation Test (motivation). Each part ranks every career; ranks become percentiles (0–100) and the overall score is their mean (`lib/scoring/profileMatch.ts`). A career needs data for every part taken. Tests save only when finished on the device, not when a shared link is opened.
 
 ## 6. Work Style Test (our questions)
 
