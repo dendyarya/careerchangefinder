@@ -1,5 +1,5 @@
 {
- "_note": "Our own statements (not validated tests), 3-6 per scale, at least one reversed. Career links: each scale lists O*NET 31.0 data elements (skill = Skills importance, attr = Work Context percentiles from career-attributes.json, riasec = O*NET interest score; '!' means low is a fit). Each element is a percentile across careers; a scale's career value is the mean of its elements.",
+ "_note": "Our own statements (not validated tests), 1-6 per scale (the Skills Assessment rates each O*NET skill once); multi-statement scales have at least one reversed. Career links: each scale lists O*NET 31.0 data elements (skill = Skills importance, attr = Work Context percentiles from career-attributes.json, riasec = O*NET interest score; '!' means low is a fit). Each element is a percentile across careers; a scale's career value is the mean of its elements.",
  "tests": {
   "leadership": {
    "slug": "leadership-style-test",
@@ -1401,6 +1401,1048 @@
      "id": 20,
      "scale": "relationship_management",
      "text": "My relationships at work often become tense.",
+     "key": "-"
+    }
+   ]
+  },
+  "values": {
+   "slug": "personal-values-test",
+   "name": "Personal Values Test",
+   "instructions": "Think about what matters most to you in life, not only at work. Choose how well each statement describes you.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Very unlike me"
+    },
+    {
+     "value": 2,
+     "label": "Unlike me"
+    },
+    {
+     "value": 3,
+     "label": "Neither"
+    },
+    {
+     "value": 4,
+     "label": "Like me"
+    },
+    {
+     "value": 5,
+     "label": "Very like me"
+    }
+   ],
+   "scales": [
+    {
+     "id": "self_direction",
+     "name": "Self-direction",
+     "about": "Thinking for yourself, choosing your own goals and having freedom in how you work.",
+     "features": [
+      "attr:freedom",
+      "riasec:A",
+      "riasec:I"
+     ]
+    },
+    {
+     "id": "stimulation",
+     "name": "Stimulation",
+     "about": "Variety, excitement and new challenges.",
+     "features": [
+      "attr:!repetition",
+      "attr:!regular_schedule",
+      "attr:outdoors"
+     ]
+    },
+    {
+     "id": "enjoyment",
+     "name": "Enjoyment",
+     "about": "Pleasure, fun and time for the things you like.",
+     "features": [
+      "attr:!long_hours",
+      "attr:!time_pressure"
+     ]
+    },
+    {
+     "id": "achievement",
+     "name": "Achievement",
+     "about": "Being successful and showing what you can do.",
+     "features": [
+      "attr:competition",
+      "riasec:E",
+      "attr:pay"
+     ]
+    },
+    {
+     "id": "power",
+     "name": "Power",
+     "about": "Status, influence and control over people and resources.",
+     "features": [
+      "attr:lead",
+      "skill:Management of Personnel Resources",
+      "skill:Management of Financial Resources"
+     ]
+    },
+    {
+     "id": "security",
+     "name": "Security",
+     "about": "Safety, stability and a predictable life.",
+     "features": [
+      "attr:regular_schedule",
+      "attr:!hazard"
+     ]
+    },
+    {
+     "id": "conformity",
+     "name": "Conformity",
+     "about": "Following rules, meeting expectations and not upsetting others.",
+     "features": [
+      "riasec:C",
+      "attr:conscientiousness"
+     ]
+    },
+    {
+     "id": "tradition",
+     "name": "Tradition",
+     "about": "Respect for customs, faith or the ways things have always been done.",
+     "features": [
+      "riasec:C",
+      "attr:repetition"
+     ]
+    },
+    {
+     "id": "benevolence",
+     "name": "Benevolence",
+     "about": "Caring for the people close to you: family, friends, coworkers.",
+     "features": [
+      "riasec:S",
+      "skill:Service Orientation",
+      "attr:agreeableness"
+     ]
+    },
+    {
+     "id": "universalism",
+     "name": "Universalism",
+     "about": "Fairness, tolerance and protecting people and nature everywhere.",
+     "features": [
+      "riasec:S",
+      "riasec:I",
+      "attr:openness"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "self_direction",
+     "text": "It is important to me to make my own decisions about what I do.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "stimulation",
+     "text": "I look for adventure and new experiences.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "enjoyment",
+     "text": "Having a good time is important to me.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "achievement",
+     "text": "Being very successful is important to me.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "power",
+     "text": "I want to be the one who makes the decisions.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "security",
+     "text": "It is important to me to live in safe surroundings.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "conformity",
+     "text": "I believe people should follow the rules, even when no one is watching.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "tradition",
+     "text": "I respect the customs and traditions I grew up with.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "benevolence",
+     "text": "I go out of my way to help the people close to me.",
+     "key": "+"
+    },
+    {
+     "id": 10,
+     "scale": "universalism",
+     "text": "I think everyone should be treated equally, even people I do not know.",
+     "key": "+"
+    },
+    {
+     "id": 11,
+     "scale": "self_direction",
+     "text": "I like to come up with my own ideas and do things my own way.",
+     "key": "+"
+    },
+    {
+     "id": 12,
+     "scale": "stimulation",
+     "text": "I like doing many different things in life.",
+     "key": "+"
+    },
+    {
+     "id": 13,
+     "scale": "enjoyment",
+     "text": "I make time for the things I enjoy.",
+     "key": "+"
+    },
+    {
+     "id": 14,
+     "scale": "achievement",
+     "text": "I want people to admire what I achieve.",
+     "key": "+"
+    },
+    {
+     "id": 15,
+     "scale": "power",
+     "text": "It matters to me to have money and possessions.",
+     "key": "+"
+    },
+    {
+     "id": 16,
+     "scale": "security",
+     "text": "I value a stable job and a steady income over a risky opportunity.",
+     "key": "+"
+    },
+    {
+     "id": 17,
+     "scale": "conformity",
+     "text": "I try never to do things that people would say are wrong.",
+     "key": "+"
+    },
+    {
+     "id": 18,
+     "scale": "tradition",
+     "text": "I think it is best to do things the way they have always been done.",
+     "key": "+"
+    },
+    {
+     "id": 19,
+     "scale": "benevolence",
+     "text": "Being loyal to my friends and family matters a lot to me.",
+     "key": "+"
+    },
+    {
+     "id": 20,
+     "scale": "universalism",
+     "text": "Protecting the environment is important to me.",
+     "key": "+"
+    },
+    {
+     "id": 21,
+     "scale": "self_direction",
+     "text": "I am happy to let others decide how I should do my work.",
+     "key": "-"
+    },
+    {
+     "id": 22,
+     "scale": "stimulation",
+     "text": "I prefer a quiet life with few surprises.",
+     "key": "-"
+    },
+    {
+     "id": 23,
+     "scale": "enjoyment",
+     "text": "I rarely treat myself; enjoyment can wait.",
+     "key": "-"
+    },
+    {
+     "id": 24,
+     "scale": "achievement",
+     "text": "Getting ahead is not something I care much about.",
+     "key": "-"
+    },
+    {
+     "id": 25,
+     "scale": "power",
+     "text": "I have no wish to be in charge of others.",
+     "key": "-"
+    },
+    {
+     "id": 26,
+     "scale": "security",
+     "text": "I do not mind uncertainty about my income.",
+     "key": "-"
+    },
+    {
+     "id": 27,
+     "scale": "conformity",
+     "text": "I break rules when I think they are pointless.",
+     "key": "-"
+    },
+    {
+     "id": 28,
+     "scale": "tradition",
+     "text": "Old customs mean little to me.",
+     "key": "-"
+    },
+    {
+     "id": 29,
+     "scale": "benevolence",
+     "text": "I rarely put other people's needs before my own.",
+     "key": "-"
+    },
+    {
+     "id": 30,
+     "scale": "universalism",
+     "text": "Problems in other parts of the world are not my concern.",
+     "key": "-"
+    }
+   ]
+  },
+  "skills": {
+   "slug": "skills-assessment-test",
+   "name": "Skills Assessment Test",
+   "instructions": "Rate how good you are at each skill today, from work, school, volunteering or hobbies. Be honest: nobody else sees your answers.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Not good at this"
+    },
+    {
+     "value": 2,
+     "label": "A little"
+    },
+    {
+     "value": 3,
+     "label": "Fairly good"
+    },
+    {
+     "value": 4,
+     "label": "Good"
+    },
+    {
+     "value": 5,
+     "label": "Very good"
+    }
+   ],
+   "scales": [
+    {
+     "id": "complex_problem_solving",
+     "name": "Complex Problem Solving",
+     "about": "Breaking down complicated problems, weighing options and putting a solution in place.",
+     "features": [
+      "skill:Complex Problem Solving"
+     ]
+    },
+    {
+     "id": "coordination",
+     "name": "Coordination",
+     "about": "Adjusting what you do to what others are doing so the work fits together.",
+     "features": [
+      "skill:Coordination"
+     ]
+    },
+    {
+     "id": "equipment_maintenance",
+     "name": "Equipment Maintenance",
+     "about": "Keeping machines and equipment in good working order.",
+     "features": [
+      "skill:Equipment Maintenance"
+     ]
+    },
+    {
+     "id": "equipment_selection",
+     "name": "Equipment Selection",
+     "about": "Picking the right tools and equipment for a job.",
+     "features": [
+      "skill:Equipment Selection"
+     ]
+    },
+    {
+     "id": "installation",
+     "name": "Installation",
+     "about": "Installing equipment, machines, wiring or software to a specification.",
+     "features": [
+      "skill:Installation"
+     ]
+    },
+    {
+     "id": "instructing",
+     "name": "Instructing",
+     "about": "Teaching other people how to do something.",
+     "features": [
+      "skill:Instructing"
+     ]
+    },
+    {
+     "id": "judgment_decision_making",
+     "name": "Judgment and Decision Making",
+     "about": "Weighing the costs and benefits of options and choosing well.",
+     "features": [
+      "skill:Judgment and Decision Making"
+     ]
+    },
+    {
+     "id": "management_financial_resources",
+     "name": "Management of Financial Resources",
+     "about": "Planning how money will be spent and keeping track of spending.",
+     "features": [
+      "skill:Management of Financial Resources"
+     ]
+    },
+    {
+     "id": "management_material_resources",
+     "name": "Management of Material Resources",
+     "about": "Getting and looking after the equipment, buildings and supplies a job needs.",
+     "features": [
+      "skill:Management of Material Resources"
+     ]
+    },
+    {
+     "id": "management_personnel_resources",
+     "name": "Management of Personnel Resources",
+     "about": "Motivating, developing and directing people as they work.",
+     "features": [
+      "skill:Management of Personnel Resources"
+     ]
+    },
+    {
+     "id": "negotiation",
+     "name": "Negotiation",
+     "about": "Bringing people together and settling differences.",
+     "features": [
+      "skill:Negotiation"
+     ]
+    },
+    {
+     "id": "operation_control",
+     "name": "Operation and Control",
+     "about": "Running and controlling equipment or systems.",
+     "features": [
+      "skill:Operation and Control"
+     ]
+    },
+    {
+     "id": "operations_analysis",
+     "name": "Operations Analysis",
+     "about": "Working out what a product or system needs to do before it is designed.",
+     "features": [
+      "skill:Operations Analysis"
+     ]
+    },
+    {
+     "id": "operations_monitoring",
+     "name": "Operations Monitoring",
+     "about": "Watching gauges, dials or screens to make sure a machine or system works properly.",
+     "features": [
+      "skill:Operations Monitoring"
+     ]
+    },
+    {
+     "id": "persuasion",
+     "name": "Persuasion",
+     "about": "Convincing people to change their minds or behavior.",
+     "features": [
+      "skill:Persuasion"
+     ]
+    },
+    {
+     "id": "programming",
+     "name": "Programming",
+     "about": "Writing computer programs.",
+     "features": [
+      "skill:Programming"
+     ]
+    },
+    {
+     "id": "quality_control_analysis",
+     "name": "Quality Control Analysis",
+     "about": "Testing and inspecting products, services or processes to check their quality.",
+     "features": [
+      "skill:Quality Control Analysis"
+     ]
+    },
+    {
+     "id": "repairing",
+     "name": "Repairing",
+     "about": "Repairing machines or systems with the right tools.",
+     "features": [
+      "skill:Repairing"
+     ]
+    },
+    {
+     "id": "service_orientation",
+     "name": "Service Orientation",
+     "about": "Actively looking for ways to help people.",
+     "features": [
+      "skill:Service Orientation"
+     ]
+    },
+    {
+     "id": "social_perceptiveness",
+     "name": "Social Perceptiveness",
+     "about": "Noticing how other people react and understanding why.",
+     "features": [
+      "skill:Social Perceptiveness"
+     ]
+    },
+    {
+     "id": "systems_analysis",
+     "name": "Systems Analysis",
+     "about": "Working out how a system should work and how changes will affect results.",
+     "features": [
+      "skill:Systems Analysis"
+     ]
+    },
+    {
+     "id": "systems_evaluation",
+     "name": "Systems Evaluation",
+     "about": "Choosing measures of how a system is doing and how to improve it.",
+     "features": [
+      "skill:Systems Evaluation"
+     ]
+    },
+    {
+     "id": "technology_design",
+     "name": "Technology Design",
+     "about": "Designing or adapting equipment and technology to meet people's needs.",
+     "features": [
+      "skill:Technology Design"
+     ]
+    },
+    {
+     "id": "time_management",
+     "name": "Time Management",
+     "about": "Managing your own time and other people's time.",
+     "features": [
+      "skill:Time Management"
+     ]
+    },
+    {
+     "id": "troubleshooting",
+     "name": "Troubleshooting",
+     "about": "Finding what is causing a problem and deciding what to do about it.",
+     "features": [
+      "skill:Troubleshooting"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "complex_problem_solving",
+     "text": "I can break down a complicated problem, weigh the options and put a solution in place.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "coordination",
+     "text": "I adjust what I do to fit what others are doing so the work fits together.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "equipment_maintenance",
+     "text": "I keep machines and equipment in good working order.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "equipment_selection",
+     "text": "I can pick the right tools and equipment for a job.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "installation",
+     "text": "I can install equipment, machines, wiring or software to a specification.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "instructing",
+     "text": "I am good at teaching other people how to do something.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "judgment_decision_making",
+     "text": "I weigh the costs and benefits of options and choose well.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "management_financial_resources",
+     "text": "I can plan how money will be spent and keep track of the spending.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "management_material_resources",
+     "text": "I can get and look after the equipment, buildings and supplies needed for a job.",
+     "key": "+"
+    },
+    {
+     "id": 10,
+     "scale": "management_personnel_resources",
+     "text": "I can motivate, develop and direct people as they work.",
+     "key": "+"
+    },
+    {
+     "id": 11,
+     "scale": "negotiation",
+     "text": "I can bring people together and settle differences.",
+     "key": "+"
+    },
+    {
+     "id": 12,
+     "scale": "operation_control",
+     "text": "I can run and control equipment or systems.",
+     "key": "+"
+    },
+    {
+     "id": 13,
+     "scale": "operations_analysis",
+     "text": "I can work out what a product or system needs to do before it is designed.",
+     "key": "+"
+    },
+    {
+     "id": 14,
+     "scale": "operations_monitoring",
+     "text": "I watch gauges, dials or screens to make sure a machine or system works properly.",
+     "key": "+"
+    },
+    {
+     "id": 15,
+     "scale": "persuasion",
+     "text": "I can convince people to change their minds or behavior.",
+     "key": "+"
+    },
+    {
+     "id": 16,
+     "scale": "programming",
+     "text": "I can write computer programs.",
+     "key": "+"
+    },
+    {
+     "id": 17,
+     "scale": "quality_control_analysis",
+     "text": "I test and inspect products, services or processes to check their quality.",
+     "key": "+"
+    },
+    {
+     "id": 18,
+     "scale": "repairing",
+     "text": "I can repair machines or systems with the right tools.",
+     "key": "+"
+    },
+    {
+     "id": 19,
+     "scale": "service_orientation",
+     "text": "I actively look for ways to help people.",
+     "key": "+"
+    },
+    {
+     "id": 20,
+     "scale": "social_perceptiveness",
+     "text": "I notice how other people react and understand why.",
+     "key": "+"
+    },
+    {
+     "id": 21,
+     "scale": "systems_analysis",
+     "text": "I can work out how a system should work and how changes will affect the results.",
+     "key": "+"
+    },
+    {
+     "id": 22,
+     "scale": "systems_evaluation",
+     "text": "I can choose measures of how a system is doing and how to improve it.",
+     "key": "+"
+    },
+    {
+     "id": 23,
+     "scale": "technology_design",
+     "text": "I can design or adapt equipment and technology to meet people's needs.",
+     "key": "+"
+    },
+    {
+     "id": 24,
+     "scale": "time_management",
+     "text": "I manage my own time and other people's time well.",
+     "key": "+"
+    },
+    {
+     "id": 25,
+     "scale": "troubleshooting",
+     "text": "I can find what is causing a problem and decide what to do about it.",
+     "key": "+"
+    }
+   ]
+  },
+  "learning": {
+   "slug": "learning-style-test",
+   "name": "Learning Style Test",
+   "instructions": "Think about how you usually learn something new, at school, at work or on your own. Choose how well each statement describes you.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Very unlike me"
+    },
+    {
+     "value": 2,
+     "label": "Unlike me"
+    },
+    {
+     "value": 3,
+     "label": "Neither"
+    },
+    {
+     "value": 4,
+     "label": "Like me"
+    },
+    {
+     "value": 5,
+     "label": "Very like me"
+    }
+   ],
+   "scales": [
+    {
+     "id": "visual",
+     "name": "Seeing",
+     "about": "You learn well from diagrams, charts, videos and demonstrations.",
+     "features": [],
+     "tips": "Look for courses with video lessons, diagrams and live demonstrations, and sketch your own mind maps or flowcharts."
+    },
+    {
+     "id": "listening",
+     "name": "Listening",
+     "about": "You learn well from explanations, talks, discussions and podcasts.",
+     "features": [],
+     "tips": "Try podcasts, recorded lectures, study groups and mentors who talk you through the work; explain what you learned out loud."
+    },
+    {
+     "id": "reading",
+     "name": "Reading and writing",
+     "about": "You learn well from books, articles, manuals and your own notes.",
+     "features": [],
+     "tips": "Online courses with written lessons, textbooks, manuals and certification study guides suit you; rewrite key points in your own words."
+    },
+    {
+     "id": "doing",
+     "name": "Doing",
+     "about": "You learn well by trying things, practicing and learning from mistakes.",
+     "features": [],
+     "tips": "Apprenticeships, on-the-job training, labs, internships and hands-on projects let you learn by doing."
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "visual",
+     "text": "A diagram or chart helps me understand something faster than a written explanation.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "listening",
+     "text": "I understand things best when someone explains them to me.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "reading",
+     "text": "I learn best by reading about a subject.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "doing",
+     "text": "I learn best by trying something myself.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "visual",
+     "text": "I remember faces and places better than names.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "listening",
+     "text": "I like to talk a problem through with someone.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "reading",
+     "text": "I take notes and read them back to learn.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "doing",
+     "text": "I like to take things apart to see how they work.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "visual",
+     "text": "I like to watch someone show me how to do something.",
+     "key": "+"
+    },
+    {
+     "id": 10,
+     "scale": "listening",
+     "text": "I remember what people said in a meeting or class.",
+     "key": "+"
+    },
+    {
+     "id": 11,
+     "scale": "reading",
+     "text": "I prefer written instructions to spoken ones.",
+     "key": "+"
+    },
+    {
+     "id": 12,
+     "scale": "doing",
+     "text": "I need to practice a skill before I understand it.",
+     "key": "+"
+    },
+    {
+     "id": 13,
+     "scale": "visual",
+     "text": "Pictures and diagrams in instructions do not help me much.",
+     "key": "-"
+    },
+    {
+     "id": 14,
+     "scale": "listening",
+     "text": "Listening to a lecture or podcast is a poor way for me to learn.",
+     "key": "-"
+    },
+    {
+     "id": 15,
+     "scale": "reading",
+     "text": "I avoid reading manuals and long texts.",
+     "key": "-"
+    },
+    {
+     "id": 16,
+     "scale": "doing",
+     "text": "I would rather understand the theory before I try anything.",
+     "key": "-"
+    }
+   ]
+  },
+  "satisfaction": {
+   "slug": "job-satisfaction-test",
+   "name": "Job Satisfaction Test",
+   "instructions": "Think about your current or most recent job. Choose how much you agree with each statement.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Strongly disagree"
+    },
+    {
+     "value": 2,
+     "label": "Disagree"
+    },
+    {
+     "value": 3,
+     "label": "Neither"
+    },
+    {
+     "value": 4,
+     "label": "Agree"
+    },
+    {
+     "value": 5,
+     "label": "Strongly agree"
+    }
+   ],
+   "scales": [
+    {
+     "id": "work",
+     "name": "The work itself",
+     "about": "Whether the tasks are interesting, meaningful and a good use of your skills.",
+     "features": []
+    },
+    {
+     "id": "pay",
+     "name": "Pay and benefits",
+     "about": "Whether your pay and benefits feel fair for what you do.",
+     "features": []
+    },
+    {
+     "id": "growth",
+     "name": "Growth",
+     "about": "Whether you are learning and have a real chance to move up.",
+     "features": []
+    },
+    {
+     "id": "manager",
+     "name": "Your manager",
+     "about": "Whether your manager supports you, treats you fairly and gives useful feedback.",
+     "features": []
+    },
+    {
+     "id": "coworkers",
+     "name": "Coworkers",
+     "about": "Whether you get along with and can rely on the people you work with.",
+     "features": []
+    },
+    {
+     "id": "balance",
+     "name": "Work-life balance",
+     "about": "Whether your hours, workload and stress leave room for the rest of your life.",
+     "features": []
+    },
+    {
+     "id": "security",
+     "name": "Job security",
+     "about": "Whether you feel your job and income are safe.",
+     "features": []
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "work",
+     "text": "My work is interesting.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "pay",
+     "text": "I am paid fairly for the work I do.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "growth",
+     "text": "I am learning new skills in my job.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "manager",
+     "text": "My manager treats me fairly.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "coworkers",
+     "text": "I like the people I work with.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "balance",
+     "text": "I have enough time and energy left for my life outside work.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "security",
+     "text": "I feel my job is safe for the next year.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "work",
+     "text": "I feel my work makes a difference.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "pay",
+     "text": "My benefits are as good as those at most other employers.",
+     "key": "+"
+    },
+    {
+     "id": 10,
+     "scale": "growth",
+     "text": "I have a fair chance of promotion where I work.",
+     "key": "+"
+    },
+    {
+     "id": 11,
+     "scale": "manager",
+     "text": "I get useful feedback on my work.",
+     "key": "+"
+    },
+    {
+     "id": 12,
+     "scale": "coworkers",
+     "text": "My coworkers help out when I need it.",
+     "key": "+"
+    },
+    {
+     "id": 13,
+     "scale": "balance",
+     "text": "My workload is reasonable.",
+     "key": "+"
+    },
+    {
+     "id": 14,
+     "scale": "security",
+     "text": "My employer is doing well.",
+     "key": "+"
+    },
+    {
+     "id": 15,
+     "scale": "work",
+     "text": "My job makes little use of my abilities.",
+     "key": "-"
+    },
+    {
+     "id": 16,
+     "scale": "pay",
+     "text": "I could earn clearly more doing similar work elsewhere.",
+     "key": "-"
+    },
+    {
+     "id": 17,
+     "scale": "growth",
+     "text": "My career has stalled in this job.",
+     "key": "-"
+    },
+    {
+     "id": 18,
+     "scale": "manager",
+     "text": "My manager makes my job harder than it needs to be.",
+     "key": "-"
+    },
+    {
+     "id": 19,
+     "scale": "coworkers",
+     "text": "There is too much conflict or gossip at my workplace.",
+     "key": "-"
+    },
+    {
+     "id": 20,
+     "scale": "balance",
+     "text": "My job often leaves me exhausted.",
+     "key": "-"
+    },
+    {
+     "id": 21,
+     "scale": "security",
+     "text": "I often worry about losing my job.",
      "key": "-"
     }
    ]

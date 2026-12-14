@@ -23,8 +23,11 @@ describe("style test data", () => {
       expect(new Set(t.items.map((i) => i.id)).size).toBe(t.items.length);
       for (const s of t.scales) {
         const its = t.items.filter((i) => i.scale === s.id);
-        expect(its.length).toBeGreaterThanOrEqual(3);
-        expect(its.filter((i) => i.key === "-").length).toBeGreaterThanOrEqual(1);
+        if (id === "skills") expect(its).toHaveLength(1);
+        else {
+          expect(its.length).toBeGreaterThanOrEqual(3);
+          expect(its.filter((i) => i.key === "-").length).toBeGreaterThanOrEqual(1);
+        }
       }
     }
   });

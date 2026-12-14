@@ -1,7 +1,7 @@
 /**
  * Leadership Style, Communication Style, Conflict Style and Team Role tests (our own statements, not
  * validated). See data/tests/style-tests.json and docs/tests.md.
- * k statements per scale (3-6), answers 1-5, "-" statements count 6 minus the answer: scale score k to 5k,
+ * k statements per scale (1-6), answers 1-5, "-" statements count 6 minus the answer: scale score k to 5k,
  * position (score - k) / 4k.
  * Careers: each scale lists O*NET 31.0 elements; a career's value for a scale is the mean of those elements'
  * percentiles across careers ("!" = low is a fit). Fit = weighted mean of the scale values, weight =
