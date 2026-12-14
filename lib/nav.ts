@@ -167,6 +167,10 @@ export const MENUS: NavMenu[] = [
         links: [
           { label: "Big Five Personality Test", href: "/big-five-personality-test" },
           { label: "In-Depth Big Five Test", href: "/in-depth-personality-test" },
+          { label: "16 Types Personality Test", href: "/16-types-personality-test" },
+          { label: "DISC Personality Test", href: "/disc-personality-test" },
+          { label: "Enneagram Test", href: "/enneagram-test" },
+          { label: "Emotional Intelligence Test", href: "/emotional-intelligence-test" },
           { label: "Work Style Test", href: "/work-style-test" },
           { label: "Work Motivation Test", href: "/work-motivation-test" },
         ],

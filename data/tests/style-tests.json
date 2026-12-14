@@ -1,5 +1,5 @@
 {
- "_note": "Our own statements (not validated tests), 3 per scale, one reversed. Career links: each scale lists O*NET 31.0 data elements (skill = Skills importance, attr = Work Context percentiles from career-attributes.json, riasec = O*NET interest score; '!' means low is a fit). Each element is a percentile across careers; a scale's career value is the mean of its elements.",
+ "_note": "Our own statements (not validated tests), 3-6 per scale, at least one reversed. Career links: each scale lists O*NET 31.0 data elements (skill = Skills importance, attr = Work Context percentiles from career-attributes.json, riasec = O*NET interest score; '!' means low is a fit). Each element is a percentile across careers; a scale's career value is the mean of its elements.",
  "tests": {
   "leadership": {
    "slug": "leadership-style-test",
@@ -653,6 +653,754 @@
      "id": 18,
      "scale": "finisher",
      "text": "I leave the final checks to someone else.",
+     "key": "-"
+    }
+   ]
+  },
+  "disc": {
+   "slug": "disc-personality-test",
+   "name": "DISC Personality Test",
+   "instructions": "Think about how you usually act at work or school. Choose how well each statement describes you.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Very unlike me"
+    },
+    {
+     "value": 2,
+     "label": "Unlike me"
+    },
+    {
+     "value": 3,
+     "label": "Neither"
+    },
+    {
+     "value": 4,
+     "label": "Like me"
+    },
+    {
+     "value": 5,
+     "label": "Very like me"
+    }
+   ],
+   "scales": [
+    {
+     "id": "d",
+     "name": "Dominance",
+     "about": "You are direct, decisive and focused on results. You like a challenge and taking charge.",
+     "features": [
+      "skill:Management of Personnel Resources",
+      "skill:Judgment and Decision Making",
+      "attr:competition",
+      "attr:lead"
+     ]
+    },
+    {
+     "id": "i",
+     "name": "Influence",
+     "about": "You are outgoing, enthusiastic and persuasive. You enjoy people and winning them over.",
+     "features": [
+      "skill:Persuasion",
+      "attr:public",
+      "attr:contact",
+      "riasec:E"
+     ]
+    },
+    {
+     "id": "s",
+     "name": "Steadiness",
+     "about": "You are patient, calm and dependable. You value cooperation and a steady pace.",
+     "features": [
+      "skill:Service Orientation",
+      "riasec:S",
+      "attr:!competition",
+      "attr:regular_schedule"
+     ]
+    },
+    {
+     "id": "c",
+     "name": "Conscientiousness",
+     "about": "You are careful, precise and analytical. You value accuracy and doing things the right way.",
+     "features": [
+      "skill:Quality Control Analysis",
+      "skill:Systems Evaluation",
+      "riasec:C",
+      "riasec:I"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "d",
+     "text": "I like to take charge when a decision has to be made.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "i",
+     "text": "I enjoy meeting new people.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "s",
+     "text": "I am patient with people who work more slowly than me.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "c",
+     "text": "I check my work carefully for mistakes.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "d",
+     "text": "I say what I think, even if people may not like it.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "i",
+     "text": "I am good at getting others excited about an idea.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "s",
+     "text": "I like a steady, predictable routine.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "c",
+     "text": "I like clear rules and standards.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "d",
+     "text": "I enjoy competing and winning.",
+     "key": "+"
+    },
+    {
+     "id": 10,
+     "scale": "i",
+     "text": "I like being the center of attention in a group.",
+     "key": "+"
+    },
+    {
+     "id": 11,
+     "scale": "s",
+     "text": "I am a calm, supportive presence for others.",
+     "key": "+"
+    },
+    {
+     "id": 12,
+     "scale": "c",
+     "text": "I want the facts before I make up my mind.",
+     "key": "+"
+    },
+    {
+     "id": 13,
+     "scale": "d",
+     "text": "I push to get results quickly.",
+     "key": "+"
+    },
+    {
+     "id": 14,
+     "scale": "i",
+     "text": "I talk easily with people I have just met.",
+     "key": "+"
+    },
+    {
+     "id": 15,
+     "scale": "s",
+     "text": "I would rather keep the peace than win an argument.",
+     "key": "+"
+    },
+    {
+     "id": 16,
+     "scale": "c",
+     "text": "I enjoy analyzing details.",
+     "key": "+"
+    },
+    {
+     "id": 17,
+     "scale": "d",
+     "text": "I prefer to let others make the big decisions.",
+     "key": "-"
+    },
+    {
+     "id": 18,
+     "scale": "i",
+     "text": "I prefer working alone to working with people.",
+     "key": "-"
+    },
+    {
+     "id": 19,
+     "scale": "s",
+     "text": "I get restless when things stay the same for long.",
+     "key": "-"
+    },
+    {
+     "id": 20,
+     "scale": "c",
+     "text": "I often skip the details to save time.",
+     "key": "-"
+    },
+    {
+     "id": 21,
+     "scale": "d",
+     "text": "I back down when someone challenges me.",
+     "key": "-"
+    },
+    {
+     "id": 22,
+     "scale": "i",
+     "text": "I find it hard to convince others.",
+     "key": "-"
+    },
+    {
+     "id": 23,
+     "scale": "s",
+     "text": "I lose my patience easily.",
+     "key": "-"
+    },
+    {
+     "id": 24,
+     "scale": "c",
+     "text": "I make decisions on gut feeling more than on data.",
+     "key": "-"
+    }
+   ]
+  },
+  "enneagram": {
+   "slug": "enneagram-test",
+   "name": "Enneagram Test",
+   "instructions": "Think about what you are like most of the time, not only at work. Choose how well each statement describes you.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Very unlike me"
+    },
+    {
+     "value": 2,
+     "label": "Unlike me"
+    },
+    {
+     "value": 3,
+     "label": "Neither"
+    },
+    {
+     "value": 4,
+     "label": "Like me"
+    },
+    {
+     "value": 5,
+     "label": "Very like me"
+    }
+   ],
+   "scales": [
+    {
+     "id": "t1",
+     "name": "Type 1: The Improver",
+     "about": "Principled and orderly, you want to do things the right way and make things better.",
+     "features": [
+      "skill:Quality Control Analysis",
+      "skill:Judgment and Decision Making",
+      "riasec:C"
+     ]
+    },
+    {
+     "id": "t2",
+     "name": "Type 2: The Giver",
+     "about": "Warm and caring, you want to be needed and to help the people around you.",
+     "features": [
+      "skill:Service Orientation",
+      "skill:Social Perceptiveness",
+      "riasec:S"
+     ]
+    },
+    {
+     "id": "t3",
+     "name": "Type 3: The Performer",
+     "about": "Driven and adaptable, you want to succeed and to be seen as capable.",
+     "features": [
+      "skill:Persuasion",
+      "attr:competition",
+      "riasec:E"
+     ]
+    },
+    {
+     "id": "t4",
+     "name": "Type 4: The Original",
+     "about": "Expressive and sensitive, you want to be true to yourself and create something personal.",
+     "features": [
+      "riasec:A",
+      "attr:freedom"
+     ]
+    },
+    {
+     "id": "t5",
+     "name": "Type 5: The Observer",
+     "about": "Curious and private, you want to understand how things work and to be competent.",
+     "features": [
+      "riasec:I",
+      "skill:Complex Problem Solving",
+      "attr:!contact"
+     ]
+    },
+    {
+     "id": "t6",
+     "name": "Type 6: The Guardian",
+     "about": "Loyal and careful, you want security and to be prepared for what could go wrong.",
+     "features": [
+      "riasec:C",
+      "skill:Operations Monitoring",
+      "skill:Time Management",
+      "attr:regular_schedule"
+     ]
+    },
+    {
+     "id": "t7",
+     "name": "Type 7: The Explorer",
+     "about": "Upbeat and spontaneous, you want variety, fun and new experiences.",
+     "features": [
+      "attr:!repetition",
+      "attr:freedom",
+      "riasec:E"
+     ]
+    },
+    {
+     "id": "t8",
+     "name": "Type 8: The Driver",
+     "about": "Strong and assertive, you want to be in control and to protect your people.",
+     "features": [
+      "skill:Management of Personnel Resources",
+      "skill:Negotiation",
+      "attr:lead"
+     ]
+    },
+    {
+     "id": "t9",
+     "name": "Type 9: The Harmonizer",
+     "about": "Easygoing and accepting, you want peace and to keep things calm around you.",
+     "features": [
+      "skill:Service Orientation",
+      "attr:!competition",
+      "attr:!time_pressure"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "t1",
+     "text": "I notice right away when something is not done correctly.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "t2",
+     "text": "I go out of my way to help people, even when they do not ask.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "t3",
+     "text": "I want to be successful and to be seen that way.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "t4",
+     "text": "I often feel different from other people.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "t5",
+     "text": "I need time alone to think and recharge.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "t6",
+     "text": "I think ahead about what could go wrong.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "t7",
+     "text": "I get bored easily and look for something new.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "t8",
+     "text": "I take control of a situation when needed.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "t9",
+     "text": "I go along with others to keep the peace.",
+     "key": "+"
+    },
+    {
+     "id": 10,
+     "scale": "t1",
+     "text": "I hold myself to high standards.",
+     "key": "+"
+    },
+    {
+     "id": 11,
+     "scale": "t2",
+     "text": "I easily sense what others need.",
+     "key": "+"
+    },
+    {
+     "id": 12,
+     "scale": "t3",
+     "text": "I set goals and work hard to reach them.",
+     "key": "+"
+    },
+    {
+     "id": 13,
+     "scale": "t4",
+     "text": "I want my work to express who I am.",
+     "key": "+"
+    },
+    {
+     "id": 14,
+     "scale": "t5",
+     "text": "I want to understand a subject in depth before I act.",
+     "key": "+"
+    },
+    {
+     "id": 15,
+     "scale": "t6",
+     "text": "I value loyalty and people I can count on.",
+     "key": "+"
+    },
+    {
+     "id": 16,
+     "scale": "t7",
+     "text": "I like to keep my options open.",
+     "key": "+"
+    },
+    {
+     "id": 17,
+     "scale": "t8",
+     "text": "I stand up for myself and for people who are treated unfairly.",
+     "key": "+"
+    },
+    {
+     "id": 18,
+     "scale": "t9",
+     "text": "I can see every side of an argument.",
+     "key": "+"
+    },
+    {
+     "id": 19,
+     "scale": "t1",
+     "text": "I feel a strong sense of right and wrong.",
+     "key": "+"
+    },
+    {
+     "id": 20,
+     "scale": "t2",
+     "text": "It matters a lot to me to be liked.",
+     "key": "+"
+    },
+    {
+     "id": 21,
+     "scale": "t3",
+     "text": "I adapt how I come across to make a good impression.",
+     "key": "+"
+    },
+    {
+     "id": 22,
+     "scale": "t4",
+     "text": "I feel my emotions deeply.",
+     "key": "+"
+    },
+    {
+     "id": 23,
+     "scale": "t5",
+     "text": "I keep my private life to myself.",
+     "key": "+"
+    },
+    {
+     "id": 24,
+     "scale": "t6",
+     "text": "I feel better when I know the rules and who is in charge.",
+     "key": "+"
+    },
+    {
+     "id": 25,
+     "scale": "t7",
+     "text": "I focus on the bright side and on what could be fun.",
+     "key": "+"
+    },
+    {
+     "id": 26,
+     "scale": "t8",
+     "text": "I am direct, even when it makes people uncomfortable.",
+     "key": "+"
+    },
+    {
+     "id": 27,
+     "scale": "t9",
+     "text": "I stay calm when people around me are upset.",
+     "key": "+"
+    },
+    {
+     "id": 28,
+     "scale": "t1",
+     "text": "I am fine with work that is good enough, even if it is not perfect.",
+     "key": "-"
+    },
+    {
+     "id": 29,
+     "scale": "t2",
+     "text": "I rarely put other people's needs ahead of my own.",
+     "key": "-"
+    },
+    {
+     "id": 30,
+     "scale": "t3",
+     "text": "I do not care much about achievements or status.",
+     "key": "-"
+    },
+    {
+     "id": 31,
+     "scale": "t4",
+     "text": "I am happy doing things the usual way, like everyone else.",
+     "key": "-"
+    },
+    {
+     "id": 32,
+     "scale": "t5",
+     "text": "I would rather jump in and learn as I go than study first.",
+     "key": "-"
+    },
+    {
+     "id": 33,
+     "scale": "t6",
+     "text": "I rarely worry about the future.",
+     "key": "-"
+    },
+    {
+     "id": 34,
+     "scale": "t7",
+     "text": "I am happy doing the same thing every day.",
+     "key": "-"
+    },
+    {
+     "id": 35,
+     "scale": "t8",
+     "text": "I avoid confronting people.",
+     "key": "-"
+    },
+    {
+     "id": 36,
+     "scale": "t9",
+     "text": "I quickly let people know when I disagree.",
+     "key": "-"
+    }
+   ]
+  },
+  "emotional": {
+   "slug": "emotional-intelligence-test",
+   "name": "Emotional Intelligence Test",
+   "instructions": "Think about how you usually handle feelings, your own and other people's. Choose how well each statement describes you.",
+   "scale": [
+    {
+     "value": 1,
+     "label": "Very unlike me"
+    },
+    {
+     "value": 2,
+     "label": "Unlike me"
+    },
+    {
+     "value": 3,
+     "label": "Neither"
+    },
+    {
+     "value": 4,
+     "label": "Like me"
+    },
+    {
+     "value": 5,
+     "label": "Very like me"
+    }
+   ],
+   "scales": [
+    {
+     "id": "self_awareness",
+     "name": "Self-awareness",
+     "about": "You notice your own feelings and know how they affect what you do.",
+     "features": [
+      "riasec:A",
+      "riasec:S",
+      "skill:Judgment and Decision Making"
+     ]
+    },
+    {
+     "id": "self_management",
+     "name": "Self-management",
+     "about": "You stay calm under pressure, control your impulses and keep going after setbacks.",
+     "features": [
+      "attr:time_pressure",
+      "attr:hazard",
+      "attr:emotional-stability"
+     ]
+    },
+    {
+     "id": "social_awareness",
+     "name": "Social awareness",
+     "about": "You read other people's feelings and understand what they need.",
+     "features": [
+      "skill:Social Perceptiveness",
+      "skill:Service Orientation",
+      "attr:agreeableness"
+     ]
+    },
+    {
+     "id": "relationship_management",
+     "name": "Relationship management",
+     "about": "You build good relationships, handle conflict well and help others work together.",
+     "features": [
+      "skill:Coordination",
+      "skill:Negotiation",
+      "skill:Persuasion",
+      "attr:contact"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "scale": "self_awareness",
+     "text": "I can usually name what I am feeling.",
+     "key": "+"
+    },
+    {
+     "id": 2,
+     "scale": "self_management",
+     "text": "I stay calm when things go wrong.",
+     "key": "+"
+    },
+    {
+     "id": 3,
+     "scale": "social_awareness",
+     "text": "I can tell how someone feels from their face or voice.",
+     "key": "+"
+    },
+    {
+     "id": 4,
+     "scale": "relationship_management",
+     "text": "I can calm people down when they are upset.",
+     "key": "+"
+    },
+    {
+     "id": 5,
+     "scale": "self_awareness",
+     "text": "I know what puts me in a bad mood.",
+     "key": "+"
+    },
+    {
+     "id": 6,
+     "scale": "self_management",
+     "text": "I think before I react when I am upset.",
+     "key": "+"
+    },
+    {
+     "id": 7,
+     "scale": "social_awareness",
+     "text": "I notice when someone in a group is left out.",
+     "key": "+"
+    },
+    {
+     "id": 8,
+     "scale": "relationship_management",
+     "text": "I help people settle their disagreements.",
+     "key": "+"
+    },
+    {
+     "id": 9,
+     "scale": "self_awareness",
+     "text": "I know my strengths and weaknesses.",
+     "key": "+"
+    },
+    {
+     "id": 10,
+     "scale": "self_management",
+     "text": "I bounce back quickly from setbacks.",
+     "key": "+"
+    },
+    {
+     "id": 11,
+     "scale": "social_awareness",
+     "text": "I can see a situation from another person's point of view.",
+     "key": "+"
+    },
+    {
+     "id": 12,
+     "scale": "relationship_management",
+     "text": "I make people feel comfortable working with me.",
+     "key": "+"
+    },
+    {
+     "id": 13,
+     "scale": "self_awareness",
+     "text": "I am often surprised by my own reactions.",
+     "key": "-"
+    },
+    {
+     "id": 14,
+     "scale": "self_management",
+     "text": "I say things I regret when I am angry.",
+     "key": "-"
+    },
+    {
+     "id": 15,
+     "scale": "social_awareness",
+     "text": "I am often surprised when people tell me they were upset.",
+     "key": "-"
+    },
+    {
+     "id": 16,
+     "scale": "relationship_management",
+     "text": "I find it hard to give someone bad news kindly.",
+     "key": "-"
+    },
+    {
+     "id": 17,
+     "scale": "self_awareness",
+     "text": "I find it hard to explain why I feel the way I do.",
+     "key": "-"
+    },
+    {
+     "id": 18,
+     "scale": "self_management",
+     "text": "Stress makes it hard for me to focus.",
+     "key": "-"
+    },
+    {
+     "id": 19,
+     "scale": "social_awareness",
+     "text": "I find it hard to understand why people react the way they do.",
+     "key": "-"
+    },
+    {
+     "id": 20,
+     "scale": "relationship_management",
+     "text": "My relationships at work often become tense.",
      "key": "-"
     }
    ]

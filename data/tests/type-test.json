@@ -1,0 +1,317 @@
+{
+ "_note": "Our own statements (not a validated test and not the MBTI). Four preference pairs from Carl Jung's psychological types; 8 statements per pair, 4 toward each side. Career links use the same O*NET 31.0 elements as style-tests.json ('!' = low is a fit).",
+ "slug": "16-types-personality-test",
+ "name": "16 Types Personality Test",
+ "instructions": "Choose how well each statement describes you most of the time. Answer quickly; your first reaction is usually the most accurate.",
+ "scale": [
+  {
+   "value": 1,
+   "label": "Very unlike me"
+  },
+  {
+   "value": 2,
+   "label": "Unlike me"
+  },
+  {
+   "value": 3,
+   "label": "Neither"
+  },
+  {
+   "value": 4,
+   "label": "Like me"
+  },
+  {
+   "value": 5,
+   "label": "Very like me"
+  }
+ ],
+ "dims": [
+  {
+   "id": "ei",
+   "a": {
+    "letter": "E",
+    "name": "Extraversion",
+    "about": "You get energy from people and activity, and think out loud.",
+    "features": [
+     "attr:contact",
+     "attr:public",
+     "attr:extraversion"
+    ]
+   },
+   "b": {
+    "letter": "I",
+    "name": "Introversion",
+    "about": "You get energy from time alone, and think before you speak.",
+    "features": [
+     "attr:!contact",
+     "attr:!public",
+     "attr:!extraversion"
+    ]
+   }
+  },
+  {
+   "id": "sn",
+   "a": {
+    "letter": "S",
+    "name": "Sensing",
+    "about": "You trust facts, details and hands-on experience.",
+    "features": [
+     "riasec:R",
+     "riasec:C",
+     "skill:Operations Monitoring"
+    ]
+   },
+   "b": {
+    "letter": "N",
+    "name": "Intuition",
+    "about": "You look for patterns, ideas and future possibilities.",
+    "features": [
+     "riasec:A",
+     "riasec:I",
+     "attr:openness"
+    ]
+   }
+  },
+  {
+   "id": "tf",
+   "a": {
+    "letter": "T",
+    "name": "Thinking",
+    "about": "You decide with logic and objective criteria.",
+    "features": [
+     "skill:Systems Analysis",
+     "skill:Operations Analysis",
+     "skill:Judgment and Decision Making"
+    ]
+   },
+   "b": {
+    "letter": "F",
+    "name": "Feeling",
+    "about": "You decide with values and the effect on people.",
+    "features": [
+     "skill:Social Perceptiveness",
+     "skill:Service Orientation",
+     "riasec:S"
+    ]
+   }
+  },
+  {
+   "id": "jp",
+   "a": {
+    "letter": "J",
+    "name": "Judging",
+    "about": "You like plans, structure and getting things settled.",
+    "features": [
+     "riasec:C",
+     "skill:Time Management",
+     "attr:regular_schedule",
+     "attr:conscientiousness"
+    ]
+   },
+   "b": {
+    "letter": "P",
+    "name": "Perceiving",
+    "about": "You like flexibility, keeping options open and adapting as you go.",
+    "features": [
+     "attr:freedom",
+     "attr:!repetition",
+     "attr:!regular_schedule"
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": 1,
+   "dim": "ei",
+   "text": "I feel energized after spending time with a group of people.",
+   "key": "a"
+  },
+  {
+   "id": 2,
+   "dim": "sn",
+   "text": "I focus on facts and details more than on the big picture.",
+   "key": "a"
+  },
+  {
+   "id": 3,
+   "dim": "tf",
+   "text": "I make decisions based on logic more than feelings.",
+   "key": "a"
+  },
+  {
+   "id": 4,
+   "dim": "jp",
+   "text": "I like to have a plan before I start something.",
+   "key": "a"
+  },
+  {
+   "id": 5,
+   "dim": "ei",
+   "text": "I prefer a quiet evening at home to a big party.",
+   "key": "b"
+  },
+  {
+   "id": 6,
+   "dim": "sn",
+   "text": "I often think about what could be possible in the future.",
+   "key": "b"
+  },
+  {
+   "id": 7,
+   "dim": "tf",
+   "text": "I consider how a decision will affect people's feelings.",
+   "key": "b"
+  },
+  {
+   "id": 8,
+   "dim": "jp",
+   "text": "I prefer to keep my options open.",
+   "key": "b"
+  },
+  {
+   "id": 9,
+   "dim": "ei",
+   "text": "I like to talk through my ideas with others.",
+   "key": "a"
+  },
+  {
+   "id": 10,
+   "dim": "sn",
+   "text": "I trust what I can see and touch.",
+   "key": "a"
+  },
+  {
+   "id": 11,
+   "dim": "tf",
+   "text": "I can give critical feedback without much discomfort.",
+   "key": "a"
+  },
+  {
+   "id": 12,
+   "dim": "jp",
+   "text": "I finish tasks well before the deadline.",
+   "key": "a"
+  },
+  {
+   "id": 13,
+   "dim": "ei",
+   "text": "I need time alone to recharge after a busy day.",
+   "key": "b"
+  },
+  {
+   "id": 14,
+   "dim": "sn",
+   "text": "I enjoy abstract ideas and theories.",
+   "key": "b"
+  },
+  {
+   "id": 15,
+   "dim": "tf",
+   "text": "Keeping harmony in a group matters a lot to me.",
+   "key": "b"
+  },
+  {
+   "id": 16,
+   "dim": "jp",
+   "text": "I work best in a burst of energy near a deadline.",
+   "key": "b"
+  },
+  {
+   "id": 17,
+   "dim": "ei",
+   "text": "I start conversations with strangers easily.",
+   "key": "a"
+  },
+  {
+   "id": 18,
+   "dim": "sn",
+   "text": "I like clear, practical instructions.",
+   "key": "a"
+  },
+  {
+   "id": 19,
+   "dim": "tf",
+   "text": "I value being fair more than being kind.",
+   "key": "a"
+  },
+  {
+   "id": 20,
+   "dim": "jp",
+   "text": "I keep my things neat and organized.",
+   "key": "a"
+  },
+  {
+   "id": 21,
+   "dim": "ei",
+   "text": "I think carefully before I speak.",
+   "key": "b"
+  },
+  {
+   "id": 22,
+   "dim": "sn",
+   "text": "I notice patterns and connections that others miss.",
+   "key": "b"
+  },
+  {
+   "id": 23,
+   "dim": "tf",
+   "text": "I am moved by other people's stories.",
+   "key": "b"
+  },
+  {
+   "id": 24,
+   "dim": "jp",
+   "text": "I enjoy surprises and last-minute changes.",
+   "key": "b"
+  },
+  {
+   "id": 25,
+   "dim": "ei",
+   "text": "I enjoy being where the action is.",
+   "key": "a"
+  },
+  {
+   "id": 26,
+   "dim": "sn",
+   "text": "I prefer ways of doing things that have been proven to work.",
+   "key": "a"
+  },
+  {
+   "id": 27,
+   "dim": "tf",
+   "text": "I enjoy debating to find the best argument.",
+   "key": "a"
+  },
+  {
+   "id": 28,
+   "dim": "jp",
+   "text": "I like to settle decisions quickly.",
+   "key": "a"
+  },
+  {
+   "id": 29,
+   "dim": "ei",
+   "text": "I prefer a few close friends to a wide circle.",
+   "key": "b"
+  },
+  {
+   "id": 30,
+   "dim": "sn",
+   "text": "I get bored with routine details.",
+   "key": "b"
+  },
+  {
+   "id": 31,
+   "dim": "tf",
+   "text": "I follow my heart when I make big choices.",
+   "key": "b"
+  },
+  {
+   "id": 32,
+   "dim": "jp",
+   "text": "I adapt my plans as I go.",
+   "key": "b"
+  }
+ ]
+}

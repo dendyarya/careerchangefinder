@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Free Career, Personality and College Tests",
   description:
-    "Free tests, no sign-up: an O*NET career test, Big Five personality tests, and work style, motivation, leadership, communication, conflict and team role tests.",
+    "Free tests, no sign-up: an O*NET career test, Big Five, 16 types, DISC, Enneagram and EQ tests, plus work style, leadership and team role tests.",
   path: "/tests",
 });
 
@@ -27,6 +27,10 @@ const GROUPS = [
     links: [
       { href: "/big-five-personality-test", label: "Big Five Personality Test (50 questions)" },
       { href: "/in-depth-personality-test", label: "In-Depth Big Five Test (120 questions, 30 facets)" },
+      { href: "/16-types-personality-test", label: "16 Types Personality Test" },
+      { href: "/disc-personality-test", label: "DISC Personality Test" },
+      { href: "/enneagram-test", label: "Enneagram Test" },
+      { href: "/emotional-intelligence-test", label: "Emotional Intelligence Test (EQ)" },
       { href: "/work-style-test", label: "Work Style Test" },
       { href: "/work-motivation-test", label: "Work Motivation Test" },
     ],
@@ -58,7 +62,8 @@ export default function TestsHub() {
       <section className="flex max-w-[920px] flex-col gap-[18px]">
         <PageTitle before="Free " highlight="career tests" />
         <p className="m-0 text-lead">
-          All tests are free, need no sign-up and run in your browser. Your answers are never sent to us; results are saved only in your browser for your Career Profile.
+          All tests are free, need no sign-up and run in your browser. Your answers are never sent to us; results are
+          saved only in your browser for your Career Profile.
         </p>
       </section>
       {GROUPS.map((g) => (
@@ -69,8 +74,9 @@ export default function TestsHub() {
       ))}
       <SourcesBox>
         The career test uses the O*NET Interest Profiler Short Form (USDOL/ETA, CC BY-ND 4.0, used unchanged). The Big
-        Five tests use public-domain IPIP items (50 and 120 items). The Work Style, Work Motivation, Leadership, Communication, Conflict and Team Role tests use our own statements. Career
-        data: O*NET 31.0 (CC BY 4.0) and BLS OEWS May 2025.
+        Five tests use public-domain IPIP items (50 and 120 items). The Work Style, Work Motivation, Leadership,
+        Communication, Conflict and Team Role tests use our own statements. Career data: O*NET 31.0 (CC BY 4.0) and BLS
+        OEWS May 2025.
       </SourcesBox>
     </div>
   );

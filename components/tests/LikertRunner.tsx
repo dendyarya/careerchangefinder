@@ -103,7 +103,6 @@ export function LikertRunner({
     }
   }
 
-
   // answer with keys 1-5 anywhere on the page while a statement is shown (not while typing in a field)
   const pickRef = useRef<(v: number) => void>(() => {});
   useEffect(() => {
@@ -310,17 +309,21 @@ export function ScaleBar({
   score,
   position,
   about,
+  max = 15,
 }: {
   name: string;
   score: number;
   position: number;
   about: string;
+  max?: number;
 }) {
   return (
     <div className="flex flex-col gap-2 rounded-lg border-[1.5px] border-mist p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h3 className="m-0 text-h3">{name}</h3>
-        <span className="font-display font-bold tabular">{score}/15</span>
+        <span className="font-display font-bold tabular">
+          {score}/{max}
+        </span>
       </div>
       <div className="relative h-3 rounded-[7px] bg-mist" aria-hidden="true">
         <div className="h-full rounded-[7px] bg-primary" style={{ width: `${Math.max(3, position * 100)}%` }} />

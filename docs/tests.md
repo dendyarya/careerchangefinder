@@ -103,14 +103,14 @@ Any answer worth 0 or 1 adds its tip to the action plan. This is a planning chec
 
 ## 5. In-Depth Big Five Test (/in-depth-personality-test)
 
-| | |
-| --- | --- |
-| Items | Johnson's (2014) 120-item IPIP facet inventory, public domain: 120 statements, 4 per facet, 30 facets in 5 domains, text and keys unchanged (`data/tests/big-five-ipip120.json`; source and check in `source_note`) |
-| Scale | IPIP's 1–5 accuracy scale; −keyed items count 6 minus the answer |
-| Scores | facet = 4 items (4–20), domain = 24 items (24–120), shown 0–100 within the possible range; bands are thirds (0–33 low, 34–66 average, 67–100 high). No population norms, so not percentiles |
-| Careers | our own facet → O*NET Work Style map (`work_style_map`), style position = mean of its facets (Stress Tolerance = low Anxiety + low Vulnerability), then the Work Style Test matching |
-| Share | `#f=` + 30 two-digit facet sums |
-| Code | `lib/scoring/bigFive120.ts`, `components/tests/BigFive120Test.tsx`, tests in `lib/scoring/__tests__/bigFive120.test.ts` |
+|         |                                                                                                                                                                                                                     |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Items   | Johnson's (2014) 120-item IPIP facet inventory, public domain: 120 statements, 4 per facet, 30 facets in 5 domains, text and keys unchanged (`data/tests/big-five-ipip120.json`; source and check in `source_note`) |
+| Scale   | IPIP's 1–5 accuracy scale; −keyed items count 6 minus the answer                                                                                                                                                    |
+| Scores  | facet = 4 items (4–20), domain = 24 items (24–120), shown 0–100 within the possible range; bands are thirds (0–33 low, 34–66 average, 67–100 high). No population norms, so not percentiles                         |
+| Careers | our own facet → O*NET Work Style map (`work_style_map`), style position = mean of its facets (Stress Tolerance = low Anxiety + low Vulnerability), then the Work Style Test matching                                |
+| Share   | `#f=` + 30 two-digit facet sums                                                                                                                                                                                     |
+| Code    | `lib/scoring/bigFive120.ts`, `components/tests/BigFive120Test.tsx`, tests in `lib/scoring/__tests__/bigFive120.test.ts`                                                                                             |
 
 The site never calls it "NEO" (NEO PI-R is a trademark); it is "a 120-item facet inventory by John A. Johnson".
 
@@ -121,6 +121,14 @@ Combines saved results (browser only, `lib/resultsStore.ts`, key `ccf-results-v1
 ## 5c. Leadership, Communication, Conflict and Team Role tests (our questions)
 
 One data file (`data/tests/style-tests.json`), one scorer (`lib/scoring/styleTests.ts`), one component (`components/tests/StyleTest.tsx`), four pages. 3 statements per scale (one reversed), 3–15 per scale. Each scale lists O*NET 31.0 elements (`skill:` Skills importance from `data/processed/skills.json`, `attr:` Work Context percentiles from `career-attributes.json`, `riasec:` interest scores; `!` = low is a fit). `/style-tests-data.json` turns every element into a percentile across careers; a career's value for a scale is the mean of its elements; fit = weighted mean with weight (position)², as in the Work Motivation Test. Leadership 4 scales (Directing, Coaching, Collaborating, Inspiring), Communication 4 (Direct, Expressive, Analytical, Supportive), Conflict 5 (the five classic modes; not the commercial Thomas-Kilmann instrument), Team Role 6 (our own roles; not Belbin). Share hashes `#l=`, `#c=`, `#k=`, `#r=`.
+
+### 5d. DISC, Enneagram and Emotional Intelligence tests (our questions)
+
+Same data file, scorer and component as 5c; the scorer takes k statements per scale (score k–5k, position (score − k)/4k). DISC (`/disc-personality-test`, `#d=`): 4 scales × 6 statements (2 reversed), from Marston's public model; never written "DiSC" (Wiley trademark). Enneagram (`/enneagram-test`, `#e=`): 9 types × 4 statements (1 reversed), our own type names (not the Riso-Hudson names, not the RHETI); the result shows the type and the higher-scoring neighbor as the wing (e.g. 1w9). Emotional Intelligence (`/emotional-intelligence-test`, `#q=`): 4 areas × 5 statements (2 reversed), the Salovey–Mayer/Goleman four-area model; not the MSCEIT. `attr:extraversion`, `agreeableness`, `conscientiousness`, `emotional-stability`, `openness` are the O*NET Work Styles percentiles listed under the Big Five test.
+
+### 5e. 16 Types Personality Test (our questions)
+
+`data/tests/type-test.json`, `lib/scoring/typeTest.ts`, `components/tests/TypeTest.tsx`, page `/16-types-personality-test`, hash `#t=` (four sums 8–40). Jung's four preference pairs (E/I, S/N, T/F, J/P), 8 statements each, 4 toward each side. Share toward the first side = (sum − 8)/32; letter = side above 50% (a tie goes to the second side); within 7 points of 50% is shown as borderline. Careers: features of the preferred side only (same element syntax as 5c), weight (2·|share − 0.5|)². Not the MBTI and no 16Personalities-style nicknames.
 
 ## 6. Work Style Test (our questions)
 

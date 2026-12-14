@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
 import skills from "@/data/processed/skills.json";
 import ca from "@/data/tests/career-attributes.json";
-import { TESTS, decodeStyle, encodeStyle, matchStyleTest, scaleValue, scoreStyleTest, type Likert, type StyleTestCareer, type TestId } from "../styleTests";
+import {
+  TESTS,
+  decodeStyle,
+  encodeStyle,
+  matchStyleTest,
+  scaleValue,
+  scoreStyleTest,
+  type Likert,
+  type StyleTestCareer,
+  type TestId,
+} from "../styleTests";
 
 const ids = Object.keys(TESTS) as TestId[];
 const all = (id: TestId, v: Likert) => Object.fromEntries(TESTS[id].items.map((i) => [i.id, v]));
@@ -13,8 +23,8 @@ describe("style test data", () => {
       expect(new Set(t.items.map((i) => i.id)).size).toBe(t.items.length);
       for (const s of t.scales) {
         const its = t.items.filter((i) => i.scale === s.id);
-        expect(its).toHaveLength(3);
-        expect(its.filter((i) => i.key === "-")).toHaveLength(1);
+        expect(its.length).toBeGreaterThanOrEqual(3);
+        expect(its.filter((i) => i.key === "-").length).toBeGreaterThanOrEqual(1);
       }
     }
   });
@@ -33,10 +43,14 @@ describe("style test data", () => {
 });
 
 describe("scoring and matching", () => {
-  it("all 'neither' answers give 9 everywhere; reversed items flip", () => {
+  it("all 'neither' answers put every scale in the middle; reversed items flip", () => {
     for (const id of ids) {
-      expect(scoreStyleTest(id, all(id, 3)).every((s) => s.score === 9)).toBe(true);
-      expect(scoreStyleTest(id, all(id, 5)).every((s) => s.score === 11)).toBe(true); // 5+5+1
+      expect(scoreStyleTest(id, all(id, 3)).every((s) => s.position === 0.5)).toBe(true);
+      for (const s of scoreStyleTest(id, all(id, 5))) {
+        const its = TESTS[id].items.filter((i) => i.scale === s.id);
+        const minus = its.filter((i) => i.key === "-").length;
+        expect(s.score).toBe(5 * (its.length - minus) + minus);
+      }
     }
   });
   it("share codes round-trip", () => {
@@ -45,13 +59,57 @@ describe("scoring and matching", () => {
     expect(decodeStyle("conflict", "09-09")).toBeNull();
   });
   it("inverted elements count low values as a fit", () => {
-    const c: StyleTestCareer = { slug: "x", title: "x", job_zone: 2, median: 1, f: { "attr:contact": 0.2, "attr:competition": 0.1, "attr:public": 0.3 } };
+    const c: StyleTestCareer = {
+      slug: "x",
+      title: "x",
+      job_zone: 2,
+      median: 1,
+      f: { "attr:contact": 0.2, "attr:competition": 0.1, "attr:public": 0.3 },
+    };
     expect(scaleValue(["attr:!contact", "attr:!competition", "attr:!public"], c)).toBeCloseTo(0.8);
   });
   it("ranks careers by the styles you score high on", () => {
     const careers: StyleTestCareer[] = [
-      { slug: "boss", title: "Boss", job_zone: 4, median: 9, f: { "skill:Management of Personnel Resources": 0.95, "attr:lead": 0.95, "skill:Judgment and Decision Making": 0.9, "skill:Instructing": 0.2, "riasec:S": 0.2, "skill:Social Perceptiveness": 0.3, "skill:Coordination": 0.5, "attr:contact": 0.5, "skill:Time Management": 0.5, "skill:Persuasion": 0.5, "riasec:E": 0.6, "attr:competition": 0.5 } },
-      { slug: "teacher", title: "Teacher", job_zone: 4, median: 8, f: { "skill:Management of Personnel Resources": 0.3, "attr:lead": 0.4, "skill:Judgment and Decision Making": 0.4, "skill:Instructing": 0.98, "riasec:S": 0.95, "skill:Social Perceptiveness": 0.9, "skill:Coordination": 0.5, "attr:contact": 0.6, "skill:Time Management": 0.5, "skill:Persuasion": 0.4, "riasec:E": 0.3, "attr:competition": 0.2 } },
+      {
+        slug: "boss",
+        title: "Boss",
+        job_zone: 4,
+        median: 9,
+        f: {
+          "skill:Management of Personnel Resources": 0.95,
+          "attr:lead": 0.95,
+          "skill:Judgment and Decision Making": 0.9,
+          "skill:Instructing": 0.2,
+          "riasec:S": 0.2,
+          "skill:Social Perceptiveness": 0.3,
+          "skill:Coordination": 0.5,
+          "attr:contact": 0.5,
+          "skill:Time Management": 0.5,
+          "skill:Persuasion": 0.5,
+          "riasec:E": 0.6,
+          "attr:competition": 0.5,
+        },
+      },
+      {
+        slug: "teacher",
+        title: "Teacher",
+        job_zone: 4,
+        median: 8,
+        f: {
+          "skill:Management of Personnel Resources": 0.3,
+          "attr:lead": 0.4,
+          "skill:Judgment and Decision Making": 0.4,
+          "skill:Instructing": 0.98,
+          "riasec:S": 0.95,
+          "skill:Social Perceptiveness": 0.9,
+          "skill:Coordination": 0.5,
+          "attr:contact": 0.6,
+          "skill:Time Management": 0.5,
+          "skill:Persuasion": 0.4,
+          "riasec:E": 0.3,
+          "attr:competition": 0.2,
+        },
+      },
     ];
     const coach = [
       { id: "directing", name: "Directing", score: 4, position: 1 / 12 },
