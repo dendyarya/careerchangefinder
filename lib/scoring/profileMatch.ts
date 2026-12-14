@@ -66,8 +66,17 @@ function motivationFits(scores: ScaleScore[], careers: ProfileCareer[]): (number
   });
 }
 
+/** True when every score is the same, so the part cannot tell careers apart. */
+export function isFlat(input: ProfileInput, p: Part): boolean {
+  const v = input[p];
+  if (!v) return false;
+  const nums = Array.isArray(v) ? v.map((s) => s.score) : Object.values(v);
+  return nums.every((x) => x === nums[0]);
+}
+
+/** Parts the person has taken whose scores vary (a flat part is left out of the ranking). */
 export function partsTaken(input: ProfileInput): Part[] {
-  return (["interests", "workStyles", "motivation"] as Part[]).filter((p) => input[p] !== undefined);
+  return (["interests", "workStyles", "motivation"] as Part[]).filter((p) => input[p] !== undefined && !isFlat(input, p));
 }
 
 export function matchProfile(
@@ -78,12 +87,12 @@ export function matchProfile(
   const parts = partsTaken(input);
   if (parts.length === 0) return [];
   const pct: Partial<Record<Part, (number | null)[]>> = {};
-  if (input.interests) {
+  if (parts.includes("interests") && input.interests) {
     const s = input.interests;
     pct.interests = percentiles(careers.map((c) => (c.riasec ? interestFit(s, c.riasec) : null)));
   }
-  if (input.workStyles) pct.workStyles = percentiles(styleFits(input.workStyles, careers));
-  if (input.motivation) pct.motivation = percentiles(motivationFits(input.motivation, careers));
+  if (parts.includes("workStyles") && input.workStyles) pct.workStyles = percentiles(styleFits(input.workStyles, careers));
+  if (parts.includes("motivation") && input.motivation) pct.motivation = percentiles(motivationFits(input.motivation, careers));
 
   const strongStyles = new Set((input.workStyles ?? []).filter((s) => s.score >= STRONG).map((s) => s.name));
   const topMot = input.motivation ? ranked(input.motivation).slice(0, 3).filter((s) => s.position > 0.5) : [];

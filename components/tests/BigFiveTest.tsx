@@ -115,6 +115,27 @@ export function BigFiveTest() {
     }
   }
 
+
+  // answer with keys 1-5 anywhere on the page while a statement is shown (not while typing in a field)
+  const pickRef = useRef<(v: number) => void>(() => {});
+  useEffect(() => {
+    pickRef.current = (v: number) => pick(v as B5Answer);
+  });
+  useEffect(() => {
+    if (phase !== "test") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
+      if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        e.preventDefault();
+        pickRef.current(Number(e.key));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase]);
+
   if (phase === "intro") {
     return (
       <div className="flex max-w-[900px] flex-col gap-5 rounded-lg border-[1.5px] border-mist bg-ice p-6 shadow-md md:p-8">
@@ -208,9 +229,6 @@ export function BigFiveTest() {
                   role="radio"
                   aria-checked={on}
                   onClick={() => pick(s.value as B5Answer)}
-                  onKeyDown={(e) => {
-                    if (["1", "2", "3", "4", "5"].includes(e.key)) pick(Number(e.key) as B5Answer);
-                  }}
                   className={`min-h-14 rounded-[14px] border-[1.5px] px-3 py-3 text-[16px] font-bold ${on ? "border-primary bg-primary text-white" : "border-field-border bg-white text-ink hover:border-primary"}`}
                 >
                   {s.label}

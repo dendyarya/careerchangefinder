@@ -6,7 +6,7 @@ import { money } from "@/lib/format";
 import { clearResults, loadResults, type StoredResults } from "@/lib/resultsStore";
 import { AREA_TEXT } from "@/lib/riasecText";
 import { decode120, workStylesFrom } from "@/lib/scoring/bigFive120";
-import { matchProfile, partsTaken, type Part, type ProfileCareer, type ProfileInput } from "@/lib/scoring/profileMatch";
+import { isFlat, matchProfile, partsTaken, type Part, type ProfileCareer, type ProfileInput } from "@/lib/scoring/profileMatch";
 import { RIASEC } from "@/lib/scoring/stats";
 import { ranked, type MotivationCareer, type StyleCareer } from "@/lib/scoring/workTests";
 
@@ -85,7 +85,7 @@ export function CareerProfile() {
     <div className="flex flex-col gap-10">
       <section aria-labelledby="cp-tests" className="flex flex-col gap-4">
         <h2 id="cp-tests" className="m-0 text-h2 leading-[1.08] tracking-[-0.03em]">
-          Your tests ({parts.length} of 3 parts done)
+          Your tests ({(["interests", "workStyles", "motivation"] as Part[]).filter((p) => input[p] !== undefined).length} of 3 parts done)
         </h2>
         <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-4">
           <Card
@@ -121,6 +121,16 @@ export function CareerProfile() {
             cta={b5 ? "Retake the In-Depth Big Five Test" : "Take the In-Depth Big Five Test"}
           />
         </ul>
+        {(["interests", "workStyles", "motivation"] as Part[]).some((p) => isFlat(input, p)) && (
+          <p className="m-0 text-small text-muted">
+            {(["interests", "workStyles", "motivation"] as Part[])
+              .filter((p) => isFlat(input, p))
+              .map((p) => PART_LABEL[p])
+              .join(" and ")}{" "}
+            left out of the ranking: all your scores there are the same, so they cannot tell careers apart. Retaking
+            that test with more varied answers will add it.
+          </p>
+        )}
         {stylesFromB5 && (
           <p className="m-0 text-small text-muted">
             Work styles come from your personality test because you have not taken the Work Style Test.

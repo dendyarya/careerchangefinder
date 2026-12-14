@@ -40,6 +40,13 @@ describe("career profile", () => {
     expect(r[0]!.sharedStyles).toEqual(["Leadership Orientation"]);
     expect(Object.keys(r[0]!.parts).sort()).toEqual(["interests", "workStyles"]);
   });
+  it("leaves out a part whose scores are all the same", () => {
+    const flat = { R: 5, I: 5, A: 5, S: 5, E: 5, C: 5 };
+    expect(partsTaken({ interests: flat })).toEqual([]);
+    expect(matchProfile({ interests: flat }, careers)).toEqual([]);
+    const r = matchProfile({ interests: flat, workStyles: [s("Leadership Orientation", 15), s("Innovation", 5)] }, careers);
+    expect(Object.keys(r[0]!.parts)).toEqual(["workStyles"]);
+  });
   it("applies the Job Zone limit", () => {
     const r = matchProfile({ interests: { R: 1, I: 1, A: 1, S: 2, E: 9, C: 3 } }, careers, { maxJobZone: 3 });
     expect(r.map((x) => x.slug)).not.toContain("manager");

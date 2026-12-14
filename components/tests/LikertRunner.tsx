@@ -103,6 +103,27 @@ export function LikertRunner({
     }
   }
 
+
+  // answer with keys 1-5 anywhere on the page while a statement is shown (not while typing in a field)
+  const pickRef = useRef<(v: number) => void>(() => {});
+  useEffect(() => {
+    pickRef.current = (v: number) => pick(v as Likert);
+  });
+  useEffect(() => {
+    if (hasResult || phase !== "test") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
+      if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        e.preventDefault();
+        pickRef.current(Number(e.key));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [hasResult, phase]);
+
   if (hasResult) return <>{children}</>;
 
   if (phase === "intro") {
@@ -198,9 +219,6 @@ export function LikertRunner({
                 role="radio"
                 aria-checked={on}
                 onClick={() => pick(s.value as Likert)}
-                onKeyDown={(e) => {
-                  if (["1", "2", "3", "4", "5"].includes(e.key)) pick(Number(e.key) as Likert);
-                }}
                 className={`min-h-14 rounded-[14px] border-[1.5px] px-3 py-3 text-[16px] font-bold ${on ? "border-primary bg-primary text-white" : "border-field-border bg-white text-ink hover:border-primary"}`}
               >
                 {s.label}
