@@ -58,6 +58,18 @@ export function BigFiveTest() {
   const [resume, setResume] = useState<{ a: B5Answers; i: number } | null>(null);
   const [copied, setCopied] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  // the short pause before the next statement: answers and Back/Next during it would act on the old statement
+  const adv = useRef<number | null>(null);
+  const stopAdvance = () => {
+    if (adv.current !== null) window.clearTimeout(adv.current);
+    adv.current = null;
+  };
+  useEffect(
+    () => () => {
+      if (adv.current !== null) window.clearTimeout(adv.current);
+    },
+    [],
+  );
 
   // read saved progress / shared result after mount (browser-only APIs); state is set in a microtask
   useEffect(() => {
@@ -91,12 +103,16 @@ export function BigFiveTest() {
   }
 
   function pick(v: B5Answer) {
+    if (adv.current !== null) return;
     const item = ITEMS[i]!;
     const next = { ...answers, [item.id]: v };
     setAnswers(next);
     if (i < ITEMS.length - 1) {
       save(next, i + 1);
-      setTimeout(() => setI(i + 1), 180);
+      adv.current = window.setTimeout(() => {
+        adv.current = null;
+        setI(i + 1);
+      }, 180);
     } else {
       finish(next);
     }
@@ -114,7 +130,6 @@ export function BigFiveTest() {
       /* ignore */
     }
   }
-
 
   // answer with keys 1-5 anywhere on the page while a statement is shown (not while typing in a field)
   const pickRef = useRef<(v: number) => void>(() => {});
@@ -240,7 +255,10 @@ export function BigFiveTest() {
             <button
               type="button"
               disabled={i === 0}
-              onClick={() => setI(i - 1)}
+              onClick={() => {
+                stopAdvance();
+                setI(i - 1);
+              }}
               className="h-12 rounded-full px-4 font-extrabold text-ink disabled:opacity-40"
             >
               ← Back
@@ -248,7 +266,11 @@ export function BigFiveTest() {
             <button
               type="button"
               disabled={chosen === undefined}
-              onClick={() => (i < ITEMS.length - 1 ? setI(i + 1) : finish(answers))}
+              onClick={() => {
+                stopAdvance();
+                if (i < ITEMS.length - 1) setI(i + 1);
+                else finish(answers);
+              }}
               className="h-12 rounded-full px-4 font-extrabold text-primary disabled:opacity-40"
             >
               Next →

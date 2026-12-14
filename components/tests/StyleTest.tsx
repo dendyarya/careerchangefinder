@@ -135,6 +135,7 @@ export function StyleTest({ id, hashKey }: { id: TestId; hashKey: string }) {
   const about = Object.fromEntries(t.scales.map((s) => [s.id, s.about]));
   const [scores, setScores] = useState<ScaleScore[] | null>(null);
   const [careers, setCareers] = useState<StyleTestCareer[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [maxJz, setMaxJz] = useState(0);
   const re = useMemo(() => new RegExp(`^#${hashKey}=([\\d-]+)$`), [hashKey]);
 
@@ -151,7 +152,7 @@ export function StyleTest({ id, hashKey }: { id: TestId; hashKey: string }) {
     if (scores && !careers)
       fetch("/style-tests-data.json")
         .then((r) => r.json() as Promise<StyleTestCareer[]>)
-        .then(setCareers, () => setCareers([]));
+        .then(setCareers, () => setLoadFailed(true));
   }, [scores, careers]);
 
   const matches = useMemo(
@@ -231,7 +232,11 @@ export function StyleTest({ id, hashKey }: { id: TestId; hashKey: string }) {
                 </select>
               </label>
             </div>
-            {careers === null ? (
+            {loadFailed ? (
+              <p className="m-0 text-muted">
+                The career list could not load. Check your connection and reload the page.
+              </p>
+            ) : careers === null ? (
               <p className="m-0 text-muted">Loading careers…</p>
             ) : scores.every((x) => x.position === 0) ? (
               <p className="m-0 text-muted">

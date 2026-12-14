@@ -74,6 +74,7 @@ function PairBar({ d }: { d: DimScore }) {
 export function TypeTest() {
   const [dims, setDims] = useState<DimScore[] | null>(null);
   const [careers, setCareers] = useState<StyleTestCareer[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [maxJz, setMaxJz] = useState(0);
 
   // shared result: #t=24-30-18-27 (one pair of digits per preference pair). The hash never reaches our server.
@@ -89,7 +90,7 @@ export function TypeTest() {
     if (dims && !careers)
       fetch("/style-tests-data.json")
         .then((r) => r.json() as Promise<StyleTestCareer[]>)
-        .then(setCareers, () => setCareers([]));
+        .then(setCareers, () => setLoadFailed(true));
   }, [dims, careers]);
 
   const matches = useMemo(
@@ -161,7 +162,11 @@ export function TypeTest() {
                 </select>
               </label>
             </div>
-            {careers === null ? (
+            {loadFailed ? (
+              <p className="m-0 text-muted">
+                The career list could not load. Check your connection and reload the page.
+              </p>
+            ) : careers === null ? (
               <p className="m-0 text-muted">Loading careers…</p>
             ) : allFlat ? (
               <p className="m-0 text-muted">

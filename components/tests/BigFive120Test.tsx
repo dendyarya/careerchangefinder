@@ -5,7 +5,16 @@ import { useEffect, useMemo, useState } from "react";
 import b5 from "@/data/tests/big-five-ipip120.json";
 import { money } from "@/lib/format";
 import { saveResult } from "@/lib/resultsStore";
-import { ITEMS, decode120, encode120, score120, styleFacets, workStylesFrom, type Result120, type Scored } from "@/lib/scoring/bigFive120";
+import {
+  ITEMS,
+  decode120,
+  encode120,
+  score120,
+  styleFacets,
+  workStylesFrom,
+  type Result120,
+  type Scored,
+} from "@/lib/scoring/bigFive120";
 import { matchStyleCareers, STRONG, type StyleCareer } from "@/lib/scoring/workTests";
 import { LikertRunner, ResultHeader } from "./LikertRunner";
 
@@ -33,12 +42,17 @@ function Bar({ s, big }: { s: Scored; big?: boolean }) {
 const sideText = (code: string, s: Scored) => {
   const f = FACET[code] ?? DOMAIN[code];
   if (!f) return "";
-  return s.band === "high" ? f.high : s.band === "low" ? f.low : `Somewhere in between: ${f.low.toLowerCase().replace(/\.$/, "")}, or ${f.high.charAt(0).toLowerCase()}${f.high.slice(1)}`;
+  return s.band === "high"
+    ? f.high
+    : s.band === "low"
+      ? f.low
+      : `Somewhere in between: ${f.low.toLowerCase().replace(/\.$/, "")}, or ${f.high.charAt(0).toLowerCase()}${f.high.slice(1)}`;
 };
 
 export function BigFive120Test() {
   const [result, setResult] = useState<Result120 | null>(null);
   const [careers, setCareers] = useState<StyleCareer[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   // shared result: #f=12-15-... (30 facet sums). The hash never reaches our server.
   useEffect(() => {
@@ -53,11 +67,14 @@ export function BigFive120Test() {
     if (result && !careers)
       fetch("/work-style-data.json")
         .then((r) => r.json() as Promise<StyleCareer[]>)
-        .then(setCareers, () => setCareers([]));
+        .then(setCareers, () => setLoadFailed(true));
   }, [result, careers]);
 
   const styles = useMemo(() => (result ? workStylesFrom(result) : []), [result]);
-  const matches = useMemo(() => (careers && styles.length ? matchStyleCareers(styles, careers) : []), [styles, careers]);
+  const matches = useMemo(
+    () => (careers && styles.length ? matchStyleCareers(styles, careers) : []),
+    [styles, careers],
+  );
 
   function onFinish(a: Record<number, 1 | 2 | 3 | 4 | 5>) {
     const r = score120(a);
@@ -68,7 +85,9 @@ export function BigFive120Test() {
   }
 
   // most distinctive facets: furthest from the middle of the range
-  const standouts = result ? [...result.facets].sort((x, y) => Math.abs(y.pct - 50) - Math.abs(x.pct - 50)).slice(0, 5) : [];
+  const standouts = result
+    ? [...result.facets].sort((x, y) => Math.abs(y.pct - 50) - Math.abs(x.pct - 50)).slice(0, 5)
+    : [];
   const topDomain = result ? [...result.domains].sort((x, y) => Math.abs(y.pct - 50) - Math.abs(x.pct - 50))[0]! : null;
   const strongStyles = styles.filter((s) => s.score >= STRONG).sort((x, y) => y.position - x.position);
 
@@ -99,11 +118,17 @@ export function BigFive120Test() {
             </h2>
             <div className="grid gap-5 lg:grid-cols-2">
               {result.domains.map((d) => (
-                <details key={d.id} className="group rounded-lg border-[1.5px] border-mist p-5 open:border-primary" open={d.id === topDomain.id}>
+                <details
+                  key={d.id}
+                  className="group rounded-lg border-[1.5px] border-mist p-5 open:border-primary"
+                  open={d.id === topDomain.id}
+                >
                   <summary className="flex cursor-pointer list-none flex-col gap-2 [&::-webkit-details-marker]:hidden">
                     <Bar s={d} big />
                     <span className="text-[17px] text-slate">{sideText(d.id, d)}</span>
-                    <span className="text-small font-extrabold text-primary group-open:hidden">Show the 6 facets ▾</span>
+                    <span className="text-small font-extrabold text-primary group-open:hidden">
+                      Show the 6 facets ▾
+                    </span>
                   </summary>
                   <ul className="m-0 mt-4 flex list-none flex-col gap-4 border-t-[1.5px] border-mist p-0 pt-4">
                     {result.facets
@@ -158,7 +183,11 @@ export function BigFive120Test() {
                 <>Your facets do not point strongly to any one work style, so career links are limited.</>
               )}
             </p>
-            {careers === null ? (
+            {loadFailed ? (
+              <p className="m-0 text-muted">
+                The career list could not load. Check your connection and reload the page.
+              </p>
+            ) : careers === null ? (
               <p className="m-0 text-muted">Loading careers…</p>
             ) : matches.length === 0 ? (
               <p className="m-0 text-muted">
@@ -193,9 +222,8 @@ export function BigFive120Test() {
                 ))}
               </ul>
               <p className="m-0 mt-2">
-                Our own mapping from IPIP facets to O*NET 31.0 Work Styles. Careers: the five most important Work
-                Styles per career (O*NET 31.0). Pay: BLS OEWS May 2025 national median. A starting point, not career
-                advice.
+                Our own mapping from IPIP facets to O*NET 31.0 Work Styles. Careers: the five most important Work Styles
+                per career (O*NET 31.0). Pay: BLS OEWS May 2025 national median. A starting point, not career advice.
               </p>
             </details>
           </section>
@@ -214,7 +242,9 @@ export function BigFive120Test() {
               className="flex flex-col gap-2 rounded-lg border-[1.5px] border-mist p-6 text-ink no-underline hover:border-primary hover:text-ink"
             >
               <span className="font-display text-[22px] font-bold">Add your interests</span>
-              <span className="text-muted">Personality shows how you work. Interests show what you enjoy working on.</span>
+              <span className="text-muted">
+                Personality shows how you work. Interests show what you enjoy working on.
+              </span>
               <span className="font-extrabold text-primary">Take the Free Career Test →</span>
             </Link>
           </section>

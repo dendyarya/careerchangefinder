@@ -28,6 +28,7 @@ const JZ_OPTIONS = [
 export function WorkMotivationTest() {
   const [scores, setScores] = useState<ScaleScore[] | null>(null);
   const [careers, setCareers] = useState<MotivationCareer[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [maxJz, setMaxJz] = useState(0);
 
   // shared result: #m=12-09-... (one pair of digits per motivator). The hash never reaches our server.
@@ -43,7 +44,7 @@ export function WorkMotivationTest() {
     if (scores && !careers)
       fetch("/career-test-data.json")
         .then((r) => r.json() as Promise<MotivationCareer[]>)
-        .then(setCareers, () => setCareers([]));
+        .then(setCareers, () => setLoadFailed(true));
   }, [scores, careers]);
 
   const matches = useMemo(
@@ -120,7 +121,11 @@ export function WorkMotivationTest() {
                 </select>
               </label>
             </div>
-            {careers === null ? (
+            {loadFailed ? (
+              <p className="m-0 text-muted">
+                The career list could not load. Check your connection and reload the page.
+              </p>
+            ) : careers === null ? (
               <p className="m-0 text-muted">Loading careers…</p>
             ) : scores.every((x) => x.position === 0) ? (
               <p className="m-0 text-muted">

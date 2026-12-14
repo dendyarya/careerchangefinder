@@ -23,6 +23,7 @@ const ABOUT = Object.fromEntries(ws.styles.map((s) => [s.id, s.about]));
 export function WorkStyleTest() {
   const [scores, setScores] = useState<ScaleScore[] | null>(null);
   const [careers, setCareers] = useState<StyleCareer[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   // shared result: #w=08-12-... (one pair of digits per style). The hash never reaches our server.
   useEffect(() => {
@@ -37,7 +38,7 @@ export function WorkStyleTest() {
     if (scores && !careers)
       fetch("/work-style-data.json")
         .then((r) => r.json() as Promise<StyleCareer[]>)
-        .then(setCareers, () => setCareers([]));
+        .then(setCareers, () => setLoadFailed(true));
   }, [scores, careers]);
 
   const matches = useMemo(() => (scores && careers ? matchStyleCareers(scores, careers) : []), [scores, careers]);
@@ -88,7 +89,11 @@ export function WorkStyleTest() {
             <h2 id="ws-careers" className="m-0 text-h2 leading-[1.08] tracking-[-0.03em]">
               Careers that fit how you work
             </h2>
-            {careers === null ? (
+            {loadFailed ? (
+              <p className="m-0 text-muted">
+                The career list could not load. Check your connection and reload the page.
+              </p>
+            ) : careers === null ? (
               <p className="m-0 text-muted">Loading careers…</p>
             ) : matches.length === 0 ? (
               <p className="m-0 text-muted">

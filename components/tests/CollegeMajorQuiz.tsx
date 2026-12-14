@@ -49,8 +49,21 @@ export function CollegeMajorQuiz() {
   const [resume, setResume] = useState<Saved | null>(null);
   const [res, setRes] = useState<{ scores: RiasecScores; o: FactorScore; c: FactorScore } | null>(null);
   const [majors, setMajors] = useState<Major[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [copied, setCopied] = useState(false);
   const headRef = useRef<HTMLHeadingElement>(null);
+  // the short pause before the next statement: answers and Back/Next during it would act on the old statement
+  const adv = useRef<number | null>(null);
+  const stopAdvance = () => {
+    if (adv.current !== null) window.clearTimeout(adv.current);
+    adv.current = null;
+  };
+  useEffect(
+    () => () => {
+      if (adv.current !== null) window.clearTimeout(adv.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     void Promise.resolve().then(() => {
@@ -73,7 +86,7 @@ export function CollegeMajorQuiz() {
     if (phase === "result" && !majors)
       fetch("/major-quiz-data.json")
         .then((r) => r.json() as Promise<Major[]>)
-        .then(setMajors, () => setMajors([]));
+        .then(setMajors, () => setLoadFailed(true));
   }, [phase, majors]);
   useEffect(() => {
     headRef.current?.focus();
@@ -100,7 +113,10 @@ export function CollegeMajorQuiz() {
       } catch {
         /* ignore */
       }
-      setTimeout(() => setI(i + 1), 160);
+      adv.current = window.setTimeout(() => {
+        adv.current = null;
+        setI(i + 1);
+      }, 160);
       return;
     }
     const scores = scoreInterestProfiler(nIp).scores;
@@ -204,6 +220,7 @@ export function CollegeMajorQuiz() {
                     role="radio"
                     aria-checked={ipA[item.id] === s.value}
                     onClick={() => {
+                      if (adv.current !== null) return;
                       const n = { ...ipA, [item.id]: s.value as IpAnswer };
                       setIpA(n);
                       advance(n, bA);
@@ -220,6 +237,7 @@ export function CollegeMajorQuiz() {
                     role="radio"
                     aria-checked={bA[item.id] === s.value}
                     onClick={() => {
+                      if (adv.current !== null) return;
                       const n = { ...bA, [item.id]: s.value as B5Answer };
                       setBA(n);
                       advance(ipA, n);
@@ -233,7 +251,10 @@ export function CollegeMajorQuiz() {
           <button
             type="button"
             disabled={i === 0}
-            onClick={() => setI(i - 1)}
+            onClick={() => {
+              stopAdvance();
+              setI(i - 1);
+            }}
             className="h-12 self-start rounded-full px-4 font-extrabold disabled:opacity-40"
           >
             ← Back
@@ -294,7 +315,11 @@ export function CollegeMajorQuiz() {
           Each major is scored by how well the careers it leads to match your interests (70%) and your curiosity and
           organization (30%). Majors linked to only a few careers score a little lower.
         </p>
-        {!majors ? (
+        {loadFailed ? (
+          <p className="m-0 text-muted">
+            The list of majors could not load. Check your connection and reload the page.
+          </p>
+        ) : !majors ? (
           <p className="m-0 text-muted">Loading majors…</p>
         ) : (
           <ol className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">

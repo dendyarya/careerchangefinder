@@ -81,10 +81,23 @@ export function CareerTest() {
   const [scores, setScores] = useState<RiasecScores | null>(null);
   const [ipResult, setIpResult] = useState<IpResult | null>(null);
   const [careers, setCareers] = useState<CareerAttrs[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [zone, setZone] = useState(3);
   const [route, setRoute] = useState<ToolData | null>(null);
   const [copied, setCopied] = useState(false);
   const headRef = useRef<HTMLHeadingElement>(null);
+  // the short pause before the next statement: answers and Back/Next during it would act on the old statement
+  const adv = useRef<number | null>(null);
+  const stopAdvance = () => {
+    if (adv.current !== null) window.clearTimeout(adv.current);
+    adv.current = null;
+  };
+  useEffect(
+    () => () => {
+      if (adv.current !== null) window.clearTimeout(adv.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     void Promise.resolve().then(() => {
@@ -105,7 +118,7 @@ export function CareerTest() {
     if (phase === "result" && !careers)
       fetch("/career-test-data.json")
         .then((r) => r.json() as Promise<CareerAttrs[]>)
-        .then(setCareers, () => setCareers([]));
+        .then(setCareers, () => setLoadFailed(true));
   }, [phase, careers]);
 
   useEffect(() => {
@@ -134,10 +147,20 @@ export function CareerTest() {
     setPhase("result");
   }
 
+  function chooseCm(id: string, k: number) {
+    if (adv.current !== null) return;
+    const n = { ...cmA, [id]: k };
+    setCmA(n);
+    next(ipA, n);
+  }
+
   function next(nIp: IpAnswers, nCm: CmAnswers) {
     if (i < TOTAL - 1) {
       save({ ipA: nIp, cmA: nCm, i: i + 1 });
-      setTimeout(() => setI(i + 1), 160);
+      adv.current = window.setTimeout(() => {
+        adv.current = null;
+        setI(i + 1);
+      }, 160);
     } else finish(nIp, nCm);
   }
 
@@ -200,6 +223,7 @@ export function CareerTest() {
   // ---------------- questions
   if (phase === "test") {
     const inIp = i < IP_N;
+    const cmQ = cm.questions[Math.max(0, i - IP_N)]!;
     const pct = Math.round((i / TOTAL) * 100);
     const btn = (on: boolean) =>
       `min-h-14 rounded-[14px] border-[1.5px] px-3 py-3 text-[16px] font-bold ${on ? "border-primary bg-primary text-white" : "border-field-border bg-white text-ink hover:border-primary"}`;
@@ -253,6 +277,7 @@ export function CareerTest() {
                       role="radio"
                       aria-checked={ipA[id] === s.value}
                       onClick={() => {
+                        if (adv.current !== null) return;
                         const n = { ...ipA, [id]: s.value as IpAnswer };
                         setIpA(n);
                         next(n, cmA);
@@ -266,46 +291,40 @@ export function CareerTest() {
               </div>
             </>
           ) : (
-            (() => {
-              const q = cm.questions[i - IP_N]!;
-              return (
-                <>
-                  <p className="m-0 text-muted">About the workday you want</p>
-                  <h2
-                    id="ct-q"
-                    ref={headRef}
-                    tabIndex={-1}
-                    className="m-0 font-display text-[clamp(26px,3.5vw,36px)] leading-tight font-bold outline-none focus-visible:shadow-none"
+            <>
+              <p className="m-0 text-muted">About the workday you want</p>
+              <h2
+                id="ct-q"
+                ref={headRef}
+                tabIndex={-1}
+                className="m-0 font-display text-[clamp(26px,3.5vw,36px)] leading-tight font-bold outline-none focus-visible:shadow-none"
+              >
+                {cmQ.text}
+              </h2>
+              <div role="radiogroup" aria-labelledby="ct-q" className="grid gap-2.5 md:grid-cols-2">
+                {cmQ.options.map((o, k) => (
+                  <button
+                    key={o.label}
+                    type="button"
+                    role="radio"
+                    aria-checked={cmA[cmQ.id] === k}
+                    onClick={() => chooseCm(cmQ.id, k)}
+                    className={btn(cmA[cmQ.id] === k)}
                   >
-                    {q.text}
-                  </h2>
-                  <div role="radiogroup" aria-labelledby="ct-q" className="grid gap-2.5 md:grid-cols-2">
-                    {q.options.map((o, k) => (
-                      <button
-                        key={o.label}
-                        type="button"
-                        role="radio"
-                        aria-checked={cmA[q.id] === k}
-                        onClick={() => {
-                          const n = { ...cmA, [q.id]: k };
-                          setCmA(n);
-                          next(ipA, n);
-                        }}
-                        className={btn(cmA[q.id] === k)}
-                      >
-                        {o.label}
-                      </button>
-                    ))}
-                  </div>
-                </>
-              );
-            })()
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            </>
           )}
           <div className="flex justify-between">
             <button
               type="button"
               disabled={i === 0}
-              onClick={() => setI(i - 1)}
+              onClick={() => {
+                stopAdvance();
+                setI(i - 1);
+              }}
               className="h-12 rounded-full px-4 font-extrabold disabled:opacity-40"
             >
               ← Back
@@ -327,6 +346,7 @@ export function CareerTest() {
       ipResult={ipResult}
       cmA={cmA}
       careers={careers}
+      loadFailed={loadFailed}
       zone={zone}
       setZone={setZone}
       route={route}
@@ -349,6 +369,7 @@ function Results(props: {
   ipResult: IpResult | null;
   cmA: CmAnswers;
   careers: CareerAttrs[] | null;
+  loadFailed: boolean;
   zone: number;
   setZone: (z: number) => void;
   route: ToolData | null;
@@ -449,7 +470,9 @@ function Results(props: {
           Our ranking: 60% how well each career’s O*NET interest profile matches yours, 40% how well its workday matches
           your answers in part 2. Careers that need more training than you chose are left out.
         </p>
-        {!careers ? (
+        {props.loadFailed ? (
+          <p className="m-0 text-muted">The career list could not load. Check your connection and reload the page.</p>
+        ) : !careers ? (
           <p className="m-0 text-muted">Loading careers…</p>
         ) : (
           <ol className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
@@ -545,7 +568,9 @@ function Results(props: {
           ))}
         </div>
         <p className="m-0 text-small font-bold text-muted">{JZ_LABEL[zone]}</p>
-        {!byZone ? (
+        {props.loadFailed ? (
+          <p className="m-0 text-muted">The career list could not load. Check your connection and reload the page.</p>
+        ) : !byZone ? (
           <p className="m-0 text-muted">Loading…</p>
         ) : flat ? (
           <p className="m-0">

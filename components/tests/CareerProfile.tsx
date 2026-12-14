@@ -6,11 +6,22 @@ import { money } from "@/lib/format";
 import { clearResults, loadResults, type StoredResults } from "@/lib/resultsStore";
 import { AREA_TEXT } from "@/lib/riasecText";
 import { decode120, workStylesFrom } from "@/lib/scoring/bigFive120";
-import { isFlat, matchProfile, partsTaken, type Part, type ProfileCareer, type ProfileInput } from "@/lib/scoring/profileMatch";
+import {
+  isFlat,
+  matchProfile,
+  partsTaken,
+  type Part,
+  type ProfileCareer,
+  type ProfileInput,
+} from "@/lib/scoring/profileMatch";
 import { RIASEC } from "@/lib/scoring/stats";
 import { ranked, type MotivationCareer, type StyleCareer } from "@/lib/scoring/workTests";
 
-const PART_LABEL: Record<Part, string> = { interests: "Interests", workStyles: "Work styles", motivation: "Motivation" };
+const PART_LABEL: Record<Part, string> = {
+  interests: "Interests",
+  workStyles: "Work styles",
+  motivation: "Motivation",
+};
 const JZ = [
   { value: 0, label: "Any amount of training" },
   { value: 2, label: "Little to some preparation (Job Zone 1–2)" },
@@ -18,10 +29,26 @@ const JZ = [
   { value: 4, label: "Up to considerable preparation (Job Zone 1–4)" },
 ];
 
-function Card({ done, title, detail, href, cta }: { done: boolean; title: string; detail: string; href: string; cta: string }) {
+function Card({
+  done,
+  title,
+  detail,
+  href,
+  cta,
+}: {
+  done: boolean;
+  title: string;
+  detail: string;
+  href: string;
+  cta: string;
+}) {
   return (
-    <li className={`flex flex-col gap-2 rounded-lg border-[1.5px] p-5 ${done ? "border-primary bg-ice" : "border-mist"}`}>
-      <span className={`self-start rounded-sm px-2 text-small font-extrabold ${done ? "bg-primary text-white" : "bg-mist text-slate"}`}>
+    <li
+      className={`flex flex-col gap-2 rounded-lg border-[1.5px] p-5 ${done ? "border-primary bg-ice" : "border-mist"}`}
+    >
+      <span
+        className={`self-start rounded-sm px-2 text-small font-extrabold ${done ? "bg-primary text-white" : "bg-mist text-slate"}`}
+      >
         {done ? "Done" : "Not taken yet"}
       </span>
       <strong className="font-display text-[20px]">{title}</strong>
@@ -36,6 +63,7 @@ function Card({ done, title, detail, href, cta }: { done: boolean; title: string
 export function CareerProfile() {
   const [stored, setStored] = useState<StoredResults | null>(null);
   const [careers, setCareers] = useState<ProfileCareer[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [maxJz, setMaxJz] = useState(0);
 
   useEffect(() => {
@@ -63,7 +91,7 @@ export function CareerProfile() {
           const styles = new Map(st.map((c) => [c.slug, c.styles]));
           setCareers(base.map((c) => ({ ...c, styles: styles.get(c.slug) ?? [] })));
         },
-        () => setCareers([]),
+        () => setLoadFailed(true),
       );
   }, [parts.length, careers]);
 
@@ -85,27 +113,41 @@ export function CareerProfile() {
     <div className="flex flex-col gap-10">
       <section aria-labelledby="cp-tests" className="flex flex-col gap-4">
         <h2 id="cp-tests" className="m-0 text-h2 leading-[1.08] tracking-[-0.03em]">
-          Your tests ({(["interests", "workStyles", "motivation"] as Part[]).filter((p) => input[p] !== undefined).length} of 3 parts done)
+          Your tests (
+          {(["interests", "workStyles", "motivation"] as Part[]).filter((p) => input[p] !== undefined).length} of 3
+          parts done)
         </h2>
         <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-4">
           <Card
             done={!!stored.interests}
             title="Interests"
-            detail={topLetters.length ? `Top areas: ${topLetters.map((L) => AREA_TEXT[L]!.name).join(", ")}` : "What kind of work you enjoy (Holland codes)."}
+            detail={
+              topLetters.length
+                ? `Top areas: ${topLetters.map((L) => AREA_TEXT[L]!.name).join(", ")}`
+                : "What kind of work you enjoy (Holland codes)."
+            }
             href="/career-test"
             cta={stored.interests ? "Retake the Free Career Test" : "Take the Free Career Test"}
           />
           <Card
             done={!!stored.workStyles}
             title="Work styles"
-            detail={stored.workStyles ? `Top styles: ${topStyles.map((s) => s.name).join(", ")}` : "How you like to work, from attention to detail to leadership."}
+            detail={
+              stored.workStyles
+                ? `Top styles: ${topStyles.map((s) => s.name).join(", ")}`
+                : "How you like to work, from attention to detail to leadership."
+            }
             href="/work-style-test"
             cta={stored.workStyles ? "Retake the Work Style Test" : "Take the Work Style Test"}
           />
           <Card
             done={!!stored.motivation}
             title="Motivation"
-            detail={stored.motivation ? `What drives you: ${topMot.map((s) => s.name).join(", ")}` : "Which rewards matter most to you at work."}
+            detail={
+              stored.motivation
+                ? `What drives you: ${topMot.map((s) => s.name).join(", ")}`
+                : "Which rewards matter most to you at work."
+            }
             href="/work-motivation-test"
             cta={stored.motivation ? "Retake the Work Motivation Test" : "Take the Work Motivation Test"}
           />
@@ -114,7 +156,11 @@ export function CareerProfile() {
             title="Personality"
             detail={
               b5
-                ? `Strongest traits: ${[...b5.domains].sort((x, y) => Math.abs(y.pct - 50) - Math.abs(x.pct - 50)).slice(0, 2).map((d) => `${d.band === "low" ? "low" : d.band === "high" ? "high" : "balanced"} ${d.name}`).join(", ")}`
+                ? `Strongest traits: ${[...b5.domains]
+                    .sort((x, y) => Math.abs(y.pct - 50) - Math.abs(x.pct - 50))
+                    .slice(0, 2)
+                    .map((d) => `${d.band === "low" ? "low" : d.band === "high" ? "high" : "balanced"} ${d.name}`)
+                    .join(", ")}`
                 : "Big Five traits and 30 facets. Fills in work styles if you skip that test."
             }
             href="/in-depth-personality-test"
@@ -169,10 +215,12 @@ export function CareerProfile() {
           </div>
           <p className="m-0 max-w-[860px] text-slate">
             Ranked on {parts.map((p) => PART_LABEL[p].toLowerCase()).join(", ")}
-            {parts.length < 3 ? ". Add the missing tests above for a fuller picture" : ""}. Each number shows how a career
-            ranks against the 875 careers with a full page on that part (100 = best fit).
+            {parts.length < 3 ? ". Add the missing tests above for a fuller picture" : ""}. Each number shows how a
+            career ranks against the 875 careers with a full page on that part (100 = best fit).
           </p>
-          {careers === null ? (
+          {loadFailed ? (
+            <p className="m-0 text-muted">The career list could not load. Check your connection and reload the page.</p>
+          ) : careers === null ? (
             <p className="m-0 text-muted">Loading careers…</p>
           ) : matches.length === 0 ? (
             <p className="m-0 text-muted">No careers match this training level. Try a wider choice.</p>
@@ -194,10 +242,14 @@ export function CareerProfile() {
                           </span>
                         ))}
                         {c.sharedStyles.length > 0 && (
-                          <span className="rounded-sm bg-ice px-2 py-0.5 text-slate">Uses your {c.sharedStyles.join(", ")}</span>
+                          <span className="rounded-sm bg-ice px-2 py-0.5 text-slate">
+                            Uses your {c.sharedStyles.join(", ")}
+                          </span>
                         )}
                         {c.strongMotivators.length > 0 && (
-                          <span className="rounded-sm bg-ice px-2 py-0.5 text-slate">Offers {c.strongMotivators.join(", ")}</span>
+                          <span className="rounded-sm bg-ice px-2 py-0.5 text-slate">
+                            Offers {c.strongMotivators.join(", ")}
+                          </span>
                         )}
                       </span>
                     </span>
@@ -211,8 +263,8 @@ export function CareerProfile() {
             </ol>
           )}
           <p className="m-0 text-small text-muted">
-            Overall = the average of the part scores. Data: O*NET 31.0 interests, Work Styles and Work Context; BLS
-            OEWS May 2025 pay (“—” means BLS reports pay only for a broader group). A starting point, not career advice.
+            Overall = the average of the part scores. Data: O*NET 31.0 interests, Work Styles and Work Context; BLS OEWS
+            May 2025 pay (“—” means BLS reports pay only for a broader group). A starting point, not career advice.
           </p>
           <button
             type="button"
