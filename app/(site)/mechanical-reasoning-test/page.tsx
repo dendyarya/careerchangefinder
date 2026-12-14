@@ -1,0 +1,67 @@
+import { AdSlot } from "@/components/AdSlot";
+import { Breadcrumbs, FaqSection, JsonLd, PageTitle, SourcesBox } from "@/components/page/Common";
+import { AptitudeTest } from "@/components/tests/AptitudeTest";
+import { APT } from "@/lib/scoring/aptitude";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
+
+export const metadata = pageMeta({
+  title: "Free Mechanical Reasoning Test: Gears and Levers",
+  description: "A free 11-question mechanical reasoning test on gears, levers and pulleys, with the principle behind every answer explained.",
+  path: "/mechanical-reasoning-test",
+});
+
+export default function Page() {
+  return (
+    <div className="mx-auto flex max-w-[1312px] flex-col gap-10 px-4 pt-8 pb-[88px] md:px-8">
+      <Breadcrumbs items={[{ name: "Tests", href: "/tests" }, { name: "Mechanical Reasoning Test" }]} />
+      <section className="flex max-w-[920px] flex-col gap-[18px]">
+        <PageTitle before="Free " highlight="Mechanical Reasoning Test" />
+        <p className="m-0 text-lead">Eleven questions on gears, levers and pulleys, based on a few basic principles of mechanics. Mechanical reasoning tests are used for skilled trades, maintenance, engineering technician and military roles.</p>
+      </section>
+      <AptitudeTest test={APT.mechanical} />
+      <AdSlot size="leaderboard" id="mechanical-apt-mid" />
+      <FaqSection
+        title="About this test"
+        items={[
+          {
+            q: "What principles do I need?",
+            a: "Touching gears turn in opposite directions; teeth \u00d7 speed is the same for two meshing gears; a beam balances when weight \u00d7 distance is equal on both sides; and a movable pulley halves the force needed.",
+          },
+          {
+            q: "Which careers use mechanical reasoning?",
+            a: "Mechanics, maintenance and repair workers, machinists, electricians and engineering technicians; see the career list in your results.",
+          },
+          {
+            q: "How is my score calculated?",
+            a: "One point for each correct answer. We show your raw score and the time you took. The test has not been normed, so the score is not an IQ, a percentile or a pass or fail.",
+          },
+          {
+            q: "Is this an official or employer test?",
+            a: "No. It is a free practice test with our own questions, written to resemble common aptitude test formats. Use it to get familiar with the question types, not to predict your result on a specific employer test.",
+          },
+          {
+            q: "Which careers are shown with my result?",
+            a: "Careers where O*NET rates the related skills as most important, as percentiles across 875 careers. The list is the same for every score; it shows where this kind of thinking is used most, not a prediction from your result.",
+          },
+        ]}
+      />
+      <SourcesBox>
+        Questions: Career Change Finder (our own practice questions; not validated or normed). Answers to generated
+        questions are computed and checked in code. Career links: O*NET 31.0 Skills, Work Context and Interests
+        (USDOL/ETA, CC BY 4.0). Pay: BLS OEWS May 2025.
+      </SourcesBox>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Quiz",
+          name: "Mechanical Reasoning Test",
+          url: `${SITE.url}/mechanical-reasoning-test`,
+          educationalUse: "practice test",
+          isAccessibleForFree: true,
+          numberOfQuestions: 11,
+        }}
+      />
+    </div>
+  );
+}

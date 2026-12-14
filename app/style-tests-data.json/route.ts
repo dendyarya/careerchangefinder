@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import st from "@/data/tests/style-tests.json";
 import tt from "@/data/tests/type-test.json";
+import apt from "@/data/tests/aptitude.json";
 import { percentiles } from "@/lib/scoring/workTests";
 
 export const dynamic = "force-static";
@@ -32,6 +33,7 @@ export function GET() {
   for (const t of Object.values(st.tests))
     for (const s of t.scales) for (const f of s.features) features.add(f.replace("!", ""));
   for (const d of tt.dims) for (const f of [...d.a.features, ...d.b.features]) features.add(f.replace("!", ""));
+  for (const t of Object.values(apt.tests)) for (const f of t.features) features.add(f.replace("!", ""));
 
   const cols: Record<string, (number | null)[]> = {};
   for (const f of features) {

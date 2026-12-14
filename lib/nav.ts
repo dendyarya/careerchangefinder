@@ -156,7 +156,14 @@ export const MENUS: NavMenu[] = [
           { label: "Learning Style Test", href: "/learning-style-test" },
         ],
       },
-      { title: "College Tests", links: [{ label: "College Major Quiz", href: "/college-major-quiz" }] },
+      {
+        title: "College & Results",
+        links: [
+          { label: "College Major Quiz", href: "/college-major-quiz" },
+          { label: "Big Five Traits Explained", href: "/tests/results/big-five" },
+          { label: "Holland Codes Explained", href: "/tests/results/holland-codes" },
+        ],
+      },
       {
         title: "Work & Team Tests",
         links: [
@@ -180,11 +187,15 @@ export const MENUS: NavMenu[] = [
         ],
       },
       {
-        title: "Test Results Explained",
+        title: "Aptitude Tests",
         links: [
-          { label: "Big Five Traits Explained", href: "/tests/results/big-five" },
-          { label: "Holland Codes Explained", href: "/tests/results/holland-codes" },
+          { label: "General Reasoning Test", href: "/reasoning-test" },
+          { label: "Numerical Reasoning Test", href: "/numerical-reasoning-test" },
+          { label: "Verbal Reasoning Test", href: "/verbal-reasoning-test" },
+          { label: "Abstract Reasoning Test", href: "/abstract-reasoning-test" },
+          { label: "Mechanical Reasoning Test", href: "/mechanical-reasoning-test" },
         ],
+        more: { label: "All 12 aptitude tests →", href: "/tests#aptitude" },
       },
     ],
     promo: {

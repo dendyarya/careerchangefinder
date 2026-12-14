@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Free Career, Personality and College Tests",
   description:
-    "Free tests, no sign-up: an O*NET career test, Big Five, 16 types, DISC, Enneagram and EQ tests, plus work style, leadership and team role tests.",
+    "Free tests, no sign-up: career, Big Five, 16 types, DISC, Enneagram, values, skills and job satisfaction tests, plus aptitude and reasoning practice tests.",
   path: "/tests",
 });
 
@@ -47,6 +47,24 @@ const GROUPS = [
       { href: "/communication-style-test", label: "Communication Style Test" },
       { href: "/conflict-style-test", label: "Conflict Style Test" },
       { href: "/team-role-test", label: "Team Role Test" },
+    ],
+  },
+  {
+    id: "aptitude",
+    title: "Aptitude and reasoning practice tests",
+    links: [
+      { href: "/reasoning-test", label: "General Reasoning Test (not an IQ test)" },
+      { href: "/numerical-reasoning-test", label: "Numerical Reasoning Test" },
+      { href: "/verbal-reasoning-test", label: "Verbal Reasoning Test" },
+      { href: "/logical-reasoning-test", label: "Logical Reasoning Test" },
+      { href: "/critical-thinking-test", label: "Critical Thinking Test" },
+      { href: "/number-series-test", label: "Number Series Test" },
+      { href: "/abstract-reasoning-test", label: "Abstract Reasoning Test" },
+      { href: "/spatial-reasoning-test", label: "Spatial Reasoning Test" },
+      { href: "/diagrammatic-reasoning-test", label: "Diagrammatic Reasoning Test" },
+      { href: "/mechanical-reasoning-test", label: "Mechanical Reasoning Test" },
+      { href: "/error-checking-test", label: "Error Checking Test" },
+      { href: "/situational-judgement-test", label: "Situational Judgement Test" },
     ],
   },
   {
