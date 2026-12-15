@@ -38,6 +38,7 @@ export const MENUS: NavMenu[] = [
           { label: "Resume Skills Finder", href: "/resume-skills" },
           { label: "Am I Underpaid?", href: "/am-i-underpaid" },
           { label: "Salary to Hourly Calculator", href: "/salary-to-hourly-calculator" },
+          { label: "Cost of Living Calculator", href: "/cost-of-living-calculator" },
         ],
         more: { label: "All free tools →", href: "/tools" },
       },

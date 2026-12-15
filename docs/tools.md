@@ -7,6 +7,7 @@ All tools are client components on static pages; nothing the visitor types is se
 | `/salary-to-hourly-calculator` | `components/tools/SalaryToHourly.tsx` | `/pay-data.json` (non-thin careers, national median) | BLS OEWS May 2025 |
 | `/am-i-underpaid` | `components/tools/UnderpaidChecker.tsx` | `/salary-data/<slug>.json` (national and state p10–p90) | BLS OEWS May 2025 (`occupations.json`, `data/processed/wages`) |
 | `/resume-skills` | `components/tools/ResumeSkills.tsx` | `/resume-data/<slug>.json` (skills, knowledge, work styles, 12 tasks, 8 titles) | O*NET 31.0 |
+| `/cost-of-living-calculator` | `components/tools/CostOfLiving.tsx` | state list passed as a prop from `data/processed/rpp.json`; optional job pay from `/salary-data/<slug>.json` | BEA RPP 2025 (`scripts/etl/build_rpp.py` from `data/raw/bea/SARPP_STATE_2008_2025.csv`), BLS OEWS May 2025 |
 | `/tools` | hub page | — | — |
 
 Pay math lives in `lib/tools/pay.ts` (unit tests in `lib/tools/__tests__/pay.test.ts`):
@@ -25,5 +26,4 @@ bonuses, and exclude overtime, shift differentials and nonproduction (e.g. year-
 
 Share cards: `TOOL_CARDS` in `lib/testCards.ts`.
 
-Planned: Cost of Living Salary Calculator (BEA Regional Price Parities by state). Needs the full 2025 SARPP table
-from apps.bea.gov, which the build sessions cannot reach yet.
+`equivalentSalary`: salary × RPP(to) / RPP(from), all items. "Worth at U.S.-average prices" = pay ÷ (RPP / 100). Taxes are not included and the page says so. To refresh: download SARPP.zip from apps.bea.gov (attach it if the session cannot reach the host), replace the CSV, update `YEAR` and `released` in the script, run it.

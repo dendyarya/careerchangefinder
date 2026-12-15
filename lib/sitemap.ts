@@ -65,6 +65,7 @@ export async function sitemapEntries(name: SitemapName): Promise<Entry[]> {
         "/salary-to-hourly-calculator",
         "/am-i-underpaid",
         "/resume-skills",
+        "/cost-of-living-calculator",
         "/reasoning-test",
         "/numerical-reasoning-test",
         "/verbal-reasoning-test",

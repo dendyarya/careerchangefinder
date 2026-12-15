@@ -19,6 +19,11 @@ const GROUPS: { title: string; tools: { href: string; name: string; text: string
         text: "Compare your pay with BLS wages for your job in your state and see your percentile.",
       },
       {
+        href: "/cost-of-living-calculator",
+        name: "Cost of Living Calculator",
+        text: "What salary you need in another state, from official BEA price levels, plus pay for your job.",
+      },
+      {
         href: "/salary-to-hourly-calculator",
         name: "Salary to Hourly Calculator",
         text: "Convert yearly salary and hourly pay both ways, with weekly, biweekly and monthly pay.",

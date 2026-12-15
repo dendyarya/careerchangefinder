@@ -64,6 +64,11 @@ export const TOOL_CARDS: Record<string, { title: string; eyebrow: string; stat: 
     eyebrow: "Free salary tool",
     stat: { label: "Wage data", value: "BLS May 2025" },
   },
+  "/cost-of-living-calculator": {
+    title: "Cost of Living Calculator by State",
+    eyebrow: "Free calculator",
+    stat: { label: "Price levels", value: "BEA 2025" },
+  },
   "/resume-skills": {
     title: "Resume Skills Finder",
     eyebrow: "Free resume tool",

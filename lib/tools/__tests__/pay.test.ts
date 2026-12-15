@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { convertPay, payPercentile, payVerdict } from "../pay";
+import { convertPay, equivalentSalary, payPercentile, payVerdict } from "../pay";
+import rpp from "@/data/processed/rpp.json";
 
 describe("convertPay", () => {
   it("uses 2,080 hours by default", () => {
@@ -55,5 +56,22 @@ describe("payPercentile", () => {
     expect(payVerdict({ pct: 75 })).toBe("typical");
     expect(payVerdict({ pct: 80 })).toBe("above");
     expect(payVerdict({ above: 90 })).toBe("high");
+  });
+});
+
+describe("equivalentSalary", () => {
+  it("scales by the price ratio", () => {
+    expect(equivalentSalary(70000, 100, 110)).toBeCloseTo(77000);
+    expect(equivalentSalary(70000, 110, 110)).toBe(70000);
+    expect(equivalentSalary(0, 100, 110)).toBeNull();
+    expect(equivalentSalary(70000, 0, 110)).toBeNull();
+  });
+  it("BEA 2025 data has 51 areas with the published extremes", () => {
+    expect(rpp.states).toHaveLength(51);
+    const by = Object.fromEntries(rpp.states.map((s) => [s.abbr, s]));
+    expect(by.CA!.all).toBe(111.3);
+    expect(by.AR!.all).toBe(86.1);
+    expect(by.CA!.housing).toBe(153.8);
+    expect(by.AR!.housing).toBe(58.2);
   });
 });

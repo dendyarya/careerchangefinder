@@ -87,3 +87,12 @@ export const usd = (n: number, cents = false) =>
     minimumFractionDigits: cents ? 2 : 0,
     maximumFractionDigits: cents ? 2 : 0,
   });
+
+/**
+ * Salary needed in another state for the same standard of living, using BEA Regional Price Parities
+ * (all items, U.S. = 100): salary × RPP(to) / RPP(from). Taxes are not included.
+ */
+export function equivalentSalary(salary: number, rppFrom: number, rppTo: number): number | null {
+  if (!(salary > 0) || !(rppFrom > 0) || !(rppTo > 0)) return null;
+  return (salary * rppTo) / rppFrom;
+}
