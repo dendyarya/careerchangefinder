@@ -67,6 +67,9 @@
     font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: -0.03em;
+    /* long single words ("Telecommunications", "Superintendents") must not push a 320px screen sideways */
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
   a {
     color: var(--color-primary);

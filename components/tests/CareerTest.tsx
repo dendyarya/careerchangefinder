@@ -483,7 +483,7 @@ function Results(props: {
                   className="flex h-full items-start gap-3 rounded-md border-[1.5px] border-mist p-4 text-ink no-underline hover:border-primary"
                 >
                   <span className="font-display font-bold text-muted">{k + 1}</span>
-                  <span className="flex flex-1 flex-col">
+                  <span className="flex min-w-0 flex-1 flex-col [overflow-wrap:anywhere]">
                     <span className="font-bold">{c.title}</span>
                     <span className="text-small text-muted">
                       Fit {c.score} · interests {c.interest}

@@ -98,7 +98,7 @@ export default async function TraitResultPage({ params }: { params: Promise<{ tr
                 className="flex h-full items-start gap-3 rounded-md border-[1.5px] border-mist px-4 py-3.5 text-ink no-underline hover:border-primary"
               >
                 <span className="font-display font-bold text-muted">{i + 1}</span>
-                <span className="flex flex-1 flex-col">
+                <span className="flex min-w-0 flex-1 flex-col [overflow-wrap:anywhere]">
                   <span className="font-bold">{c.title}</span>
                   <span className="text-small text-muted">{c.job_zone ? EDU[c.job_zone] : ""}</span>
                 </span>

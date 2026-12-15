@@ -282,7 +282,7 @@ export default function Page() {
         <section aria-labelledby="cite" className="flex max-w-[860px] flex-col gap-3">
           <H2 id="cite">Quote this study</H2>
           <blockquote className="m-0 rounded-[20px] border-l-4 border-accent bg-ice px-6 py-5 text-[18px]">{quote}</blockquote>
-          <p className="m-0 text-[16px] text-slate">
+          <p className="m-0 text-[16px] [overflow-wrap:anywhere] text-slate">
             Source: {SITE.name}, &quot;{title}&quot; (November 2026), {SITE.url}
             {PATH}. Based on BLS OEWS May 2025.
           </p>

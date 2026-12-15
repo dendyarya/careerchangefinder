@@ -230,7 +230,7 @@ export default function Page() {
           <blockquote className="m-0 rounded-[20px] border-l-4 border-accent bg-ice px-6 py-5 text-[18px]">
             {quote}
           </blockquote>
-          <p className="m-0 text-[16px] text-slate">
+          <p className="m-0 text-[16px] [overflow-wrap:anywhere] text-slate">
             Source: {SITE.name}, &quot;{title}&quot; (October 2026), {SITE.url}
             {PATH}. Based on O*NET 31.0 and BLS OEWS May 2025.
           </p>
