@@ -46,3 +46,27 @@ export const TEST_CARDS: Record<string, { title: string; questions: number; eyeb
   "/critical-thinking-test": { title: "Critical Thinking Test", questions: 10, eyebrow: "Free aptitude test" },
   "/situational-judgement-test": { title: "Situational Judgement Test", questions: 8, eyebrow: "Free aptitude test" },
 };
+
+/** Share cards for the free tools: name plus the data they use. */
+export const TOOL_CARDS: Record<string, { title: string; eyebrow: string; stat: { label: string; value: string } }> = {
+  "/tools": {
+    title: "Free Career Tools and Salary Calculators",
+    eyebrow: "Free tools",
+    stat: { label: "Data", value: "BLS + O*NET" },
+  },
+  "/salary-to-hourly-calculator": {
+    title: "Salary to Hourly Calculator",
+    eyebrow: "Free calculator",
+    stat: { label: "Full-time hours a year", value: "2,080" },
+  },
+  "/am-i-underpaid": {
+    title: "Am I Underpaid? Salary Checker",
+    eyebrow: "Free salary tool",
+    stat: { label: "Wage data", value: "BLS May 2025" },
+  },
+  "/resume-skills": {
+    title: "Resume Skills Finder",
+    eyebrow: "Free resume tool",
+    stat: { label: "Skills data", value: "O*NET 31.0" },
+  },
+};

@@ -1,4 +1,4 @@
-import { TEST_CARDS } from "./testCards";
+import { TEST_CARDS, TOOL_CARDS } from "./testCards";
 
 /**
  * Open Graph cards (runbook Tahap 6): /og/<page path>.png for data pages and the free tests (lib/testCards.ts),
@@ -18,7 +18,7 @@ const PATTERNS: RegExp[] = [
 export const OG_DEFAULT = "/og-default.png";
 
 export function ogImageFor(path: string): string {
-  return PATTERNS.some((p) => p.test(path)) || TEST_CARDS[path] ? `/og${path}.png` : OG_DEFAULT;
+  return PATTERNS.some((p) => p.test(path)) || TEST_CARDS[path] || TOOL_CARDS[path] ? `/og${path}.png` : OG_DEFAULT;
 }
 
 export interface OgCard {

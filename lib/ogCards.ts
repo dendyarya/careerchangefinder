@@ -13,12 +13,14 @@ import { buildSalary } from "@/lib/salary";
 import { buildSimilar } from "@/lib/similarJobs";
 import { SITUATION_SLUGS } from "@/lib/situations";
 import type { OgCard } from "@/lib/og";
-import { TEST_CARDS } from "@/lib/testCards";
+import { TEST_CARDS, TOOL_CARDS } from "@/lib/testCards";
 
 /** Card text for a page path, or null when the path is not a real page. */
 export function ogCard(path: string): OgCard | null {
   const t = TEST_CARDS[path];
   if (t) return { eyebrow: t.eyebrow, title: t.title, stat: { label: "Questions · free, no sign-up", value: String(t.questions) } };
+  const tool = TOOL_CARDS[path];
+  if (tool) return tool;
   const p = path.split("/").filter(Boolean);
   if (p[0] === "careers" && p.length === 2) {
     const m = buildProfile(p[1]!);
