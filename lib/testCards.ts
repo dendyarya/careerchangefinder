@@ -69,6 +69,26 @@ export const TOOL_CARDS: Record<string, { title: string; eyebrow: string; stat: 
     eyebrow: "Free calculator",
     stat: { label: "Price levels", value: "BEA 2025" },
   },
+  "/raise-calculator": {
+    title: "Raise Calculator",
+    eyebrow: "Free calculator",
+    stat: { label: "Inflation, 12 months to Nov 2026", value: "3.7%" },
+  },
+  "/overtime-calculator": {
+    title: "Overtime Calculator",
+    eyebrow: "Free calculator",
+    stat: { label: "Federal overtime rate", value: "1.5×" },
+  },
+  "/job-offer-calculator": {
+    title: "Job Offer Comparison Calculator",
+    eyebrow: "Free calculator",
+    stat: { label: "Compares", value: "2 offers" },
+  },
+  "/career-change-calculator": {
+    title: "Career Change Calculator: When Will It Pay Off?",
+    eyebrow: "Free calculator",
+    stat: { label: "Pay data", value: "BLS May 2025" },
+  },
   "/resume-skills": {
     title: "Resume Skills Finder",
     eyebrow: "Free resume tool",

@@ -35,6 +35,7 @@ export const MENUS: NavMenu[] = [
           { label: "Transferable Skills Finder", href: "/transferable-skills" },
           { label: "Career Change Quiz", href: "/career-change/quiz" },
           { label: "Jobs Similar To…", href: "/jobs-similar-to" },
+          { label: "Career Change Calculator", href: "/career-change-calculator" },
           { label: "Resume Skills Finder", href: "/resume-skills" },
           { label: "Am I Underpaid?", href: "/am-i-underpaid" },
           { label: "Salary to Hourly Calculator", href: "/salary-to-hourly-calculator" },

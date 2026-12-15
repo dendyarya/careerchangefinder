@@ -29,6 +29,21 @@ const GROUPS: { title: string; tools: { href: string; name: string; text: string
         text: "Convert yearly salary and hourly pay both ways, with weekly, biweekly and monthly pay.",
       },
       {
+        href: "/raise-calculator",
+        name: "Raise Calculator",
+        text: "New pay after a raise, the % between two salaries, and whether it beats inflation.",
+      },
+      {
+        href: "/overtime-calculator",
+        name: "Overtime Calculator",
+        text: "Time and a half and double time pay for the hours you worked this week.",
+      },
+      {
+        href: "/job-offer-calculator",
+        name: "Job Offer Comparison",
+        text: "Two offers side by side: pay, bonus, 401(k) match, health costs, PTO and commute.",
+      },
+      {
         href: "/careers/salary/high-paying",
         name: "High-Paying Jobs",
         text: "The best-paid careers by national median pay, from BLS May 2025 data.",
@@ -42,6 +57,11 @@ const GROUPS: { title: string; tools: { href: string; name: string; text: string
         href: "/career-change/tool",
         name: "Career Change Tool",
         text: "Enter your current job and see careers that use your skills, with pay and training.",
+      },
+      {
+        href: "/career-change-calculator",
+        name: "Career Change Calculator",
+        text: "When retraining pays off: training cost and time vs. staying put, with BLS pay.",
       },
       {
         href: "/transferable-skills",
