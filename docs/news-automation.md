@@ -1,10 +1,12 @@
 # Daily news task (runbook)
 
-A scheduled task runs once a day at a different time on each weekday. It checks for new official U.S.
-labor and pay data and, **only when there is a new release**, writes one news article and publishes it.
-On a day with no new release it changes nothing. The site owner approved this on Nov 11, 2026:
-"check every day, write only when there is a release", publish times vary by weekday, every push to `main`
-deploys production.
+A scheduled task runs once a day at a different time on each weekday and publishes **one article every
+day**. The site owner approved daily news on Nov 11, 2026 and on Dec 15, 2026 asked that News update
+every day ("news tetap update setiap hari"). So each run picks the best story it can verify, in this order
+(section 2): a major labor or pay data release, another official release or BLS article, or, when nothing
+official is new (most weekends), a **data brief**: a short original analysis of the official data the site
+is built on. Never invent news and never pad: if no story passes the checks, publish nothing and report why.
+Publish times vary by weekday; every push to `main` deploys production.
 
 ## 1. Set up the session
 
@@ -18,10 +20,14 @@ npm ci
 
 If `staging` is ahead of `main` (someone saved in the CMS), stop and report instead of publishing.
 
-## 2. Is there a new release?
+## 2. Pick today's story (one article per day)
 
-Covered sources, in order of priority. A release counts if it came out **in the last 36 hours** and no
-article covers it yet (see the newest files in `content/news` and their **Sources:** line):
+First check that no article has been published today (U.S. Eastern) yet; if one has, stop.
+
+### Tier 1: a major release in the last 36 hours
+
+A release counts if it came out **in the last 36 hours** and no article covers it yet (see the newest
+files in `content/news` and their **Sources:** line):
 
 | Release | Agency | Usual timing |
 | --- | --- | --- |
@@ -37,9 +43,46 @@ article covers it yet (see the newest files in `content/news` and their **Source
 Use WebSearch to find the release, then WebFetch the **official page** (bls.gov, dol.gov, bea.gov,
 census.gov, onetcenter.org). Never take numbers from news outlets or blogs; other outlets may only be linked
 as "also reported by". If several releases are new, write about the most important one (jobs report >
-JOLTS > CPI/real earnings > state data > weekly claims). One article per day at most.
+JOLTS > CPI/real earnings > state data > weekly claims), and leave the others for Tier 2 on later days if
+they are still recent. One article per day at most.
 
-If nothing is new: stop, change nothing, and report "no new release today".
+### Tier 2: another official release or BLS article in the last 72 hours
+
+If no Tier 1 release is new, look for something published in the last 72 hours and not yet covered:
+other BLS news releases (Metropolitan Area Employment and Unemployment, County Employment and Wages
+(QCEW), Employer Costs for Employee Compensation, Productivity and Costs, Business Employment Dynamics,
+Union Membership, Employee Tenure, American Time Use, Employment Projections, Occupational Outlook
+Handbook updates), BLS **The Economics Daily** articles (`bls.gov/opub/ted/`) and Monthly Labor Review
+articles, Census releases on jobs and business (Business Formation Statistics, American Community Survey
+tables on work, commuting or earnings), DOL news releases on apprenticeships, workforce programs or pay
+rules (`dol.gov/newsroom`), and O*NET updates. Pick the one most useful to someone thinking about a career
+change. Same rules: official page only, numbers only from that page or our data.
+
+### Tier 3: a data brief from our own official data
+
+If nothing in Tier 1 or 2 is new (typical on weekends and holidays), write a **data brief**: a short,
+original analysis of the official data behind the site, with a fresh angle that no article or research page
+covers yet (check `content/news` for the last 60 days and `/research`). Good briefs answer one practical
+question for career changers, for example: the best-paid careers that need no degree; careers with the
+most openings for people over 50; the biggest pay jumps from one common job to a related one; careers
+where the top 10% earn the most; jobs with the most predictable schedules; careers that grew most in
+employment; what a state or metro pays for one popular career. Rules:
+
+- Data only from the repo's official datasets: `data/processed/occupations.json` (BLS OEWS May 2025:
+  pay, employment, education, job zone), O*NET 31.0 fields in `data/` and BLS Employment Projections where
+  the repo has them. Compute every number with a short script and keep only careers that are not `thin`;
+  say "for the broader group" when `wage.is_group` is true.
+- Say plainly in the lead that it is a Career Change Finder analysis of BLS (or O*NET) data, name the
+  dataset and period, and never present it as a new government release.
+- Title it as a finding, not as breaking news (no "today", "just released"). 450–800 words, a table, 3–6
+  career links, one tool or guide link, and a short "How we did it" paragraph (filters and counts).
+- **Sources:** the first link must be the most specific official page for the data used (for example the
+  BLS OEWS national tables, an OOH page or an O*NET page) and must differ from the first Sources link of every
+  article in the last 5 days (`check_news.py --new` enforces this).
+- Do not repeat a brief's angle within 60 days, and do not run more than two briefs in a row if a Tier 1 or
+  Tier 2 story is available.
+
+If every tier fails the checks: publish nothing and report why (never pad).
 
 ## 3. Write the article (content/news/<slug>.mdx)
 
@@ -61,7 +104,8 @@ Body (Markdown only, 450–800 words):
    median pay, taken from `data/processed/occupations.json` (`wage.median`, skip `thin` careers and say
    "for the broader group" when `wage.is_group` is true). Link a tool or guide that helps (`/career-change/tool`,
    `/guides/...`, `/research/...`) and earlier news when relevant.
-4. What comes next: the date of the next release if the agency lists it.
+4. What comes next: the date of the next release if the agency lists it (for a data brief: where to go
+   next on the site, such as the matching tool or career pages).
 5. Last line: `**Sources:** <agency>, [<release name, period>](<official URL>) (released <date>); ...`
    The first link must be the official release (.gov).
 
