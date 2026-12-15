@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { JobPicker } from "@/components/career-change/JobPicker";
-import { payPercentile, payVerdict, usd, type Percentiles, type PayVerdict } from "@/lib/tools/pay";
+import { ordinal, payPercentile, payVerdict, usd, type Percentiles, type PayVerdict } from "@/lib/tools/pay";
 
 interface SalaryData {
   slug: string;
@@ -188,8 +188,12 @@ export function UnderpaidChecker() {
             <div className={`rounded-md px-4 py-3 ${VERDICT[v].cls}`}>
               <h2 className="m-0 font-display text-[clamp(24px,3.4vw,32px)] font-bold">{VERDICT[v].title}</h2>
               <p className="m-0 mt-1">
-                {"pct" in r ? `About the ${Math.round(r.pct)}th percentile. ` : ""}
-                {VERDICT[v].text}
+                {"pct" in r ? `About the ${ordinal(r.pct)} percentile. ` : ""}
+                {"below" in r
+                  ? `Your pay is below the ${r.below}th percentile: at least ${100 - r.below}% of workers in this job earn more.`
+                  : "above" in r
+                    ? `Your pay is above the ${r.above}th percentile, the highest figure BLS publishes for this job here.`
+                    : VERDICT[v].text}
               </p>
             </div>
             <p className="m-0 text-slate">

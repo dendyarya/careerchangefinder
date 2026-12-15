@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { convertPay, equivalentSalary, payPercentile, payVerdict } from "../pay";
+import { convertPay, equivalentSalary, ordinal, payPercentile, payVerdict } from "../pay";
 import rpp from "@/data/processed/rpp.json";
 
 describe("convertPay", () => {
@@ -73,5 +73,30 @@ describe("equivalentSalary", () => {
     expect(by.AR!.all).toBe(86.1);
     expect(by.CA!.housing).toBe(153.8);
     expect(by.AR!.housing).toBe(58.2);
+  });
+});
+
+describe("ordinal", () => {
+  it("uses the right suffix", () => {
+    expect([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 36, 41.6, 51, 62, 73, 90, 111, 112].map(ordinal)).toEqual([
+      "1st",
+      "2nd",
+      "3rd",
+      "4th",
+      "11th",
+      "12th",
+      "13th",
+      "21st",
+      "22nd",
+      "23rd",
+      "36th",
+      "42nd",
+      "51st",
+      "62nd",
+      "73rd",
+      "90th",
+      "111th",
+      "112th",
+    ]);
   });
 });

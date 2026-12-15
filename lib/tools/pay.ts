@@ -96,3 +96,11 @@ export function equivalentSalary(salary: number, rppFrom: number, rppTo: number)
   if (!(salary > 0) || !(rppFrom > 0) || !(rppTo > 0)) return null;
   return (salary * rppTo) / rppFrom;
 }
+
+/** 1 -> "1st", 22 -> "22nd", 13 -> "13th". */
+export function ordinal(n: number): string {
+  const k = Math.round(n);
+  const t = k % 100;
+  const suf = t >= 11 && t <= 13 ? "th" : (({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[k % 10] ?? "th");
+  return `${k}${suf}`;
+}
