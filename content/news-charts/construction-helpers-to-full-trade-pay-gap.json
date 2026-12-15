@@ -1,0 +1,16 @@
+{
+  "kicker": "Career Change Finder analysis of BLS data",
+  "title": "Trades pay 22% to 51% more than their helper jobs",
+  "subtitle": "Percent more in median annual pay than the helper job, May 2025",
+  "unit": "pct",
+  "bars": [
+    { "label": "Plumbers, pipefitters", "value": 50.6, "highlight": true },
+    { "label": "Electricians", "value": 48.1 },
+    { "label": "Carpenters", "value": 38.4 },
+    { "label": "Brickmasons", "value": 30.6 },
+    { "label": "Roofers", "value": 25.5 },
+    { "label": "Construction painters", "value": 22.1 }
+  ],
+  "source": "Chart: Career Change Finder. Data: BLS, Occupational Employment and Wage Statistics, May 2025.",
+  "note": "Median annual wage of each trade compared with the median for its helpers."
+}
