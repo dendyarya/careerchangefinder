@@ -420,7 +420,7 @@ def diagrammatic(rng):
             cands.add(OPS[op][1](ans))
         cands.add(w[::-1])
         cands.discard(ans)
-        cands = [c for c in cands if c != ans]
+        cands = sorted(c for c in cands if c != ans)  # sorted: set order changes between runs
         rng.shuffle(cands)
         while len(cands) < 4:
             cands.append("".join(rng.sample(ans, len(ans))))
@@ -603,8 +603,8 @@ CRITICAL = [
      ["Cutting costs is always painful.", "We could also raise revenue, so these are not the only two options.", "We lost money last year too.", "Costs are already low."], 1,
      "The statement presents two options as if there were no others (a false dilemma)."),
     ("Survey: 80% of people who answered an online poll on a job site said they want to change careers. What is the best conclusion?",
-     ["80% of all workers want to change careers.", "Most people who visit job sites and answer polls want to change careers; the result may not apply to all workers.", "Nobody likes their job.", "The poll proves careers are getting worse."], 1,
-     "People who visit a job site and answer a poll are not a random sample of workers."),
+     ["80% of all workers want to change careers.", "Most people who answered this poll want to change careers; the result may not apply to all workers.", "Nobody likes their job.", "The poll proves careers are getting worse."], 1,
+     "People who visit a job site and choose to answer a poll are not a random sample of workers, so the result describes only them."),
     ("If the report is finished by Friday, the team will present on Monday. The team did not present on Monday. What follows?",
      ["The report was finished by Friday.", "The report was not finished by Friday.", "The team will present on Tuesday.", "Nothing follows."], 1,
      "If finishing by Friday always leads to a Monday presentation, then no Monday presentation means the report was not finished by Friday."),

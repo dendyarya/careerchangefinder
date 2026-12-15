@@ -1442,11 +1442,11 @@
      "note": "Rules: ▲ = reverse the order; ● = move the first letter to the end; ■ = change each letter to the next letter in the alphabet; ◆ = swap the first two letters.",
      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 76\" width=\"300\" height=\"76\"><rect x=\"2\" y=\"20\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#eef3f8\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"40\" y=\"44\" font-size=\"16\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#0f2742\">CAB</text><line x1=\"80\" y1=\"38\" x2=\"100\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"120\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">▲</text><line x1=\"140\" y1=\"38\" x2=\"150\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"38\" x2=\"170\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"190\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">●</text><line x1=\"210\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"38\" x2=\"230\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><polygon points=\"230,33 238,38 230,43\" fill=\"#0f2742\"/><text x=\"266\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">?</text></svg>",
      "options": [
+      "BDC",
       "CBA",
-      "BAC",
       "ACB",
       "CAB",
-      "BDC"
+      "BAC"
      ],
      "answer": 2,
      "explain": "▲: CAB → BAC; ●: BAC → ACB.",
@@ -1457,10 +1457,10 @@
      "note": "Rules: ▲ = reverse the order; ● = move the first letter to the end; ■ = change each letter to the next letter in the alphabet; ◆ = swap the first two letters.",
      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 76\" width=\"300\" height=\"76\"><rect x=\"2\" y=\"20\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#eef3f8\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"40\" y=\"44\" font-size=\"16\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#0f2742\">DOG</text><line x1=\"80\" y1=\"38\" x2=\"100\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"120\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">■</text><line x1=\"140\" y1=\"38\" x2=\"150\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"38\" x2=\"170\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"190\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">▲</text><line x1=\"210\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"38\" x2=\"230\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><polygon points=\"230,33 238,38 230,43\" fill=\"#0f2742\"/><text x=\"266\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">?</text></svg>",
      "options": [
-      "GOD",
-      "EPH",
       "PEH",
       "IQF",
+      "GOD",
+      "PHE",
       "HPE"
      ],
      "answer": 4,
@@ -1472,10 +1472,10 @@
      "note": "Rules: ▲ = reverse the order; ● = move the first letter to the end; ■ = change each letter to the next letter in the alphabet; ◆ = swap the first two letters.",
      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 76\" width=\"300\" height=\"76\"><rect x=\"2\" y=\"20\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#eef3f8\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"40\" y=\"44\" font-size=\"16\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#0f2742\">MAPLE</text><line x1=\"80\" y1=\"38\" x2=\"100\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"120\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">●</text><line x1=\"140\" y1=\"38\" x2=\"150\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"38\" x2=\"170\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"190\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">◆</text><line x1=\"210\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"38\" x2=\"230\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><polygon points=\"230,33 238,38 230,43\" fill=\"#0f2742\"/><text x=\"266\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">?</text></svg>",
      "options": [
-      "MELAP",
-      "APLEM",
+      "MPLEA",
       "ALEMP",
       "QBMFN",
+      "MELAP",
       "PALEM"
      ],
      "answer": 4,
@@ -1487,9 +1487,9 @@
      "note": "Rules: ▲ = reverse the order; ● = move the first letter to the end; ■ = change each letter to the next letter in the alphabet; ◆ = swap the first two letters.",
      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 76\" width=\"370\" height=\"76\"><rect x=\"2\" y=\"20\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#eef3f8\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"40\" y=\"44\" font-size=\"16\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#0f2742\">TRAIN</text><line x1=\"80\" y1=\"38\" x2=\"100\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"120\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">◆</text><line x1=\"140\" y1=\"38\" x2=\"150\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"38\" x2=\"170\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"190\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">■</text><line x1=\"210\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"38\" x2=\"240\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"240\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"260\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">▲</text><line x1=\"280\" y1=\"38\" x2=\"290\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"290\" y1=\"38\" x2=\"300\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><polygon points=\"300,33 308,38 300,43\" fill=\"#0f2742\"/><text x=\"336\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">?</text></svg>",
      "options": [
-      "JOBSU",
-      "NIART",
+      "PKCVT",
       "JBUSO",
+      "NIART",
       "SUBJO",
       "OJBUS"
      ],
@@ -1518,10 +1518,10 @@
      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 76\" width=\"300\" height=\"76\"><rect x=\"2\" y=\"20\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#eef3f8\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"40\" y=\"44\" font-size=\"16\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#0f2742\">STAR</text><line x1=\"80\" y1=\"38\" x2=\"100\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"120\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">■</text><line x1=\"140\" y1=\"38\" x2=\"150\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"38\" x2=\"170\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"190\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">◆</text><line x1=\"210\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"38\" x2=\"230\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><polygon points=\"230,33 238,38 230,43\" fill=\"#0f2742\"/><text x=\"266\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">?</text></svg>",
      "options": [
       "UTBS",
-      "TBSU",
+      "SBTU",
       "TUBS",
-      "RATS",
-      "VUCT"
+      "VUCT",
+      "TBSU"
      ],
      "answer": 0,
      "explain": "■: STAR → TUBS; ◆: TUBS → UTBS.",
@@ -1532,10 +1532,10 @@
      "note": "Rules: ▲ = reverse the order; ● = move the first letter to the end; ■ = change each letter to the next letter in the alphabet; ◆ = swap the first two letters.",
      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 76\" width=\"370\" height=\"76\"><rect x=\"2\" y=\"20\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#eef3f8\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"40\" y=\"44\" font-size=\"16\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#0f2742\">PLANE</text><line x1=\"80\" y1=\"38\" x2=\"100\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"120\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">▲</text><line x1=\"140\" y1=\"38\" x2=\"150\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"38\" x2=\"170\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"190\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">◆</text><line x1=\"210\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"38\" x2=\"240\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"240\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"260\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">●</text><line x1=\"280\" y1=\"38\" x2=\"290\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"290\" y1=\"38\" x2=\"300\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><polygon points=\"300,33 308,38 300,43\" fill=\"#0f2742\"/><text x=\"336\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">?</text></svg>",
      "options": [
-      "EPNAL",
-      "ALPNE",
-      "PENLA",
-      "LENAP",
+      "NPLAE",
+      "AELPN",
+      "NAPLE",
+      "ANLPE",
       "EALPN"
      ],
      "answer": 4,
@@ -1548,10 +1548,10 @@
      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 76\" width=\"370\" height=\"76\"><rect x=\"2\" y=\"20\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#eef3f8\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"40\" y=\"44\" font-size=\"16\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#0f2742\">CORE</text><line x1=\"80\" y1=\"38\" x2=\"100\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"120\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">■</text><line x1=\"140\" y1=\"38\" x2=\"150\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"38\" x2=\"170\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"190\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">■</text><line x1=\"210\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"38\" x2=\"240\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"240\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"260\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">●</text><line x1=\"280\" y1=\"38\" x2=\"290\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"290\" y1=\"38\" x2=\"300\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><polygon points=\"300,33 308,38 300,43\" fill=\"#0f2742\"/><text x=\"336\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">?</text></svg>",
      "options": [
       "EROC",
-      "TQGE",
+      "RUHF",
       "QTGE",
-      "EGTQ",
-      "RUHF"
+      "TGEQ",
+      "EGTQ"
      ],
      "answer": 2,
      "explain": "■: CORE → DPSF; ■: DPSF → EQTG; ●: EQTG → QTGE.",
@@ -1562,11 +1562,11 @@
      "note": "Rules: ▲ = reverse the order; ● = move the first letter to the end; ■ = change each letter to the next letter in the alphabet; ◆ = swap the first two letters.",
      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 76\" width=\"370\" height=\"76\"><rect x=\"2\" y=\"20\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#eef3f8\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"40\" y=\"44\" font-size=\"16\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#0f2742\">LIGHT</text><line x1=\"80\" y1=\"38\" x2=\"100\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"120\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">◆</text><line x1=\"140\" y1=\"38\" x2=\"150\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"38\" x2=\"170\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"190\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">▲</text><line x1=\"210\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"38\" x2=\"240\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"240\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"260\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">■</text><line x1=\"280\" y1=\"38\" x2=\"290\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"290\" y1=\"38\" x2=\"300\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><polygon points=\"300,33 308,38 300,43\" fill=\"#0f2742\"/><text x=\"336\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">?</text></svg>",
      "options": [
-      "JMHIU",
+      "THGIL",
       "UIHMJ",
-      "IUHJM",
+      "IUHMJ",
       "VJINK",
-      "IUHMJ"
+      "IHMJU"
      ],
      "answer": 1,
      "explain": "◆: LIGHT → ILGHT; ▲: ILGHT → THGLI; ■: THGLI → UIHMJ.",
@@ -1577,10 +1577,10 @@
      "note": "Rules: ▲ = reverse the order; ● = move the first letter to the end; ■ = change each letter to the next letter in the alphabet; ◆ = swap the first two letters.",
      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 76\" width=\"370\" height=\"76\"><rect x=\"2\" y=\"20\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#eef3f8\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"40\" y=\"44\" font-size=\"16\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#0f2742\">WAVE</text><line x1=\"80\" y1=\"38\" x2=\"100\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"120\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">●</text><line x1=\"140\" y1=\"38\" x2=\"150\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"38\" x2=\"170\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"190\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">▲</text><line x1=\"210\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"38\" x2=\"240\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><rect x=\"240\" y=\"18\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><text x=\"260\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">◆</text><line x1=\"280\" y1=\"38\" x2=\"290\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><line x1=\"290\" y1=\"38\" x2=\"300\" y2=\"38\" stroke=\"#0f2742\" stroke-width=\"1.5\"/><polygon points=\"300,33 308,38 300,43\" fill=\"#0f2742\"/><text x=\"336\" y=\"46\" font-size=\"22\" font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#0f2742\">?</text></svg>",
      "options": [
-      "VWAE",
-      "AVWE",
+      "EVAW",
+      "FXWB",
       "EAWV",
-      "AEVW",
+      "WVAE",
       "EWVA"
      ],
      "answer": 4,
@@ -2364,10 +2364,10 @@
       "80% of all workers want to change careers.",
       "Nobody likes their job.",
       "The poll proves careers are getting worse.",
-      "Most people who visit job sites and answer polls want to change careers; the result may not apply to all workers."
+      "Most people who answered this poll want to change careers; the result may not apply to all workers."
      ],
      "answer": 3,
-     "explain": "People who visit a job site and answer a poll are not a random sample of workers.",
+     "explain": "People who visit a job site and choose to answer a poll are not a random sample of workers, so the result describes only them.",
      "id": 9
     },
     {
