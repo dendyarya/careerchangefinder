@@ -17,7 +17,7 @@ export function OvertimeCalculator() {
   const r = otHours >= 0 ? overtime(n(rate), regular, otHours, n(mult), n(dt) || 0) : null;
 
   return (
-    <section aria-label="Overtime calculator" className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section aria-label="Overtime calculator" className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] [&>*]:min-w-0">
       <div className="flex flex-col gap-5 rounded-lg border-[1.5px] border-mist bg-ice p-5 md:p-7">
         <NumField id="ot-rate" label="Regular hourly rate" value={rate} onChange={setRate} prefix="$" step="0.25" />
         <NumField
@@ -113,8 +113,8 @@ export function OvertimeCalculator() {
               <strong>{usd(r.total * 52)}</strong> a year.
             </p>
             <p className="m-0 mt-3 text-small text-muted">
-              Before taxes. Uses your base hourly rate; if you also earn shift differentials or production bonuses, the
-              legal &ldquo;regular rate&rdquo; for overtime can be higher.
+              Before taxes. Uses your base hourly rate. The legal &ldquo;regular rate&rdquo; for overtime includes all pay for
+              your work, such as nondiscretionary bonuses (production, attendance or safety bonuses), so it can be higher.
             </p>
           </div>
         ) : (

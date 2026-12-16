@@ -41,7 +41,7 @@ export default function Page() {
           },
           {
             q: "What is the regular rate of pay?",
-            a: "Usually your hourly rate, but it can also include shift differentials and nondiscretionary bonuses, which can raise your overtime rate. This calculator uses your base hourly rate.",
+            a: "Under the FLSA the regular rate includes all pay for hours worked, services or performance, with some exclusions set by law. Nondiscretionary bonuses, such as production, attendance or safety bonuses, must be included, which raises your overtime rate. Discretionary bonuses can be left out. This calculator uses your base hourly rate.",
           },
           {
             q: "Is double time required by law?",
@@ -58,7 +58,7 @@ export default function Page() {
         cta={{ label: "Find better-paying careers", href: "/career-change/tool" }}
       />
       <SourcesBox>
-        Federal overtime rule: U.S. Department of Labor, Wage and Hour Division, Overtime Pay (FLSA). Exemption salary
+        Federal overtime rule: U.S. Department of Labor, Wage and Hour Division, Overtime Pay (FLSA), Fact Sheet #56A (regular rate) and Fact Sheet #56C (bonuses). Exemption salary
         levels: U.S. Department of Labor news release 26-716-NAT, May 14, 2026. California daily overtime: California
         Department of Industrial Relations, Labor Commissioner&apos;s Office, Overtime FAQ.
       </SourcesBox>

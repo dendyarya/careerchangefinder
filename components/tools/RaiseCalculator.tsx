@@ -30,7 +30,7 @@ export function RaiseCalculator() {
   const yearly = (x: number) => (unit === "hour" ? x * 2080 : x);
 
   return (
-    <section aria-label="Raise calculator" className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section aria-label="Raise calculator" className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] [&>*]:min-w-0">
       <div className="flex flex-col gap-5 rounded-lg border-[1.5px] border-mist bg-ice p-5 md:p-7">
         <Toggle
           label="What do you want to work out?"

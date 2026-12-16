@@ -65,7 +65,7 @@ function Chips({ items }: { items: string[] }) {
   return (
     <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
       {items.map((s) => (
-        <li key={s} className="rounded-full border-[1.5px] border-mist bg-white px-3.5 py-1.5 text-[16px] font-bold">
+        <li key={s} className="max-w-full rounded-full border-[1.5px] border-mist bg-white px-3.5 py-1.5 text-[16px] font-bold [overflow-wrap:anywhere]">
           {s}
         </li>
       ))}

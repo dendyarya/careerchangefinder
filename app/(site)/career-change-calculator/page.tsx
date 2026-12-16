@@ -34,7 +34,7 @@ export default function Page() {
           },
           {
             q: "Why does it use the 25th percentile as starting pay?",
-            a: "People entering a career usually earn less than workers with years of experience. The 25th percentile (the pay that 25% of workers earn less than) is a realistic starting point; you can change it.",
+            a: "People entering a career usually earn less than workers with years of experience. The 25th percentile (the pay that 25% of workers earn less than) is a common rough guide for a starting point, because BLS does not publish entry-level pay; you can change it.",
           },
           {
             q: "Where do the pay figures come from?",

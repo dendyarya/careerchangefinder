@@ -114,7 +114,7 @@ export function SalaryToHourly() {
     : [];
 
   return (
-    <section aria-label="Salary to hourly calculator" className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section aria-label="Salary to hourly calculator" className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] [&>*]:min-w-0">
       <div className="flex flex-col gap-5 rounded-lg border-[1.5px] border-mist bg-ice p-5 md:p-7">
         <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
           <legend className="mb-2 text-small font-bold">I know my</legend>

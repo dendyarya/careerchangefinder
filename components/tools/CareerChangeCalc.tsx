@@ -124,7 +124,7 @@ export function CareerChangeCalc() {
   return (
     <section
       aria-label="Career change pay calculator"
-      className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+      className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] [&>*]:min-w-0"
     >
       <div className="flex flex-col gap-5 rounded-lg border-[1.5px] border-mist bg-ice p-5 md:p-7">
         <JobPicker
@@ -162,7 +162,7 @@ export function CareerChangeCalc() {
           step="1000"
           help={
             target
-              ? `25th percentile for ${target.title.toLowerCase()}: new entrants often start near here (median ${usd(target.national.median ?? 0)})`
+              ? `25th percentile for ${target.title.toLowerCase()}, a rough guide for starting pay (median ${usd(target.national.median ?? 0)})`
               : "New entrants often start below the median."
           }
         />

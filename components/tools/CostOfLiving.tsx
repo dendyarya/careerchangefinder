@@ -96,7 +96,7 @@ export function CostOfLiving({ states, year }: { states: RppState[]; year: numbe
   ];
 
   return (
-    <section aria-label="Cost of living calculator" className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section aria-label="Cost of living calculator" className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] [&>*]:min-w-0">
       <div className="flex flex-col gap-5 rounded-lg border-[1.5px] border-mist bg-ice p-5 md:p-7">
         <div className="flex min-w-0 flex-col gap-1.5">
           <label htmlFor="col-salary" className="text-small font-bold">

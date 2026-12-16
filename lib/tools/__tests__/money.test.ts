@@ -101,3 +101,46 @@ describe("careerSwitch", () => {
     expect(careerSwitch({ ...s, trainingCost: -1 })).toBeNull();
   });
 });
+
+describe("careerSwitch cross-check against a closed-form re-implementation", () => {
+  // cumulative pay after m months for yearly pay p, growing g% every 12 months from month 0
+  const cum = (p: number, g: number, m: number) => {
+    let t = 0;
+    const full = Math.floor(m / 12);
+    for (let k = 0; k < full; k++) t += p * (1 + g / 100) ** k;
+    return t + ((m % 12) / 12) * p * (1 + g / 100) ** full;
+  };
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  it("matches on 300 random cases", () => {
+    for (let c = 0; c < 300; c++) {
+      const s = {
+        currentPay: 20000 + rnd() * 80000,
+        newPay: 20000 + rnd() * 100000,
+        trainingMonths: Math.floor(rnd() * 36),
+        trainingIncome: rnd() * 30000,
+        trainingCost: rnd() * 40000,
+        raiseOld: rnd() * 6,
+        raiseNew: rnd() * 6,
+        years: 1 + Math.floor(rnd() * 20),
+      };
+      const r = careerSwitch(s)!;
+      const M = s.years * 12;
+      const oldAt = (m: number) => cum(s.currentPay, s.raiseOld, m);
+      const newAt = (m: number) =>
+        -s.trainingCost +
+        (s.trainingIncome / 12) * Math.min(m, s.trainingMonths) +
+        (m > s.trainingMonths ? cum(s.newPay, s.raiseNew, m - s.trainingMonths) : 0);
+      expect(r.old).toBeCloseTo(oldAt(M), 4);
+      expect(r.neu).toBeCloseTo(newAt(M), 4);
+      let be: number | null = null;
+      for (let m = s.trainingMonths + 1; m <= M; m++)
+        if (newAt(m) >= oldAt(m) - 1e-6) {
+          be = m;
+          break;
+        }
+      if (s.trainingMonths === 0 && s.trainingCost === 0 && s.newPay >= s.currentPay) be = 0;
+      expect(r.breakEven).toBe(be);
+    }
+  });
+});

@@ -53,7 +53,7 @@ h1{font:700 44px/1.08 SG;letter-spacing:-.02em;margin-top:10px;max-width:1050px}
 .bar{position:absolute;top:0;height:100%;border-radius:8px}
 .val{position:absolute;top:50%;transform:translateY(-50%);font:700 ${s.bars.length > 6 ? 20 : 24}px SG;white-space:nowrap}
 .foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid ${C.mist};padding-top:14px;font:500 17px MR;color:${C.muted}}
-.brand{font:700 20px SG;color:${C.ink}}.brand b{color:${C.primary}}
+.brand{font:700 20px SG;color:${C.ink};white-space:nowrap;flex-shrink:0;margin-left:24px}.brand b{color:${C.primary}}
 </style></head><body>
 <div class="k">${esc(s.kicker || "News")}</div><h1>${esc(s.title)}</h1>${s.subtitle ? `<div class="sub">${esc(s.subtitle)}</div>` : ""}
 <div class="chart">${rows}</div>
